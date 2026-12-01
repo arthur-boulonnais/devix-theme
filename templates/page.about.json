@@ -1,74 +1,69 @@
 {
   "sections": {
-    "header": {
-      "type": "page-header",
+    "image": {
+      "type": "editorial-image",
       "settings": {
-        "label": "N° 01 — La maison",
-        "heading": "Des pièces uniques, taillées une à une.",
-        "heading_size": "t-display",
-        "text": "<p>DEVIX imagine des vêtements en cuir et en denim, en couleurs franches : rose, citron, lilas, turquoise, doré. Chaque pièce est pensée comme un objet, réalisée en très petite quantité, le plus souvent en un seul exemplaire.</p>",
-        "image": "shopify://shop_images/IMG_1681.heic",
-        "alt": "Détail d'une fleur en résine sur un haut en cuir rose",
-        "background": "rose"
+        "alt": "",
+        "height": "screen",
+        "caption": "",
+        "link_label": "",
+        "caption_position": "below",
+        "text_color": "light"
       }
     },
-    "matieres": {
-      "type": "image-text",
+    "intro": {
+      "type": "rich-text",
       "settings": {
-        "image": "shopify://shop_images/IMG_1718.heic",
-        "alt": "Boutons nacrés cousus sur un cuir doré",
-        "image_position": "left",
-        "ratio": "4 / 5",
-        "label": "N° 02 — Les matières",
-        "heading": "Cuir, denim, nacre.",
-        "text": "<p>Des cuirs souples, lisses ou métallisés. Du denim brut ou délavé. Des boutons nacrés, des franges coupées, de la dentelle. Les matières donnent le ton, la couleur fait le reste.</p>",
-        "background": "none"
+        "heading": "À propos",
+        "heading_size": "t-13",
+        "text": "<p>[À COMPLÉTER] — Histoire de la maison, sa vision, son savoir-faire.</p>",
+        "layout": "split"
       }
     },
-    "unique": {
-      "type": "image-text",
+    "diptych": {
+      "type": "diptych",
+      "blocks": {
+        "d1": {
+          "type": "image",
+          "settings": {
+            "link_label": "",
+            "text_color": "dark"
+          }
+        },
+        "d2": {
+          "type": "image",
+          "settings": {
+            "link_label": "",
+            "text_color": "dark"
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2"
+      ],
       "settings": {
-        "image": "shopify://shop_images/IMG_1872.heic",
-        "alt": "Détail de dentelle et de sequins sur un haut en cuir bleu",
-        "image_position": "right",
         "ratio": "4 / 5",
-        "label": "N° 03 — Pièces uniques",
-        "heading": "Une seule fois.",
-        "text": "<p>La plupart des pièces DEVIX n'existent qu'en un exemplaire. Quand elle a trouvé preneur, elle ne revient pas : c'est ce qui la rend précieuse.</p>",
-        "link_label": "Voir les pièces disponibles",
-        "link": "shopify://collections/all",
-        "background": "citron"
+        "gap": "none",
+        "full_bleed": true
       }
     },
     "atelier": {
-      "type": "image-text",
+      "type": "rich-text",
       "settings": {
-        "image": "shopify://shop_images/IMG_1794.heic",
-        "alt": "Détail d'une jupe bimatière turquoise et blanche",
-        "image_position": "left",
-        "ratio": "4 / 5",
-        "label": "N° 04 — L'atelier",
-        "heading": "Fabrication artisanale.",
-        "text": "<p>[À COMPLÉTER] — Où et comment naissent les pièces : l'atelier, les gestes, le temps passé sur chacune.</p>",
-        "background": "none"
-      }
-    },
-    "pieces": {
-      "type": "featured-collection",
-      "settings": {
-        "heading": "Les pièces du moment",
-        "collection": "",
-        "products_to_show": 4,
-        "link_label": "Tout voir",
-        "background": "menthe"
+        "heading": "L'atelier",
+        "heading_size": "t-13",
+        "text": "<p>[À COMPLÉTER] — Fabrication, matières, engagement.</p>",
+        "link_label": "Découvrir la boutique",
+        "link": "shopify://collections/all",
+        "layout": "split"
       }
     }
   },
   "order": [
-    "header",
-    "matieres",
-    "unique",
-    "atelier",
-    "pieces"
+    "image",
+    "intro",
+    "diptych",
+    "atelier"
   ]
 }

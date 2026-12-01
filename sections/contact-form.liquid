@@ -1,17 +1,11 @@
 {%- comment -%}
   Formulaire de contact natif Shopify (les messages arrivent sur l'e-mail de la boutique).
 {%- endcomment -%}
-<div class="contact page-margin section{% render 'tint-class', background: section.settings.background %}">
+<div class="contact page-margin section">
   <div class="text-page__grid">
-    <div class="text-page__title contact__aside">
-      {%- if section.settings.heading != blank -%}
-        <h2 class="t-13">{{ section.settings.heading | escape }}</h2>
-      {%- endif -%}
-      {%- if section.settings.show_email and shop.email != blank -%}
-        <p class="t-13"><a href="mailto:{{ shop.email }}" class="link link--underlined">{{ shop.email }}</a></p>
-      {%- endif -%}
-      {%- render 'social-links' -%}
-    </div>
+    {%- if section.settings.heading != blank -%}
+      <h2 class="text-page__title t-13">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
     <div class="text-page__body">
       {%- form 'contact', id: 'ContactForm', class: 'contact__form' -%}
         {%- if form.posted_successfully? -%}
@@ -72,23 +66,7 @@
   "class": "section-contact",
   "settings": [
     { "type": "text", "id": "heading", "label": "Titre", "default": "Écrire" },
-    { "type": "checkbox", "id": "show_phone", "label": "Champ téléphone", "default": false },
-    { "type": "checkbox", "id": "show_email", "label": "Afficher l'e-mail de la boutique", "default": true },
-    {
-      "type": "select",
-      "id": "background",
-      "label": "Fond",
-      "options": [
-        { "value": "none", "label": "Blanc" },
-        { "value": "rose", "label": "Rose" },
-        { "value": "citron", "label": "Citron" },
-        { "value": "lilas", "label": "Lilas" },
-        { "value": "menthe", "label": "Menthe" },
-        { "value": "sable", "label": "Sable" },
-        { "value": "ciel", "label": "Ciel" }
-      ],
-      "default": "none"
-    }
+    { "type": "checkbox", "id": "show_phone", "label": "Champ téléphone", "default": false }
   ],
   "presets": [{ "name": "Formulaire de contact" }]
 }

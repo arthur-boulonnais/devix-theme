@@ -1,48 +1,21 @@
 {
   "sections": {
-    "header": {
-      "type": "page-header",
-      "settings": {
-        "label": "N° 04 — Contact",
-        "heading": "Écrivez-nous.",
-        "heading_size": "t-display",
-        "text": "<p>Une question sur une pièce, une taille, une commande ? Nous lisons chaque message.</p>",
-        "background": "menthe"
-      }
-    },
     "main": {
       "type": "main-page",
       "settings": {
-        "hide_title": true,
-        "background": "none"
+        "hide_title": false
       }
     },
     "form": {
       "type": "contact-form",
       "settings": {
-        "heading": "Votre message",
-        "show_phone": false,
-        "show_email": true,
-        "background": "none"
-      }
-    },
-    "faq": {
-      "type": "rich-text",
-      "settings": {
-        "heading": "Les réponses rapides",
-        "heading_size": "t-20",
-        "text": "<p>Tailles, livraison, retours : la plupart des réponses sont déjà dans la FAQ.</p>",
-        "link_label": "Lire la FAQ",
-        "link": "/pages/faq",
-        "layout": "split",
-        "background": "citron"
+        "heading": "Écrire",
+        "show_phone": false
       }
     }
   },
   "order": [
-    "header",
     "main",
-    "form",
-    "faq"
+    "form"
   ]
 }

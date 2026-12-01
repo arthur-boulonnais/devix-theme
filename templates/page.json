@@ -1,25 +1,13 @@
 {
   "sections": {
-    "header": {
-      "type": "page-header",
-      "settings": {
-        "label": "DEVIX",
-        "heading": "",
-        "heading_size": "t-32",
-        "text": "",
-        "background": "sable"
-      }
-    },
     "main": {
       "type": "main-page",
       "settings": {
-        "hide_title": true,
-        "background": "none"
+        "hide_title": false
       }
     }
   },
   "order": [
-    "header",
     "main"
   ]
 }

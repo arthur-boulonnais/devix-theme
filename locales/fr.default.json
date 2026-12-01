@@ -106,8 +106,8 @@
     "page": "Page {{ current }} sur {{ total }}"
   },
   "not_found": {
-    "title": "Pièce introuvable",
-    "text": "Cette page n'existe pas, ou elle a déjà trouvé preneur. Comme nos pièces.",
+    "title": "Page introuvable",
+    "text": "Cette page n'existe pas ou a été déplacée.",
     "link": "Retour à la boutique"
   },
   "search": {

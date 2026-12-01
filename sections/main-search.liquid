@@ -4,8 +4,7 @@
 {%- liquid
   assign terms = search.terms | escape
 -%}
-<div class="search-page__head page-margin{% render 'tint-class', background: section.settings.background %}">
-  <p class="tag-label">{{ 'search.title' | t }}</p>
+<div class="search-page page-margin">
   <h1 class="visually-hidden">{{ 'search.title' | t }}</h1>
   <form action="{{ routes.search_url }}" method="get" role="search" class="search-page__form">
     <label class="visually-hidden" for="SearchInput">{{ 'search.label' | t }}</label>
@@ -25,8 +24,6 @@
       <button type="submit" class="button button--secondary">{{ 'search.submit' | t }}</button>
     </div>
   </form>
-</div>
-<div class="search-page page-margin">
 
   {%- if search.performed -%}
     {%- paginate search.results by 24 -%}
@@ -82,22 +79,6 @@
 {
   "name": "Recherche",
   "tag": "section",
-  "settings": [
-    {
-      "type": "select",
-      "id": "background",
-      "label": "Fond",
-      "options": [
-        { "value": "none", "label": "Blanc" },
-        { "value": "rose", "label": "Rose" },
-        { "value": "citron", "label": "Citron" },
-        { "value": "lilas", "label": "Lilas" },
-        { "value": "menthe", "label": "Menthe" },
-        { "value": "sable", "label": "Sable" },
-        { "value": "ciel", "label": "Ciel" }
-      ],
-      "default": "ciel"
-    }
-  ]
+  "settings": []
 }
 {% endschema %}

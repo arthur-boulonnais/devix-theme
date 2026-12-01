@@ -106,8 +106,8 @@
     "page": "Page {{ current }} of {{ total }}"
   },
   "not_found": {
-    "title": "Piece not found",
-    "text": "This page doesn't exist, or it has already found its owner. Just like our pieces.",
+    "title": "Page not found",
+    "text": "This page doesn't exist or has been moved.",
     "link": "Back to the store"
   },
   "search": {
