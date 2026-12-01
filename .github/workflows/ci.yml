@@ -1,12 +1,22 @@
-name: CI
-on: [push]
+name: Theme Check
+
+# Vérifie le thème à chaque envoi sur GitHub (0 erreur attendue).
+# Remplace shopify/theme-check-action@v2, incompatible avec Shopify CLI 5.
+
+on: [push, pull_request]
+
 jobs:
   theme-check:
     name: Theme Check
     runs-on: ubuntu-latest
+    env:
+      SHOPIFY_CLI_NO_ANALYTICS: 1
     steps:
       - uses: actions/checkout@v4
-      - name: Theme Check
-        uses: shopify/theme-check-action@v2
+      - uses: actions/setup-node@v4
         with:
-          token: ${{ github.token }}
+          node-version: 22
+      - name: Installer Shopify CLI
+        run: npm install -g @shopify/cli@5.1.0
+      - name: Theme Check
+        run: shopify theme check --path . --fail-level error
