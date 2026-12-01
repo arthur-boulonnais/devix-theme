@@ -1,82 +1,146 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Skeleton",
-    "theme_version": "0.1.0",
-    "theme_author": "Shopify",
+    "theme_name": "DEVIX",
+    "theme_version": "1.0.0",
+    "theme_author": "DEVIX",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://support.shopify.com/"
   },
   {
-    "name": "t:general.typography",
+    "name": "Logo et favicon",
     "settings": [
       {
-        "type": "header",
-        "content": "t:general.fonts"
+        "type": "range",
+        "id": "header_logo_width",
+        "label": "Largeur du logo dans le header",
+        "info": "140px minimum : en dessous, les déliés du logo disparaissent.",
+        "min": 140,
+        "max": 240,
+        "step": 2,
+        "unit": "px",
+        "default": 150
       },
       {
-        "type": "font_picker",
-        "id": "type_primary_font",
-        "default": "work_sans_n4",
-        "label": "t:general.primary"
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Carré, 96 × 96 px minimum. Utilisez un monogramme : le logo complet est illisible à cette taille."
       }
     ]
   },
   {
-    "name": "t:general.layout",
+    "name": "Typographie",
     "settings": [
       {
         "type": "select",
-        "id": "max_page_width",
-        "label": "t:labels.page_width",
+        "id": "font_family",
+        "label": "Police",
+        "info": "Une seule famille, graisses 400 et 500, hébergée dans le thème.",
         "options": [
-          {
-            "value": "90rem",
-            "label": "t:options.page_width.narrow"
-          },
-          {
-            "value": "110rem",
-            "label": "t:options.page_width.wide"
-          }
+          { "value": "inter-tight", "label": "Inter Tight" },
+          { "value": "geist", "label": "Geist" },
+          { "value": "hanken-grotesk", "label": "Hanken Grotesk" }
         ],
-        "default": "90rem"
-      },
-      {
-        "type": "range",
-        "id": "min_page_margin",
-        "min": 10,
-        "max": 100,
-        "step": 1,
-        "unit": "px",
-        "label": "t:labels.page_margin",
-        "default": 20
+        "default": "inter-tight"
       }
     ]
   },
   {
-    "name": "t:general.colors",
+    "name": "Couleurs",
     "settings": [
       {
-        "type": "color",
-        "id": "background_color",
-        "default": "#FFFFFF",
-        "label": "t:labels.background"
+        "type": "paragraph",
+        "content": "Turquoise : jamais en texte sur fond blanc, jamais de texte blanc posé dessus."
       },
+      { "type": "color", "id": "color_bg", "label": "Fond", "default": "#FFFFFF" },
+      { "type": "color", "id": "color_text", "label": "Texte", "default": "#111111" },
+      { "type": "color", "id": "color_muted", "label": "Texte secondaire", "default": "#767676" },
+      { "type": "color", "id": "color_line", "label": "Filets", "default": "#E5E5E5" },
+      { "type": "color", "id": "color_accent", "label": "Couleur signature", "default": "#58C8B6" },
       {
         "type": "color",
-        "id": "foreground_color",
-        "default": "#333333",
-        "label": "t:labels.foreground"
+        "id": "color_accent_ink",
+        "label": "Couleur signature foncée",
+        "info": "Seulement si un texte turquoise est indispensable.",
+        "default": "#2B8274"
+      },
+      { "type": "color", "id": "color_on_accent", "label": "Texte sur la couleur signature", "default": "#111111" }
+    ]
+  },
+  {
+    "name": "Photos produit",
+    "settings": [
+      {
+        "type": "select",
+        "id": "product_image_ratio",
+        "label": "Format des photos produit",
+        "options": [
+          { "value": "4 / 5", "label": "4:5 (portrait)" },
+          { "value": "3 / 4", "label": "3:4 (portrait, iPhone)" },
+          { "value": "2 / 3", "label": "2:3 (portrait allongé)" },
+          { "value": "1 / 1", "label": "1:1 (carré)" }
+        ],
+        "default": "4 / 5"
       },
       {
-        "type": "range",
-        "id": "input_corner_radius",
-        "min": 0,
-        "max": 10,
-        "step": 1,
-        "unit": "px",
-        "label": "t:labels.input_corner_radius",
-        "default": 4
+        "type": "select",
+        "id": "product_image_fit",
+        "label": "Remplissage",
+        "info": "« Contenir » garde la photo entière sur fond blanc. « Recadrer » remplit le cadre.",
+        "options": [
+          { "value": "contain", "label": "Contenir (fond blanc)" },
+          { "value": "cover", "label": "Recadrer (plein cadre)" }
+        ],
+        "default": "contain"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_second_image",
+        "label": "Afficher la deuxième photo au survol",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Panier",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Type de panier",
+        "options": [
+          { "value": "drawer", "label": "Tiroir latéral" },
+          { "value": "page", "label": "Page panier" }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "text",
+        "id": "cart_shipping_note",
+        "label": "Mention livraison",
+        "info": "Laisser vide pour le texte par défaut (« Livraison calculée à l'étape suivante »)."
+      }
+    ]
+  },
+  {
+    "name": "Réseaux sociaux",
+    "settings": [
+      { "type": "url", "id": "social_instagram", "label": "Instagram" },
+      { "type": "url", "id": "social_tiktok", "label": "TikTok" },
+      { "type": "url", "id": "social_pinterest", "label": "Pinterest" },
+      { "type": "url", "id": "social_youtube", "label": "YouTube" }
+    ]
+  },
+  {
+    "name": "Animations",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "animations",
+        "label": "Fondus à l'apparition",
+        "info": "Désactivés automatiquement si le visiteur a demandé moins d'animations.",
+        "default": true
       }
     ]
   }

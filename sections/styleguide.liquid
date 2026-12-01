@@ -1,0 +1,238 @@
+{%- comment -%}
+  Styleguide interne (page cachée, non indexée) : /collections/all?view=styleguide
+  Sert à valider le design system. Textes volontairement en dur : outil interne, jamais visible des clients.
+{%- endcomment -%}
+{% style %}
+  @font-face { font-family: "SG Inter Tight"; src: url("{{ 'inter-tight.woff2' | asset_url }}") format("woff2"); font-weight: 400 500; font-display: swap; }
+  @font-face { font-family: "SG Geist"; src: url("{{ 'geist.woff2' | asset_url }}") format("woff2"); font-weight: 400 500; font-display: swap; }
+  @font-face { font-family: "SG Hanken Grotesk"; src: url("{{ 'hanken-grotesk.woff2' | asset_url }}") format("woff2"); font-weight: 400 500; font-display: swap; }
+
+  .sg { padding-block: var(--space-7) var(--space-10); }
+  .sg__block { padding-block: var(--space-8); border-top: var(--line); }
+  .sg__block:first-of-type { border-top: 0; padding-top: 0; }
+  .sg__head { display: flex; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
+  .sg__fonts { display: grid; gap: var(--space-7) var(--gutter); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 990px) { .sg__fonts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .sg__font { display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-text); }
+  .sg__font--inter { font-family: "SG Inter Tight", sans-serif; }
+  .sg__font--geist { font-family: "SG Geist", sans-serif; }
+  .sg__font--hanken { font-family: "SG Hanken Grotesk", sans-serif; }
+  .sg__font .t-display { font-size: clamp(2.5rem, 1rem + 3.5vw, 4.5rem); }
+  .sg__row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+  .sg__swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--gutter); }
+  .sg__swatch { display: flex; flex-direction: column; gap: var(--space-2); }
+  .sg__chip { aspect-ratio: 3 / 2; border: var(--line); display: flex; align-items: flex-end; padding: var(--space-3); }
+  .sg__logos { display: grid; gap: var(--gutter); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 750px) { .sg__logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .sg__logo-tile { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: var(--space-6); border: var(--line); position: relative; overflow: hidden; }
+  .sg__logo-tile .logo-svg { width: 70%; position: relative; }
+  .sg__logo-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .sg__header-sizes { display: flex; flex-direction: column; gap: var(--space-5); }
+  .sg__header-sizes > div { display: flex; align-items: center; gap: var(--space-6); height: var(--header-height); border-bottom: var(--line); }
+  .sg__components { display: grid; gap: var(--space-8) var(--gutter); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 990px) { .sg__components { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sg__narrow { max-width: 420px; display: flex; flex-direction: column; gap: var(--space-5); }
+{% endstyle %}
+
+<div class="sg page-margin">
+  <section class="sg__block">
+    <div class="sg__head">
+      <h1 class="t-13 t-medium">Styleguide DEVIX</h1>
+      <p class="t-13 t-muted">Page interne · Phase 1 · Design system</p>
+    </div>
+    <p class="t-15" style="max-width: 62ch">
+      Trois polices libres candidates, auto-hébergées dans le thème (woff2, graisses 400 et 500). Même texte, même
+      échelle (11 / 13 / 15 / 20 / 32 px + grand titre). Choisissez celle qui vous parle : on supprimera les deux autres.
+    </p>
+  </section>
+
+  <section class="sg__block">
+    <div class="sg__head"><h2 class="t-upper">1 · Polices</h2></div>
+    <div class="sg__fonts">
+      {%- assign fonts = 'inter|Inter Tight|Neutre, serrée, très « mode ». La plus proche de l’esprit Acne.^geist|Geist|Géométrique et précise, plus technique, chiffres très nets.^hanken|Hanken Grotesk|Plus douce et chaleureuse, ouverte, très lisible en petit.' | split: '^' -%}
+      {%- for f in fonts -%}
+        {%- assign parts = f | split: '|' -%}
+        <article class="sg__font sg__font--{{ parts[0] }}">
+          <p class="t-upper">{{ forloop.index }} — {{ parts[1] }}</p>
+          <p class="t-13 t-muted">{{ parts[2] }}</p>
+          <p class="t-display">Printemps<br>Été 2027</p>
+          <p class="t-32">Set Cuir Rose</p>
+          <p class="t-20">Une maison de mode.</p>
+          <p class="t-15">Texte de lecture pour une description de produit, sur deux ou trois lignes, afin de juger le gris, l’interlignage et le rythme.</p>
+          <p class="t-13">Shop&nbsp;&nbsp; Lookbook&nbsp;&nbsp; À propos&nbsp;&nbsp;&nbsp;&nbsp; Panier (2)</p>
+          <p class="t-13">Top Cuir Wine<br>350,00 €</p>
+          <p class="t-13 t-medium">Ajouter au panier — 500</p>
+          <p class="t-11 t-upper">Pièce unique · Livraison offerte</p>
+          <p class="t-13 t-muted">0123456789 € · àâçéèêëîïôœùû ÀÉÇ « guillemets »</p>
+        </article>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <section class="sg__block">
+    <div class="sg__head"><h2 class="t-upper">2 · Logo</h2><p class="t-13 t-muted">SVG inline, couleur pilotée en CSS (currentColor)</p></div>
+    <div class="sg__logos">
+      <div class="sg__logo-tile">
+        {%- render 'logo', id_suffix: 'sg1' -%}
+      </div>
+      <div class="sg__logo-tile" style="--logo-color: #FFFFFF;">
+        {%- assign sg_product = collections.all.products.first -%}
+        {%- if sg_product.featured_media -%}
+          {{ sg_product.featured_media.preview_image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: '' }}
+        {%- else -%}
+          <span style="position:absolute;inset:0;background:#111"></span>
+        {%- endif -%}
+        {%- render 'logo', id_suffix: 'sg2' -%}
+      </div>
+      <div class="sg__logo-tile" style="--logo-color: var(--color-text);">
+        {%- render 'logo', id_suffix: 'sg3' -%}
+      </div>
+    </div>
+    <p class="t-13 t-muted" style="margin-top: var(--space-3)">Turquoise (principal) · Blanc sur photo · Noir (secours)</p>
+
+    <div class="sg__head" style="margin-top: var(--space-8)"><h3 class="t-13 t-medium">Lisibilité dans le header (hauteur 64px)</h3></div>
+    <div class="sg__header-sizes">
+      {%- assign widths = '140,160,200' | split: ',' -%}
+      {%- for w in widths -%}
+        <div>
+          <span class="t-13 t-muted" style="width: 56px">{{ w }}px</span>
+          <span style="width: {{ w }}px">{%- render 'logo', id_suffix: w, decorative: true -%}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <section class="sg__block">
+    <div class="sg__head"><h2 class="t-upper">3 · Couleurs</h2></div>
+    <div class="sg__swatches">
+      {%- assign swatches = 'Fond|--color-bg|#FFFFFF|Fond de page^Texte|--color-text|#111111|18,9:1 sur blanc^Gris secondaire|--color-muted|#767676|4,5:1 sur blanc (AA)^Filet|--color-line|#E5E5E5|Filets 1px uniquement^Turquoise|--color-accent|#58C8B6|Fonds de bouton, pastille, taille choisie. Texte #111 dessus : 9,3:1^Turquoise foncé|--color-accent-ink|#2B8274|Texte turquoise si indispensable : 4,6:1' | split: '^' -%}
+      {%- for s in swatches -%}
+        {%- assign p = s | split: '|' -%}
+        <div class="sg__swatch">
+          <div class="sg__chip" style="background: var({{ p[1] }});"></div>
+          <p class="t-13 t-medium">{{ p[0] }}</p>
+          <p class="t-11 t-muted">{{ p[2] }} · {{ p[1] }}</p>
+          <p class="t-11">{{ p[3] }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <section class="sg__block">
+    <div class="sg__head"><h2 class="t-upper">4 · Échelle typographique</h2><p class="t-13 t-muted">Police active : {{ settings.font_family }}</p></div>
+    <div class="stack" style="--stack-space: var(--space-5)">
+      <p class="t-display">Grand titre — clamp()</p>
+      <p class="t-32">32 px — Titre rare</p>
+      <p class="t-20">20 px — Sous-titre, nom de produit en fiche</p>
+      <p class="t-15">15 px — Texte de lecture, descriptions longues.</p>
+      <p class="t-13">13 px — Texte d’interface (liens, prix, boutons, formulaires)</p>
+      <p class="t-11">11 px — Mentions, légendes</p>
+      <p class="t-upper">Micro-étiquette en majuscules</p>
+      <p class="t-13 t-medium">Graisse 500 — pour les rares accents</p>
+    </div>
+  </section>
+
+  <section class="sg__block">
+    <div class="sg__head"><h2 class="t-upper">5 · Composants</h2></div>
+    <div class="sg__components">
+      <div class="sg__narrow">
+        <h3 class="t-13 t-medium">Boutons</h3>
+        <button type="button" class="button button--full"><span class="button__label">Ajouter au panier</span></button>
+        <button type="button" class="button button--full"><span class="button__label">Commander</span></button>
+        <button type="button" class="button button--secondary button--full">Bouton secondaire</button>
+        <button type="button" class="button button--full" disabled>Épuisé</button>
+        <div class="sg__row">
+          <button type="button" class="button-text">Retirer</button>
+          <a href="#" class="link">Lien simple (souligné au survol)</a>
+          <a href="#" class="link link--underlined">Découvrir</a>
+        </div>
+        <p class="t-13">Panier <span class="count-bubble">2</span></p>
+      </div>
+
+      <div class="sg__narrow">
+        <h3 class="t-13 t-medium">Champs</h3>
+        <div class="field">
+          <label class="field__label" for="sg-email">E-mail</label>
+          <input class="input" type="email" id="sg-email" placeholder="vous@exemple.com" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="field__label" for="sg-email-err">E-mail (erreur)</label>
+          <input class="input" type="email" id="sg-email-err" value="adresse@" aria-invalid="true" aria-describedby="sg-email-err-msg">
+          <p class="form-message form-message--error" id="sg-email-err-msg">Saisissez une adresse e-mail valide.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="sg-select">Pays</label>
+          <select class="select" id="sg-select"><option>France</option><option>Belgique</option></select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="sg-msg">Message</label>
+          <textarea class="textarea" id="sg-msg"></textarea>
+        </div>
+        <label class="checkbox t-13"><input type="checkbox" checked> J’accepte de recevoir la newsletter</label>
+        <form class="inline-form" onsubmit="return false">
+          <label class="visually-hidden" for="sg-nl">E-mail</label>
+          <input class="input" type="email" id="sg-nl" placeholder="Votre e-mail">
+          <button class="button" type="submit">S’inscrire</button>
+        </form>
+      </div>
+
+      <div class="sg__narrow">
+        <h3 class="t-13 t-medium">Sélecteur de taille</h3>
+        <fieldset class="size-picker">
+          <legend class="size-picker__legend"><span>Taille</span><a href="#" class="link link--underlined t-muted">Guide des tailles</a></legend>
+          <div class="size-picker__options">
+            {%- assign sizes_demo = 'XS,S,M,L,XL' | split: ',' -%}
+            {%- for s in sizes_demo -%}
+              <div class="size-picker__option">
+                <input type="radio" name="sg-size" id="sg-size-{{ s }}" value="{{ s }}" {% if s == 'M' %}checked{% endif %} {% if s == 'L' %}data-unavailable{% endif %}>
+                <label for="sg-size-{{ s }}">{{ s }}{% if s == 'L' %}<span class="visually-hidden"> — épuisée</span>{% endif %}</label>
+              </div>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+        <p class="t-13">Mention pièce unique : <span class="t-upper">Pièce unique</span></p>
+      </div>
+
+      <div class="sg__narrow">
+        <h3 class="t-13 t-medium">Accordéons</h3>
+        <div>
+          <details class="accordion" open>
+            <summary><span class="accordion__title">Description</span></summary>
+            <div class="accordion__content rte t-13"><p>Texte de description du produit.</p></div>
+          </details>
+          <details class="accordion">
+            <summary><span class="accordion__title">Composition &amp; entretien</span></summary>
+            <div class="accordion__content rte t-13"><p>[À COMPLÉTER]</p></div>
+          </details>
+          <details class="accordion">
+            <summary><span class="accordion__title">Taille &amp; coupe</span></summary>
+            <div class="accordion__content rte t-13"><p>[À COMPLÉTER]</p></div>
+          </details>
+          <details class="accordion">
+            <summary><span class="accordion__title">Livraison &amp; retours</span></summary>
+            <div class="accordion__content rte t-13"><p>[À COMPLÉTER]</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg__block">
+    <div class="sg__head">
+      <h2 class="t-upper">6 · Cartes produit</h2>
+      <p class="t-13 t-muted">Format {{ settings.product_image_ratio }} · {{ settings.product_image_fit }} · survol = 2e photo</p>
+    </div>
+    <ul class="product-grid" role="list">
+      {%- for product in collections.all.products limit: 8 -%}
+        <li>{%- render 'product-card', product: product -%}</li>
+      {%- endfor -%}
+    </ul>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Styleguide (interne)",
+  "settings": []
+}
+{% endschema %}

@@ -1,49 +1,40 @@
-{% doc %}
-  Renders a responsive image that might be wrapped in a link.
+{%- doc -%}
+  Image responsive : image_url + image_tag avec srcset/sizes.
+  Lazy par défaut ; `priority: true` pour l'image principale du haut de page (eager + fetchpriority high).
 
-  When `width`, `height` and `crop` are provided, the image will be rendered
-  with a fixed aspect ratio.
-
-  Serves as an example of how to use the `image_url` filter and `image_tag` filter
-  as well as how you can use LiquidDoc to document your code.
-
-  @param {image} image - The image to be rendered
-  @param {string} [url] - An optional destination URL for the image
-  @param {string} [class] - Optional class to be added to the image wrapper
-  @param {number} [width] - The highest resolution width of the image to be rendered
-  @param {number} [height] - The highest resolution height of the image to be rendered
-  @param {string} [crop] - The crop position of the image
+  @param {image} image - L'image Shopify
+  @param {string} [sizes] - Attribut sizes (défaut : 100vw)
+  @param {string} [class] - Classe CSS sur <img>
+  @param {string} [alt] - Texte alternatif (sinon celui de l'image)
+  @param {boolean} [priority] - Image principale du haut de page
+  @param {number} [max_width] - Largeur maximale générée (défaut : 3840)
+  @param {string} [widths] - Liste de largeurs pour le srcset
 
   @example
-  {% render 'image', image: product.featured_image %}
-  {% render 'image', image: product.featured_image, url: product.url %}
-  {% render 'image',
-    class: 'product__image',
-    image: product.featured_image,
-    url: product.url,
-    width: 1200,
-    height: 800,
-    crop: 'center',
-  %}
-{% enddoc %}
-
-{% liquid
-  unless height
-    assign width = width | default: image.width
-  endunless
-
-  if url
-    assign wrapper = 'a'
+  {% render 'image', image: product.featured_media, sizes: '(min-width: 990px) 25vw, 50vw' %}
+{%- enddoc -%}
+{%- liquid
+  assign max_width = max_width | default: 3840
+  assign widths = widths | default: '360, 540, 720, 960, 1200, 1440, 1800, 2400, 3000, 3840'
+  assign sizes = sizes | default: '100vw'
+  assign alt_text = alt | default: image.alt | default: ''
+  if priority
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
   else
-    assign wrapper = 'div'
+    assign loading = 'lazy'
+    assign fetchpriority = 'auto'
   endif
-%}
-
-<{{ wrapper }}
-  class="image {{ class }}"
-  {% if url %}
-    href="{{ url }}"
-  {% endif %}
->
-  {{ image | image_url: width: width, height: height, crop: crop | image_tag }}
-</{{ wrapper }}>
+-%}
+{{-
+  image
+  | image_url: width: max_width
+  | image_tag:
+    widths: widths,
+    sizes: sizes,
+    alt: alt_text,
+    class: class,
+    loading: loading,
+    fetchpriority: fetchpriority,
+    decoding: 'async'
+-}}

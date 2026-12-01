@@ -1,0 +1,52 @@
+{%- doc -%}
+  Carte produit : photo (fond blanc, ratio fixe), 2e photo au survol (desktop),
+  nom et prix en 13px, « Épuisé » en gris. Rien d'autre : ni badge, ni pastille couleur.
+
+  @param {product} product - Le produit
+  @param {string} [sizes] - Attribut sizes des images
+  @param {boolean} [priority] - Première ligne au-dessus de la ligne de flottaison
+  @param {string} [heading_tag] - Balise du titre (défaut : h3)
+{%- enddoc -%}
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 1200px) calc((100vw - 112px) / 4), (min-width: 750px) calc((100vw - 88px) / 3), calc((100vw - 48px) / 2)'
+  assign heading_tag = heading_tag | default: 'h3'
+  assign first = product.featured_media
+  assign second = null
+  assign first_alt = first.alt | default: product.title
+  if settings.card_second_image and product.media.size > 1
+    assign second = product.media[1]
+  endif
+-%}
+<div class="card">
+  <div class="media media--product">
+    {%- if first -%}
+      {%- render 'image',
+        image: first.preview_image,
+        sizes: sizes,
+        class: 'card__image',
+        alt: first_alt,
+        priority: priority,
+        max_width: 1800
+      -%}
+      {%- if second -%}
+        {%- render 'image',
+          image: second.preview_image,
+          sizes: sizes,
+          class: 'card__image card__image--secondary',
+          alt: '',
+          max_width: 1800
+        -%}
+      {%- endif -%}
+    {%- else -%}
+      <div class="media--placeholder card__placeholder" aria-hidden="true">
+        {{- 'product-apparel-1' | placeholder_svg_tag -}}
+      </div>
+    {%- endif -%}
+  </div>
+  <div class="card__info">
+    <{{ heading_tag }} class="card__title t-13">
+      <a href="{{ product.url }}" class="card__link">{{ product.title | escape }}</a>
+    </{{ heading_tag }}>
+    {%- render 'price', product: product -%}
+  </div>
+</div>

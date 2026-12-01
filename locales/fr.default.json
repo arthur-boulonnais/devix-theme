@@ -1,0 +1,35 @@
+{
+  "general": {
+    "under_construction": "Page en cours de construction.",
+    "page": "Page {{ page }}",
+    "close": "Fermer",
+    "menu": "Menu",
+    "search": "Recherche",
+    "home": "Accueil"
+  },
+  "accessibility": {
+    "skip_to_content": "Aller au contenu",
+    "new_window": "S'ouvre dans une nouvelle fenêtre"
+  },
+  "products": {
+    "sold_out": "Épuisé",
+    "unique_piece": "Pièce unique",
+    "price": {
+      "from_html": "À partir de {{ price }}",
+      "regular": "Prix d'origine"
+    }
+  },
+  "password": {
+    "label": "Mot de passe",
+    "enter": "Entrer",
+    "error": "Mot de passe incorrect.",
+    "admin_html": "Propriétaire de la boutique ? <a href=\"{{ url }}\" class=\"link link--underlined\">Se connecter</a>"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Ajouter à Apple Wallet",
+    "expired": "Cette carte cadeau a expiré.",
+    "expires_on": "Expire le {{ expires_on }}",
+    "use_at_checkout": "Utilisez ce code au moment de commander.",
+    "shop_link": "Aller sur la boutique"
+  }
+}

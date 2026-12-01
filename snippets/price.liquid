@@ -1,0 +1,45 @@
+{%- doc -%}
+  Prix d'un produit ou d'une variante. Affiche « Épuisé » en gris si indisponible.
+  Pas de badge promo : un éventuel prix barré reste discret.
+
+  @param {product} [product] - Le produit
+  @param {variant} [variant] - Une variante précise (prioritaire sur product)
+  @param {boolean} [show_sold_out] - Afficher la mention « Épuisé » (défaut : true)
+{%- enddoc -%}
+{%- liquid
+  if variant
+    assign price = variant.price
+    assign compare_at = variant.compare_at_price
+    assign available = variant.available
+    assign varies = false
+  else
+    assign price = product.price
+    assign compare_at = product.compare_at_price
+    assign available = product.available
+    assign varies = product.price_varies
+  endif
+  if show_sold_out == false
+    assign sold_out_label = false
+  else
+    assign sold_out_label = true
+  endif
+-%}
+<span class="price">
+  <span class="price__regular">
+    {%- if varies -%}
+      {%- assign price_formatted = price | money -%}
+      {{ 'products.price.from_html' | t: price: price_formatted }}
+    {%- else -%}
+      {{ price | money }}
+    {%- endif -%}
+  </span>
+  {%- if compare_at > price -%}
+    <s class="price__compare">
+      <span class="visually-hidden">{{ 'products.price.regular' | t }}</span>
+      {{- compare_at | money -}}
+    </s>
+  {%- endif -%}
+  {%- if sold_out_label and available == false -%}
+    <span class="price__sold-out">{{ 'products.sold_out' | t }}</span>
+  {%- endif -%}
+</span>

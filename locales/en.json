@@ -1,0 +1,35 @@
+{
+  "general": {
+    "under_construction": "Page under construction.",
+    "page": "Page {{ page }}",
+    "close": "Close",
+    "menu": "Menu",
+    "search": "Search",
+    "home": "Home"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "new_window": "Opens in a new window"
+  },
+  "products": {
+    "sold_out": "Sold out",
+    "unique_piece": "One of a kind",
+    "price": {
+      "from_html": "From {{ price }}",
+      "regular": "Regular price"
+    }
+  },
+  "password": {
+    "label": "Password",
+    "enter": "Enter",
+    "error": "Incorrect password.",
+    "admin_html": "Store owner? <a href=\"{{ url }}\" class=\"link link--underlined\">Log in</a>"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Add to Apple Wallet",
+    "expired": "This gift card has expired.",
+    "expires_on": "Expires on {{ expires_on }}",
+    "use_at_checkout": "Use this code at checkout.",
+    "shop_link": "Go to the store"
+  }
+}
