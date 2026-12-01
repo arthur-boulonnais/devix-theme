@@ -63,10 +63,11 @@ Survol des liens : soulignement, jamais de passage au turquoise.
 
 ### Logo
 
-- Calligraphie avec déliés fins et grand paraphe. viewBox 1570 × 876 (~1,8:1).
+- Calligraphie avec déliés fins et grand paraphe. **Version 2** (déc. 2026), vectorisée depuis `references/logo/devix-logo-v2-source.webp` : viewBox 3960 × 2166 (~1,83:1). Ancienne version dans `references/logo/v1/`.
 - Fichiers : `assets/devix-logo-{turquoise,blanc,noir}.svg` ; PNG 2400px dans `references/logo/` pour checkout et e-mails.
+- Header : logo complet (option B validée), header plus haut (hauteur = logo + 16px).
 - Rendu en SVG inline, `fill: currentColor` piloté par une variable CSS, avec `aria-label="DEVIX"` et `<title>`.
-- Hero : 70 % de la largeur (desktop) / 88 % (mobile) par défaut. Header : jamais moins de 140px de large.
+- Hero : 42 % de la largeur (desktop) / 53 % (mobile) par défaut (réduit de 40 % à la demande du client). Header : jamais moins de 140px de large.
 - Jamais déformé, étiré, recadré, ni recréé en police. Pas d'ombre ni de halo.
 - Favicon : provisoire et neutre en attendant un monogramme.
 
@@ -92,7 +93,7 @@ Survol des liens : soulignement, jamais de passage au turquoise.
 Dans cet environnement cloud, la CLI Shopify a besoin du proxy :
 
 ```bash
-export SHOPIFY_HTTPS_PROXY=http://127.0.0.1:43581 NODE_USE_ENV_PROXY=1 SHOPIFY_CLI_NO_ANALYTICS=1
+export SHOPIFY_HTTPS_PROXY=$HTTPS_PROXY NODE_USE_ENV_PROXY=1 SHOPIFY_CLI_NO_ANALYTICS=1
 ```
 
 ```bash

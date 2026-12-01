@@ -43,8 +43,8 @@
         "s4"
       ],
       "settings": {
-        "logo_width_desktop": 70,
-        "logo_width_mobile": 88,
+        "logo_width_desktop": 42,
+        "logo_width_mobile": 53,
         "header_tone": "dark"
       }
     },

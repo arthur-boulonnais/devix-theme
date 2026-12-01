@@ -75,13 +75,13 @@
 
 .hero__logo {
   /* Jamais plus haut que l'écran moins le header (haut et bas) */
-  width: min(var(--hero-logo-w-mobile), calc((100svh - 2 * var(--header-height)) * 1570 / 876));
+  width: min(var(--hero-logo-w-mobile), calc((100svh - 2 * var(--header-height)) * 3960 / 2166));
   line-height: 0;
 }
 
 @media (min-width: 750px) {
   .hero__logo {
-    width: min(var(--hero-logo-w-desktop), calc((100svh - 2 * var(--header-height)) * 1570 / 876));
+    width: min(var(--hero-logo-w-desktop), calc((100svh - 2 * var(--header-height)) * 3960 / 2166));
   }
 }
 

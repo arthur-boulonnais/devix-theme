@@ -4,10 +4,10 @@
    ========================================================================== */
 
 /* ---------- Hauteur du header (option B : logo complet, header plus haut) ----------
-   Logo ~1,79:1 (viewBox 1570 × 876). Header = hauteur du logo + 16px. */
+   Logo ~1,83:1 (viewBox 3960 × 2166). Header = hauteur du logo + 16px. */
 :root {
   --header-logo-w: 140px;
-  --header-height: calc(var(--header-logo-w) * 876 / 1570 + 16px);
+  --header-height: calc(var(--header-logo-w) * 2166 / 3960 + 16px);
 }
 
 @media (min-width: 990px) {
