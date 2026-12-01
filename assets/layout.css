@@ -646,3 +646,8 @@ dialog::backdrop {
 .footer__big-logo .logo-svg {
   width: 100%;
 }
+
+/* Pas de double newsletter : si la page contient la section Newsletter, le footer masque la sienne */
+body:has(.section-newsletter) .footer__col--newsletter {
+  display: none;
+}

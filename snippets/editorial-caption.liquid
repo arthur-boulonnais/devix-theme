@@ -1,0 +1,11 @@
+{%- doc -%}
+  Légende + lien d'une image éditoriale.
+
+  @param {object} settings - Réglages de la section (caption, link, link_label)
+{%- enddoc -%}
+{%- if settings.caption != blank -%}
+  <p class="t-13">{{ settings.caption | escape }}</p>
+{%- endif -%}
+{%- if settings.link != blank and settings.link_label != blank -%}
+  <a href="{{ settings.link }}" class="link link--underlined t-13">{{ settings.link_label | escape }}</a>
+{%- endif -%}

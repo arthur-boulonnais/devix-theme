@@ -1,0 +1,97 @@
+{%- comment -%}
+  Diptyque : deux photos côte à côte sur toute la largeur, chacune avec un petit lien texte en bas à gauche.
+  Elles s'empilent en mobile.
+{%- endcomment -%}
+<div
+  class="diptych diptych--gap-{{ section.settings.gap }}{% if section.settings.full_bleed == false %} page-margin{% endif %} section"
+  style="--diptych-ratio: {{ section.settings.ratio }};"
+  data-fade
+>
+  {%- for block in section.blocks limit: 2 -%}
+    {%- liquid
+      assign image = block.settings.image
+      assign alt_text = block.settings.alt | default: image.alt | escape
+    -%}
+    <div class="diptych__item diptych__item--{{ block.settings.text_color }}" {{ block.shopify_attributes }}>
+      <div class="media media--cover diptych__media">
+        {%- if image != blank -%}
+          {%- render 'image', image: image, sizes: '(min-width: 750px) 50vw, 100vw', alt: alt_text -%}
+        {%- else -%}
+          <div class="media--placeholder diptych__placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</div>
+        {%- endif -%}
+      </div>
+      {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+        <a href="{{ block.settings.link }}" class="diptych__link">
+          <span class="diptych__label link--underlined t-13">{{ block.settings.link_label | escape }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Diptyque",
+  "tag": "section",
+  "class": "section-diptych",
+  "max_blocks": 2,
+  "settings": [
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Format des photos",
+      "options": [
+        { "value": "4 / 5", "label": "4:5" },
+        { "value": "3 / 4", "label": "3:4" },
+        { "value": "2 / 3", "label": "2:3" },
+        { "value": "1 / 1", "label": "1:1" }
+      ],
+      "default": "4 / 5"
+    },
+    {
+      "type": "select",
+      "id": "gap",
+      "label": "Espace entre les photos",
+      "options": [
+        { "value": "none", "label": "Aucun" },
+        { "value": "fine", "label": "Fin" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_bleed",
+      "label": "Bord à bord (sans marges)",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "Portrait, 2000 × 2500 px minimum." },
+        { "type": "text", "id": "alt", "label": "Texte alternatif" },
+        { "type": "text", "id": "link_label", "label": "Texte du lien", "default": "Découvrir" },
+        { "type": "url", "id": "link", "label": "Lien" },
+        {
+          "type": "select",
+          "id": "text_color",
+          "label": "Couleur du lien",
+          "options": [
+            { "value": "dark", "label": "Noir (photo claire)" },
+            { "value": "light", "label": "Blanc (photo sombre)" }
+          ],
+          "default": "dark"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Diptyque",
+      "blocks": [{ "type": "image" }, { "type": "image" }]
+    }
+  ]
+}
+{% endschema %}

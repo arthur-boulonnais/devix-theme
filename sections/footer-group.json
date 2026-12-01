@@ -36,7 +36,7 @@
           "type": "newsletter",
           "settings": {
             "heading": "Newsletter",
-            "text": "<p>Nouvelles pièces et lookbooks, quelques fois par saison.</p>"
+            "text": "<p>Nouvelles pièces et lookbooks.</p>"
           }
         }
       },

@@ -1,0 +1,96 @@
+{%- comment -%}
+  Image éditoriale : une photo plein écran (image ordinateur + image mobile), légende courte, lien optionnel.
+{%- endcomment -%}
+{%- liquid
+  assign desktop_image = section.settings.image_desktop | default: section.settings.image_mobile
+  assign mobile_image = section.settings.image_mobile
+  assign alt_text = section.settings.alt | default: desktop_image.alt | escape
+-%}
+<div class="editorial editorial--{{ section.settings.height }} editorial--caption-{{ section.settings.caption_position }} section" data-fade>
+  <div class="editorial__media media media--cover">
+    {%- if desktop_image != blank -%}
+      <picture>
+        {%- if mobile_image != blank -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ mobile_image | image_url: width: 750 }} 750w, {{ mobile_image | image_url: width: 1100 }} 1100w, {{ mobile_image | image_url: width: 1500 }} 1500w"
+            sizes="100vw"
+            width="{{ mobile_image.width }}"
+            height="{{ mobile_image.height }}"
+          >
+        {%- endif -%}
+        {%- render 'image', image: desktop_image, sizes: '100vw', alt: alt_text -%}
+      </picture>
+    {%- else -%}
+      <div class="media--placeholder editorial__placeholder">{{ 'lifestyle-2' | placeholder_svg_tag }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.link != blank -%}
+      <a
+        href="{{ section.settings.link }}"
+        class="editorial__cover-link"
+        aria-label="{{ section.settings.link_label | default: alt_text | escape }}"
+        tabindex="-1"
+      ></a>
+    {%- endif -%}
+
+    {%- if section.settings.caption_position == 'overlay' -%}
+      <div class="editorial__caption editorial__caption--{{ section.settings.text_color }} page-margin">
+        {%- render 'editorial-caption', settings: section.settings -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.caption_position == 'below' -%}
+    <div class="editorial__caption page-margin">
+      {%- render 'editorial-caption', settings: section.settings -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Image éditoriale",
+  "tag": "section",
+  "class": "section-editorial",
+  "settings": [
+    { "type": "image_picker", "id": "image_desktop", "label": "Image ordinateur (paysage)", "info": "2880 × 1800 px minimum." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Image mobile (portrait)", "info": "1500 × 2668 px minimum." },
+    { "type": "text", "id": "alt", "label": "Texte alternatif" },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Hauteur",
+      "options": [
+        { "value": "screen", "label": "Plein écran" },
+        { "value": "natural", "label": "Format de la photo" }
+      ],
+      "default": "screen"
+    },
+    { "type": "text", "id": "caption", "label": "Légende", "default": "Printemps–été" },
+    { "type": "text", "id": "link_label", "label": "Texte du lien", "default": "Voir la collection" },
+    { "type": "url", "id": "link", "label": "Lien" },
+    {
+      "type": "select",
+      "id": "caption_position",
+      "label": "Position de la légende",
+      "options": [
+        { "value": "below", "label": "Sous la photo" },
+        { "value": "overlay", "label": "Sur la photo, en bas à gauche" }
+      ],
+      "default": "below"
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "label": "Couleur du texte sur la photo",
+      "options": [
+        { "value": "dark", "label": "Noir" },
+        { "value": "light", "label": "Blanc" }
+      ],
+      "default": "light"
+    }
+  ],
+  "presets": [{ "name": "Image éditoriale" }]
+}
+{% endschema %}

@@ -56,10 +56,123 @@
         "products_to_show": 8,
         "link_label": "Tout voir"
       }
+    },
+    "diptych": {
+      "type": "diptych",
+      "blocks": {
+        "d1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1578.jpg",
+            "alt": "Set en cuir rose frangé, porté",
+            "link_label": "Découvrir",
+            "link": "shopify://collections/set",
+            "text_color": "dark"
+          }
+        },
+        "d2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1586.jpg",
+            "alt": "Set en denim bleu, porté",
+            "link_label": "Découvrir",
+            "link": "shopify://collections/all",
+            "text_color": "dark"
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2"
+      ],
+      "settings": {
+        "ratio": "4 / 5",
+        "gap": "none",
+        "full_bleed": true
+      }
+    },
+    "editorial": {
+      "type": "editorial-image",
+      "settings": {
+        "image_desktop": "shopify://shop_images/IMG_1598.jpg",
+        "alt": "Set à pois noir et blanc, porté",
+        "height": "screen",
+        "caption": "Collection actuelle",
+        "link_label": "Voir la collection",
+        "link": "shopify://collections/all",
+        "caption_position": "below",
+        "text_color": "light"
+      }
+    },
+    "lookbook": {
+      "type": "lookbook-grid",
+      "blocks": {
+        "l1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1571.jpg",
+            "alt": "Top en cuir bordeaux, porté",
+            "width": "two-thirds",
+            "ratio": "4 / 5",
+            "align": "start"
+          }
+        },
+        "l2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1574.jpg",
+            "alt": "Set en cuir violet, porté",
+            "width": "third",
+            "ratio": "2 / 3",
+            "align": "end"
+          }
+        },
+        "l3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1561.heic",
+            "alt": "Set en cuir jaune citron, porté",
+            "width": "half",
+            "ratio": "4 / 5",
+            "align": "start"
+          }
+        },
+        "l4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1595.jpg",
+            "alt": "Veste en cuir turquoise, portée",
+            "width": "half",
+            "ratio": "1 / 1",
+            "align": "center"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4"
+      ],
+      "settings": {
+        "heading": ""
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Newsletter",
+        "text": "<p>Nouvelles pièces et lookbooks.</p>",
+        "button_label": "S'inscrire"
+      }
     }
   },
   "order": [
     "hero",
-    "collection"
+    "diptych",
+    "collection",
+    "editorial",
+    "lookbook",
+    "newsletter"
   ]
 }
