@@ -5,7 +5,7 @@
     "announcement": {
       "type": "announcement-bar",
       "settings": {
-        "text": "Livraison offerte en France et en Belgique",
+        "text": "Livraison en France et en Belgique",
         "link": "",
         "style": "accent"
       }

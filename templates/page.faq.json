@@ -6,51 +6,178 @@
         "hide_title": false
       }
     },
-    "faq": {
+    "pieces": {
       "type": "faq",
       "blocks": {
         "q1": {
           "type": "question",
           "settings": {
-            "question": "[À COMPLÉTER]",
-            "answer": "<p>[À COMPLÉTER]</p>"
+            "question": "Les pièces sont-elles vraiment uniques ?",
+            "answer": "<p>La plupart des pièces DEVIX existent en un seul exemplaire : la mention « Pièce unique » apparaît alors sur la fiche produit. Certaines pièces, comme les t-shirts, sont proposées en plusieurs tailles.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
-            "question": "[À COMPLÉTER]",
-            "answer": "<p>[À COMPLÉTER]</p>"
+            "question": "Une pièce est épuisée. Va-t-elle revenir ?",
+            "answer": "<p>Une pièce unique ne revient pas. Pour découvrir les nouvelles pièces dès leur mise en ligne, inscrivez-vous à la newsletter en bas de page.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
-            "question": "[À COMPLÉTER]",
-            "answer": "<p>[À COMPLÉTER]</p>"
-          }
-        },
-        "q4": {
-          "type": "question",
-          "settings": {
-            "question": "[À COMPLÉTER]",
-            "answer": "<p>[À COMPLÉTER]</p>"
+            "question": "Les couleurs des photos sont-elles fidèles ?",
+            "answer": "<p>Nous faisons tout pour que les photos restent au plus près de la couleur réelle de chaque pièce. Selon les réglages de votre écran, une légère différence reste possible.</p>"
           }
         }
       },
       "block_order": [
         "q1",
         "q2",
-        "q3",
-        "q4"
+        "q3"
       ],
       "settings": {
-        "heading": "Questions fréquentes"
+        "heading": "Les pièces"
+      }
+    },
+    "tailles": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Comment choisir ma taille ?",
+            "answer": "<p>La taille de chaque pièce est indiquée sur sa fiche produit, dans la description ou dans l'onglet « Taille &amp; coupe ». En cas de doute, écrivez-nous avec vos mesures : nous vous conseillerons.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Puis-je connaître les mesures exactes d'une pièce ?",
+            "answer": "<p>Oui. Envoyez-nous un message depuis la page <a href=\"/pages/contact\">Contact</a> en précisant le nom de la pièce.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2"
+      ],
+      "settings": {
+        "heading": "Tailles"
+      }
+    },
+    "commande": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Quels moyens de paiement acceptez-vous ?",
+            "answer": "<p>Les moyens de paiement disponibles s'affichent à l'étape du paiement. Le paiement est entièrement sécurisé.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Puis-je modifier ou annuler ma commande ?",
+            "answer": "<p>Contactez-nous au plus vite depuis la page <a href=\"/pages/contact\">Contact</a> en indiquant votre numéro de commande. [À COMPLÉTER : conditions de modification et d'annulation]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2"
+      ],
+      "settings": {
+        "heading": "Commande et paiement"
+      }
+    },
+    "livraison": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Où livrez-vous ?",
+            "answer": "<p>Nous livrons actuellement en France et en Belgique.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Quels sont les délais et les frais de livraison ?",
+            "answer": "<p>[À COMPLÉTER : délai de préparation, délai de livraison et tarifs]. Le montant exact s'affiche avant le paiement.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Comment suivre ma commande ?",
+            "answer": "<p>Dès l'expédition, vous recevez un e-mail de confirmation avec le suivi de votre colis.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {
+        "heading": "Livraison"
+      }
+    },
+    "retours": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Puis-je retourner une pièce ?",
+            "answer": "<p>[À COMPLÉTER : délai et conditions de retour]. Tous les détails figurent dans notre <a href=\"/policies/refund-policy\">politique de remboursement</a>.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Quand serai-je remboursé·e ?",
+            "answer": "<p>[À COMPLÉTER : délai de remboursement après réception du retour].</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2"
+      ],
+      "settings": {
+        "heading": "Retours et remboursements"
+      }
+    },
+    "entretien": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Comment entretenir une pièce en cuir ?",
+            "answer": "<p>La composition et l'entretien de chaque pièce sont précisés sur sa fiche produit. En règle générale, le cuir se confie à un professionnel pour le nettoyage et se range à l'abri de la lumière et de l'humidité.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1"
+      ],
+      "settings": {
+        "heading": "Entretien"
       }
     }
   },
   "order": [
     "main",
-    "faq"
+    "pieces",
+    "tailles",
+    "commande",
+    "livraison",
+    "retours",
+    "entretien"
   ]
 }
