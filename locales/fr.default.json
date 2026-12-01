@@ -26,7 +26,21 @@
     "price": {
       "from_html": "À partir de {{ price }}",
       "regular": "Prix d'origine"
-    }
+    },
+    "add_to_cart": "Ajouter au panier",
+    "choose_option": "Choisir : {{ option }}",
+    "choose_option_error": "Choisissez une option : {{ option }}.",
+    "unavailable": "Indisponible",
+    "size_guide": "Guide des tailles",
+    "zoom": "Agrandir la photo {{ index }} sur {{ total }}",
+    "gallery": "Photos du produit",
+    "media_counter": "Photo {{ current }} sur {{ total }}",
+    "close_zoom": "Fermer",
+    "composition": "Composition",
+    "care": "Entretien",
+    "origin": "Fabrication",
+    "adding": "Ajout en cours…",
+    "recommendations": "Vous aimerez aussi"
   },
   "password": {
     "label": "Mot de passe",
@@ -77,5 +91,19 @@
     "country": "Pays / région",
     "language": "Langue",
     "update": "Mettre à jour"
+  },
+  "collections": {
+    "count": {
+      "one": "{{ count }} pièce",
+      "other": "{{ count }} pièces"
+    },
+    "empty": "Aucun produit pour le moment.",
+    "title": "Collections"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page {{ current }} sur {{ total }}"
   }
 }

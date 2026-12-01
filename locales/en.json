@@ -26,7 +26,21 @@
     "price": {
       "from_html": "From {{ price }}",
       "regular": "Regular price"
-    }
+    },
+    "add_to_cart": "Add to bag",
+    "choose_option": "Select: {{ option }}",
+    "choose_option_error": "Please select an option: {{ option }}.",
+    "unavailable": "Unavailable",
+    "size_guide": "Size guide",
+    "zoom": "Enlarge image {{ index }} of {{ total }}",
+    "gallery": "Product images",
+    "media_counter": "Image {{ current }} of {{ total }}",
+    "close_zoom": "Close",
+    "composition": "Composition",
+    "care": "Care",
+    "origin": "Made in",
+    "adding": "Adding…",
+    "recommendations": "You may also like"
   },
   "password": {
     "label": "Password",
@@ -77,5 +91,19 @@
     "country": "Country / region",
     "language": "Language",
     "update": "Update"
+  },
+  "collections": {
+    "count": {
+      "one": "{{ count }} piece",
+      "other": "{{ count }} pieces"
+    },
+    "empty": "No products yet.",
+    "title": "Collections"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{ current }} of {{ total }}"
   }
 }

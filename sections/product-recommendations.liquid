@@ -1,0 +1,50 @@
+{%- comment -%}
+  « Vous aimerez aussi » : 4 produits issus des recommandations Shopify, chargés en différé.
+  Si Shopify n'a pas encore de recommandations, on peut afficher une collection de secours.
+{%- endcomment -%}
+<product-recommendations
+  class="recommendations page-margin section"
+  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent=related"
+>
+  {%- if recommendations.performed? -%}
+    {%- liquid
+      assign items = recommendations.products
+      if recommendations.products_count == 0
+        if section.settings.fallback_collection != blank
+          assign items = section.settings.fallback_collection.products
+        elsif product.collections.size > 0
+          assign items = product.collections.first.products
+        endif
+      endif
+      assign shown = 0
+    -%}
+    {%- capture cards -%}
+      {%- for item in items -%}
+        {%- if item.id == product.id or shown >= section.settings.limit -%}{%- continue -%}{%- endif -%}
+        {%- assign shown = shown | plus: 1 -%}
+        <li>{%- render 'product-card', product: item -%}</li>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if shown > 0 -%}
+      <div class="section-head">
+        <h2 class="t-13">{{ section.settings.heading | escape }}</h2>
+      </div>
+      <ul class="product-grid" role="list">{{ cards }}</ul>
+    {%- endif -%}
+  {%- endif -%}
+</product-recommendations>
+
+{% schema %}
+{
+  "name": "Vous aimerez aussi",
+  "tag": "section",
+  "class": "section-recommendations",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Vous aimerez aussi" },
+    { "type": "range", "id": "limit", "label": "Nombre de produits", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "collection", "id": "fallback_collection", "label": "Collection de secours", "info": "Utilisée tant que Shopify n'a pas assez de données pour recommander. Par défaut : la première collection du produit." }
+  ],
+  "presets": [{ "name": "Vous aimerez aussi" }],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

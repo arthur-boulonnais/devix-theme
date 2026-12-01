@@ -1,0 +1,30 @@
+{%- doc -%}
+  Contenu d'un accordéon de fiche produit : métachamp produit (prioritaire), sinon texte, sinon page.
+  N'affiche rien si tout est vide (l'accordéon est alors masqué).
+
+  @param {object} block - Le bloc « accordion »
+  @param {product} product - Le produit
+{%- enddoc -%}
+{%- liquid
+  assign key = block.settings.metafield_key | strip
+  assign mf = null
+  if key != blank
+    assign mf = product.metafields.custom[key]
+  endif
+-%}
+{%- if mf != blank -%}
+  {%- case mf.type -%}
+    {%- when 'rich_text_field' -%}
+      {{ mf | metafield_tag }}
+    {%- when 'page_reference' -%}
+      {{ mf.value.content }}
+    {%- when 'multi_line_text_field', 'single_line_text_field' -%}
+      <p>{{ mf.value | escape | newline_to_br }}</p>
+    {%- else -%}
+      {{ mf | metafield_tag }}
+  {%- endcase -%}
+{%- elsif block.settings.content != blank -%}
+  {{ block.settings.content }}
+{%- elsif block.settings.page != blank -%}
+  {{ block.settings.page.content }}
+{%- endif -%}

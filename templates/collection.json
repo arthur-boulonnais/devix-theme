@@ -1,8 +1,12 @@
 {
   "sections": {
     "main": {
-      "type": "main-placeholder",
-      "settings": {}
+      "type": "main-collection",
+      "settings": {
+        "products_per_page": 48,
+        "show_description": false,
+        "campaign_every_rows": 3
+      }
     }
   },
   "order": [

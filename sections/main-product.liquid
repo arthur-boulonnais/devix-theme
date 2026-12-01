@@ -1,0 +1,350 @@
+{%- comment -%}
+  Fiche produit éditoriale.
+  Desktop : photos empilées à gauche (~62 %), colonne d'infos sticky à droite (~38 %).
+  Mobile : carrousel scroll-snap avec compteur « 1/5 », infos dessous, bouton d'achat collé en bas.
+  Aucun sélecteur de couleur. Sélecteur de taille seulement si le produit a plusieurs tailles.
+{%- endcomment -%}
+{{ 'section-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign has_choice = false
+  assign choice_option_name = ''
+  for option in product.options_with_values
+    assign oname = option.name | downcase
+    if option.values.size > 1
+      unless oname contains 'couleur' or oname contains 'color' or oname contains 'colour'
+        assign has_choice = true
+        if choice_option_name == blank
+          assign choice_option_name = option.name
+        endif
+      endunless
+    endif
+  endfor
+
+  assign needs_selection = false
+  if has_choice and product.selected_variant == blank
+    assign needs_selection = true
+  endif
+
+  assign is_unique = false
+  if product.metafields.custom.piece_unique.value == true
+    assign is_unique = true
+  elsif product.has_only_default_variant and current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity <= 1
+    assign is_unique = true
+  endif
+
+  assign media_count = product.media.size
+  assign form_id = 'ProductForm-' | append: section.id
+  assign size_guide_id = 'SizeGuide-' | append: section.id
+
+  assign has_size_guide = false
+  for block in section.blocks
+    if block.type == 'accordion' and block.settings.is_size_guide
+      capture guide_content
+        render 'product-accordion-content', block: block, product: product
+      endcapture
+      if guide_content != blank
+        assign has_size_guide = true
+      endif
+    endif
+  endfor
+-%}
+
+<product-page
+  class="product"
+  data-section-id="{{ section.id }}"
+  data-choose-error="{{ 'products.choose_option_error' | t: option: '%option%' | escape }}"
+>
+  <div class="product__grid">
+    {%- comment -%} Photos {%- endcomment -%}
+    <div class="product__media">
+      <media-gallery class="gallery">
+        <ul class="gallery__list" role="list" aria-label="{{ 'products.gallery' | t }}" tabindex="0">
+          {%- for media in product.media -%}
+            {%- assign media_alt = media.alt | default: product.title | escape -%}
+            <li class="gallery__item" data-index="{{ forloop.index }}">
+              {%- case media.media_type -%}
+                {%- when 'video' -%}
+                  <div class="media media--product gallery__video">
+                    {{ media | video_tag: controls: true, playsinline: true, muted: true, preload: 'metadata', image_size: '1500x' }}
+                  </div>
+                {%- when 'external_video' -%}
+                  <div class="media media--product gallery__video">
+                    {{ media | external_video_tag: loading: 'lazy' }}
+                  </div>
+                {%- else -%}
+                  <button
+                    type="button"
+                    class="gallery__zoom media media--product"
+                    data-zoom-index="{{ forloop.index0 }}"
+                    aria-label="{{ 'products.zoom' | t: index: forloop.index, total: media_count }}"
+                    aria-haspopup="dialog"
+                  >
+                    {%- render 'image',
+                      image: media.preview_image,
+                      sizes: '(min-width: 990px) 60vw, 100vw',
+                      alt: media_alt,
+                      priority: forloop.first,
+                      max_width: 2400
+                    -%}
+                  </button>
+              {%- endcase -%}
+            </li>
+          {%- else -%}
+            <li class="gallery__item">
+              <div class="media media--product media--placeholder">
+                {{- 'product-apparel-1' | placeholder_svg_tag: 'card__placeholder' -}}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if media_count > 1 -%}
+          <p class="gallery__counter t-11" aria-hidden="true"><span data-gallery-current>1</span>/{{ media_count }}</p>
+        {%- endif -%}
+      </media-gallery>
+    </div>
+
+    {%- comment -%} Infos {%- endcomment -%}
+    <div class="product__info page-margin">
+      <div class="product__sticky">
+        <div class="product__heading">
+          <h1 class="product__title t-15">{{ product.title | escape }}</h1>
+          <div class="product__price t-15" data-product-price>
+            {%- if needs_selection -%}
+              {%- render 'price', product: product -%}
+            {%- else -%}
+              {%- render 'price', variant: current_variant -%}
+            {%- endif -%}
+          </div>
+          {%- if is_unique -%}
+            <p class="product__unique t-upper">{{ 'products.unique_piece' | t }}</p>
+          {%- endif -%}
+        </div>
+
+        {%- form 'product', product, id: form_id, class: 'product-form', novalidate: 'novalidate' -%}
+          <input
+            type="hidden"
+            name="id"
+            value="{% unless needs_selection %}{{ current_variant.id }}{% endunless %}"
+            data-variant-id
+          >
+
+          {%- for option in product.options_with_values -%}
+            {%- assign oname = option.name | downcase -%}
+            {%- if oname contains 'couleur' or oname contains 'color' or oname contains 'colour' -%}
+              {%- continue -%}
+            {%- endif -%}
+            {%- if option.values.size > 1 -%}
+              <fieldset class="size-picker product-form__option" data-option-position="{{ option.position }}">
+                <legend class="size-picker__legend">
+                  <span>{{ option.name | escape }}</span>
+                  {%- if has_size_guide and forloop.first -%}
+                    <a href="#{{ size_guide_id }}" class="link link--underlined t-muted" data-size-guide-link>{{ 'products.size_guide' | t }}</a>
+                  {%- endif -%}
+                </legend>
+                <div class="size-picker__options">
+                  {%- for value in option.values -%}
+                    {%- capture input_id -%}{{ section.id }}-{{ option.position }}-{{ forloop.index }}{%- endcapture -%}
+                    <div class="size-picker__option">
+                      <input
+                        type="radio"
+                        id="{{ input_id }}"
+                        name="option-{{ option.position }}"
+                        value="{{ value | escape }}"
+                        {% if needs_selection == false and value == option.selected_value %}
+                          checked
+                        {% endif %}
+                        {% unless value.available %}
+                          data-unavailable
+                        {% endunless %}
+                      >
+                      <label for="{{ input_id }}">
+                        {{- value | escape -}}
+                        <span class="visually-hidden" data-sold-out-hint {% if value.available %}hidden{% endif %}> — {{ 'products.sold_out' | t }}</span>
+                      </label>
+                    </div>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- elsif product.has_only_default_variant == false -%}
+              <p class="product-form__static t-13 t-muted">{{ option.name | escape }} : {{ option.values.first | escape }}</p>
+            {%- endif -%}
+          {%- endfor -%}
+
+          <div class="product-form__buy">
+            <button
+              type="submit"
+              name="add"
+              class="button button--full"
+              data-add-button
+              {% if needs_selection == false and current_variant.available == false %}
+                disabled
+              {% endif %}
+            >
+              <span class="button__label" data-add-label>
+                {%- if needs_selection -%}
+                  {{ 'products.add_to_cart' | t }}
+                {%- elsif current_variant.available -%}
+                  {{ 'products.add_to_cart' | t }}
+                {%- else -%}
+                  {{ 'products.sold_out' | t }}
+                {%- endif -%}
+              </span>
+            </button>
+          </div>
+          <p class="form-message form-message--error product-form__error" role="alert" data-form-error hidden></p>
+        {%- endform -%}
+
+        <div class="product__accordions">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'description' -%}
+                {%- if product.description != blank -%}
+                  <details class="accordion" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+                    <summary><span class="accordion__title">{{ block.settings.title | escape }}</span></summary>
+                    <div class="accordion__content rte t-13">{{ product.description }}</div>
+                  </details>
+                {%- endif -%}
+
+              {%- when 'composition' -%}
+                {%- liquid
+                  assign composition = product.metafields.custom.composition
+                  assign care = product.metafields.custom.entretien
+                  assign origin = product.metafields.custom.fabrication
+                -%}
+                {%- if composition != blank or care != blank or origin != blank or block.settings.content != blank -%}
+                  <details class="accordion" {{ block.shopify_attributes }}>
+                    <summary><span class="accordion__title">{{ block.settings.title | escape }}</span></summary>
+                    <div class="accordion__content rte t-13">
+                      {%- if composition != blank -%}
+                        <p><span class="t-muted">{{ 'products.composition' | t }}</span><br>{{ composition.value | escape | newline_to_br }}</p>
+                      {%- endif -%}
+                      {%- if care != blank -%}
+                        <p><span class="t-muted">{{ 'products.care' | t }}</span><br>{{ care.value | escape | newline_to_br }}</p>
+                      {%- endif -%}
+                      {%- if origin != blank -%}
+                        <p><span class="t-muted">{{ 'products.origin' | t }}</span><br>{{ origin.value | escape }}</p>
+                      {%- endif -%}
+                      {%- if composition == blank and care == blank and origin == blank -%}
+                        {{ block.settings.content }}
+                      {%- endif -%}
+                    </div>
+                  </details>
+                {%- endif -%}
+
+              {%- when 'accordion' -%}
+                {%- capture accordion_content -%}
+                  {%- render 'product-accordion-content', block: block, product: product -%}
+                {%- endcapture -%}
+                {%- if accordion_content != blank -%}
+                  <details
+                    class="accordion"
+                    {% if block.settings.is_size_guide %}
+                      id="{{ size_guide_id }}"
+                    {% endif %}
+                    {{ block.shopify_attributes }}
+                  >
+                    <summary><span class="accordion__title">{{ block.settings.title | escape }}</span></summary>
+                    <div class="accordion__content rte t-13">{{ accordion_content }}</div>
+                  </details>
+                {%- endif -%}
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Variantes pour le JS (aucune donnée de couleur n'est affichée) {%- endcomment -%}
+  <script type="application/json" data-product-variants>
+    [
+      {%- for variant in product.variants -%}
+        {
+          "id": {{ variant.id }},
+          "options": {{ variant.options | json }},
+          "available": {{ variant.available | json }},
+          "price": {{ variant.price | money | json }},
+          "compare_at_price": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | json }}{% else %}null{% endif %}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  </script>
+
+  {%- comment -%} Zoom plein écran (lightbox légère) {%- endcomment -%}
+  {%- if media_count > 0 -%}
+    <dialog class="lightbox" aria-label="{{ 'products.gallery' | t }}" data-lightbox data-scroll-lock>
+      <button type="button" class="lightbox__close button-text" data-lightbox-close>{{ 'products.close_zoom' | t }}</button>
+      <ul class="lightbox__list" role="list">
+        {%- for media in product.media -%}
+          {%- if media.media_type == 'image' -%}
+            {%- assign zoom_alt = media.alt | default: product.title -%}
+            <li class="lightbox__item" data-lightbox-index="{{ forloop.index0 }}">
+              {%- render 'image',
+                image: media.preview_image,
+                sizes: '100vw',
+                alt: zoom_alt,
+                max_width: 3000
+              -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </dialog>
+  {%- endif -%}
+</product-page>
+
+{% schema %}
+{
+  "name": "Fiche produit",
+  "tag": "section",
+  "class": "section-main-product",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Les photos viennent du produit (Produits > photos). Le format se règle dans Paramètres du thème > Photos produit."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titre", "default": "Description" },
+        { "type": "checkbox", "id": "open", "label": "Ouvert par défaut", "default": false }
+      ]
+    },
+    {
+      "type": "composition",
+      "name": "Composition & entretien",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titre", "default": "Composition & entretien" },
+        {
+          "type": "paragraph",
+          "content": "Lit les métachamps produit custom.composition, custom.entretien et custom.fabrication."
+        },
+        { "type": "richtext", "id": "content", "label": "Texte de secours", "info": "Affiché si aucun métachamp n'est rempli." }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordéon",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titre", "default": "Livraison & retours" },
+        {
+          "type": "text",
+          "id": "metafield_key",
+          "label": "Métachamp produit (optionnel)",
+          "info": "Clé dans l'espace « custom », par exemple guide_tailles. Prioritaire sur le texte."
+        },
+        { "type": "richtext", "id": "content", "label": "Texte" },
+        { "type": "page", "id": "page", "label": "Ou contenu d'une page", "info": "Par exemple la page Livraison & retours." },
+        { "type": "checkbox", "id": "is_size_guide", "label": "C'est le guide des tailles", "info": "Affiche le lien « Guide des tailles » à côté du sélecteur de taille.", "default": false }
+      ]
+    }
+  ]
+}
+{% endschema %}

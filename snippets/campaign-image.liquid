@@ -1,0 +1,36 @@
+{%- doc -%}
+  Photo de campagne pleine largeur intercalée dans une grille (image ordinateur + image mobile).
+
+  @param {object} block - Bloc « campaign » (image_desktop, image_mobile, alt, caption, link)
+{%- enddoc -%}
+{%- liquid
+  assign desktop_image = block.settings.image_desktop | default: block.settings.image_mobile
+  assign mobile_image = block.settings.image_mobile
+  assign alt_text = block.settings.alt | default: desktop_image.alt | escape
+-%}
+<figure class="campaign">
+  <div class="campaign__media media media--cover">
+    {%- if desktop_image != blank -%}
+      <picture>
+        {%- if mobile_image != blank -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ mobile_image | image_url: width: 750 }} 750w, {{ mobile_image | image_url: width: 1100 }} 1100w, {{ mobile_image | image_url: width: 1500 }} 1500w"
+            sizes="100vw"
+            width="{{ mobile_image.width }}"
+            height="{{ mobile_image.height }}"
+          >
+        {%- endif -%}
+        {%- render 'image', image: desktop_image, sizes: '100vw', alt: alt_text -%}
+      </picture>
+    {%- else -%}
+      <div class="media--placeholder campaign__placeholder">{{ 'lifestyle-2' | placeholder_svg_tag }}</div>
+    {%- endif -%}
+    {%- if block.settings.link != blank -%}
+      <a href="{{ block.settings.link }}" class="campaign__link" aria-label="{{ block.settings.caption | default: alt_text | escape }}"></a>
+    {%- endif -%}
+  </div>
+  {%- if block.settings.caption != blank -%}
+    <figcaption class="t-11 t-muted campaign__caption">{{ block.settings.caption | escape }}</figcaption>
+  {%- endif -%}
+</figure>

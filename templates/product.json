@@ -1,11 +1,59 @@
 {
   "sections": {
     "main": {
-      "type": "main-placeholder",
+      "type": "main-product",
+      "blocks": {
+        "description": {
+          "type": "description",
+          "settings": {
+            "title": "Description",
+            "open": true
+          }
+        },
+        "composition": {
+          "type": "composition",
+          "settings": {
+            "title": "Composition & entretien",
+            "content": "<p>[À COMPLÉTER]</p>"
+          }
+        },
+        "size": {
+          "type": "accordion",
+          "settings": {
+            "title": "Taille & coupe",
+            "metafield_key": "guide_tailles",
+            "content": "",
+            "is_size_guide": true
+          }
+        },
+        "shipping": {
+          "type": "accordion",
+          "settings": {
+            "title": "Livraison & retours",
+            "metafield_key": "",
+            "content": "<p>[À COMPLÉTER]</p>",
+            "is_size_guide": false
+          }
+        }
+      },
+      "block_order": [
+        "description",
+        "composition",
+        "size",
+        "shipping"
+      ],
       "settings": {}
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "Vous aimerez aussi",
+        "limit": 4
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "recommendations"
   ]
 }

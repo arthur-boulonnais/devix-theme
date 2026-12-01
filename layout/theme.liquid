@@ -30,7 +30,12 @@
       window.themeStrings = {
         cartError: {{ 'cart.error' | t | json }},
         cartUpdating: {{ 'cart.updating' | t | json }},
-        itemAdded: {{ 'cart.item_added' | t | json }}
+        itemAdded: {{ 'cart.item_added' | t | json }},
+        addToCart: {{ 'products.add_to_cart' | t | json }},
+        soldOut: {{ 'products.sold_out' | t | json }},
+        unavailable: {{ 'products.unavailable' | t | json }},
+        adding: {{ 'products.adding' | t | json }},
+        regularPrice: {{ 'products.price.regular' | t | json }}
       };
     </script>
     <script src="{{ 'theme.js' | asset_url }}" defer></script>

@@ -1,0 +1,98 @@
+{%- comment -%}
+  Page Boutique / collection : titre + nombre de pièces, grille 4 / 3 / 2 colonnes, pas de filtres.
+  Option : une photo de campagne pleine largeur toutes les X lignes (comptées sur ordinateur, 4 produits par ligne).
+{%- endcomment -%}
+{%- liquid
+  assign per_page = section.settings.products_per_page
+  assign campaign_count = section.blocks.size
+  assign every = section.settings.campaign_every_rows | times: 4
+-%}
+<div class="collection page-margin">
+  <div class="collection__head">
+    <h1 class="t-13">{{ collection.title | escape }}</h1>
+    <p class="t-13 t-muted">{{ 'collections.count' | t: count: collection.products_count }}</p>
+  </div>
+  {%- if section.settings.show_description and collection.description != blank -%}
+    <div class="collection__description rte t-13">{{ collection.description }}</div>
+  {%- endif -%}
+
+  {%- paginate collection.products by per_page -%}
+    {%- if collection.products.size > 0 -%}
+      <ul class="product-grid collection__grid" role="list">
+        {%- for product in collection.products -%}
+          {%- liquid
+            assign priority = false
+            if forloop.index <= 4 and paginate.current_page == 1
+              assign priority = true
+            endif
+          -%}
+          <li>{%- render 'product-card', product: product, priority: priority, heading_tag: 'h2' -%}</li>
+
+          {%- if campaign_count > 0 and every > 0 and forloop.last == false -%}
+            {%- assign position = forloop.index | modulo: every -%}
+            {%- if position == 0 -%}
+              {%- assign campaign_index = forloop.index | divided_by: every | minus: 1 | modulo: campaign_count -%}
+              {%- assign block = section.blocks[campaign_index] -%}
+              <li class="collection__campaign" {{ block.shopify_attributes }}>
+                {%- render 'campaign-image', block: block -%}
+              </li>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="collection__empty t-13">{{ 'collections.empty' | t }}</p>
+    {%- endif -%}
+
+    {%- if paginate.pages > 1 -%}
+      <nav class="pagination t-13" aria-label="{{ 'pagination.label' | t }}">
+        {%- if paginate.previous -%}
+          <a href="{{ paginate.previous.url }}" class="link link--underlined" rel="prev">{{ 'pagination.previous' | t }}</a>
+        {%- else -%}
+          <span></span>
+        {%- endif -%}
+        <span class="t-muted">{{ 'pagination.page' | t: current: paginate.current_page, total: paginate.pages }}</span>
+        {%- if paginate.next -%}
+          <a href="{{ paginate.next.url }}" class="link link--underlined" rel="next">{{ 'pagination.next' | t }}</a>
+        {%- else -%}
+          <span></span>
+        {%- endif -%}
+      </nav>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Grille de la collection",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "label": "Produits par page", "min": 8, "max": 48, "step": 4, "default": 48 },
+    { "type": "checkbox", "id": "show_description", "label": "Afficher la description de la collection", "default": false },
+    {
+      "type": "range",
+      "id": "campaign_every_rows",
+      "label": "Photo de campagne toutes les X lignes",
+      "info": "Ajoutez des blocs « Photo de campagne » pour activer. Compté sur ordinateur (4 produits par ligne).",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    }
+  ],
+  "blocks": [
+    {
+      "type": "campaign",
+      "name": "Photo de campagne",
+      "settings": [
+        { "type": "image_picker", "id": "image_desktop", "label": "Image ordinateur (paysage)" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Image mobile (portrait)" },
+        { "type": "text", "id": "alt", "label": "Texte alternatif" },
+        { "type": "text", "id": "caption", "label": "Légende (optionnelle)" },
+        { "type": "url", "id": "link", "label": "Lien (optionnel)" }
+      ]
+    }
+  ]
+}
+{% endschema %}

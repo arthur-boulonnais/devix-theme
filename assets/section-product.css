@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Fiche produit
+   ========================================================================== */
+.product {
+  display: block;
+  padding-bottom: var(--space-8);
+}
+
+.product__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 990px) {
+  .product__grid {
+    grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+    align-items: start;
+  }
+}
+
+/* ---------- Photos ---------- */
+.gallery {
+  position: relative;
+  display: block;
+}
+
+.gallery__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gallery__list::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery__list:focus-visible {
+  outline-offset: -4px;
+}
+
+.gallery__item {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.gallery__zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  cursor: zoom-in;
+}
+
+.gallery__zoom:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+.gallery__video video,
+.gallery__video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 0;
+}
+
+.gallery__counter {
+  position: absolute;
+  right: var(--margin);
+  bottom: var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 990px) {
+  .gallery__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter);
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-left: var(--margin);
+  }
+
+  .gallery__counter {
+    display: none;
+  }
+}
+
+/* ---------- Colonne d'infos ---------- */
+.product__info {
+  padding-top: var(--space-6);
+}
+
+@media (min-width: 990px) {
+  .product__info {
+    align-self: stretch;
+    padding-top: 0;
+    padding-left: var(--space-7);
+  }
+}
+
+.product__sticky {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+@media (min-width: 990px) {
+  .product__sticky {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+    max-width: 440px;
+    padding-top: var(--space-6);
+  }
+}
+
+.product__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.product__unique {
+  margin-top: var(--space-3);
+}
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.product-form__error {
+  margin-top: calc(var(--space-3) * -1);
+}
+
+/* Mobile : bouton d'achat collé en bas de l'écran */
+@media (max-width: 989px) {
+  .product-form__buy {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 30;
+    padding: var(--space-3) var(--margin) calc(var(--space-3) + env(safe-area-inset-bottom));
+    background: var(--color-bg);
+    border-top: var(--line);
+  }
+
+  .template-product .footer {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- Zoom plein écran ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-bg);
+}
+
+.lightbox[open] {
+  animation: fade-in var(--duration) var(--ease-out);
+}
+
+.lightbox.is-closing {
+  animation: fade-out var(--duration-fast) var(--ease-out) forwards;
+}
+
+.lightbox::backdrop {
+  background: var(--color-bg);
+}
+
+.lightbox__close {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--margin);
+  z-index: 2;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  background: var(--color-bg);
+}
+
+.lightbox__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+}
+
+.lightbox__item img {
+  width: 100%;
+  height: auto;
+  cursor: zoom-out;
+}
+
+/* ---------- Vous aimerez aussi ---------- */
+/* Vide tant que non chargé : reste « visible » (1px) pour que le chargement différé se déclenche */
+.recommendations:empty {
+  min-height: 1px;
+  margin-block: 0;
+}
