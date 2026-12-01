@@ -22,7 +22,7 @@
         {%- for product in collection.products -%}
           {%- liquid
             assign priority = false
-            if forloop.index <= 4 and paginate.current_page == 1
+            if forloop.index <= 2 and paginate.current_page == 1
               assign priority = true
             endif
           -%}

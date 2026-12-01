@@ -50,18 +50,38 @@
         {{ block.shopify_attributes }}
       >
         {%- if block.settings.video != blank -%}
-          {{
-            block.settings.video
-            | video_tag:
-              autoplay: true,
-              loop: true,
-              muted: true,
-              playsinline: true,
-              controls: false,
-              preload: 'metadata',
-              class: 'hero__media',
-              image_size: '1920x'
-          }}
+          {%- liquid
+            assign video = block.settings.video
+            assign best_source = null
+            for source in video.sources
+              if source.format == 'mp4' and source.height <= 1080
+                if best_source == null or source.height > best_source.height
+                  assign best_source = source
+                endif
+              endif
+            endfor
+            if best_source == null
+              assign best_source = video.sources | where: 'format', 'mp4' | first
+            endif
+          -%}
+          <video
+            class="hero__media"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="{{ video.preview_image | image_url: width: 1920 }}"
+            {% if alt_text != blank %}
+              role="img" aria-label="{{ alt_text }}"
+            {% else %}
+              aria-hidden="true"
+            {% endif %}
+          >
+            {%- if best_source -%}
+              <source src="{{ best_source.url }}" type="{{ best_source.mime_type }}">
+            {%- endif -%}
+          </video>
         {%- elsif desktop_image != blank -%}
           <picture>
             {%- if mobile_image != blank -%}

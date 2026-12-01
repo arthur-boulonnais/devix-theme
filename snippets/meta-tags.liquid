@@ -10,7 +10,7 @@
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
+  assign og_description = page_description | default: settings.seo_description | default: shop.description | default: shop.name
 
   if request.page_type == 'product'
     assign og_type = 'product'
@@ -28,9 +28,18 @@
   {%- unless page_title contains shop.name %} – {{ shop.name }}{% endunless -%}
 </title>
 
-{%- if page_description -%}
-  <meta name="description" content="{{ page_description | escape }}">
-{%- endif -%}
+{%- liquid
+  assign meta_description = page_description | default: settings.seo_description
+  if meta_description == blank
+    if request.page_type == 'collection' and collection.products_count > 0
+      assign count_label = 'collections.count' | t: count: collection.products_count
+      assign meta_description = collection.title | append: ' – ' | append: count_label | append: ' – ' | append: shop.name
+    else
+      assign meta_description = page_title | append: ' – ' | append: shop.name
+    endif
+  endif
+-%}
+<meta name="description" content="{{ meta_description | strip_html | escape }}">
 
 <link rel="canonical" href="{{ canonical_url }}">
 
