@@ -44,6 +44,13 @@ Turquoise **interdit** : texte turquoise sur blanc, texte blanc sur turquoise, g
 Focus clavier : `outline: 2px solid #111; outline-offset: 2px` (un anneau turquoise peut s'ajouter, jamais remplacer).
 Survol des liens : soulignement, jamais de passage au turquoise.
 
+### DA « Nuancier d'atelier » (pages éditoriales, validée en déc. 2026 à la demande du client : « trop blanc »)
+
+- Fonds pastel tirés des matières, **toujours avec texte #111** : `--tint-rose #F7E1E6`, `--tint-citron #F5F0C8`, `--tint-lilas #ECE3F5`, `--tint-menthe #E1F3EF`, `--tint-sable #F1E8DB`, `--tint-ciel #E2EBF6`. Classe `.tint .tint--xxx` via le snippet `tint-class` et le réglage « Fond » des sections. Gris secondaire sur fond teinté : #595959.
+- Une couleur par page : À propos = rose, FAQ = citron, Contact = menthe, 404 = lilas, Recherche = ciel, pages légales/politiques = sable.
+- Étiquette `.tag-label` façon étiquette de vêtement (« N° 01 — La maison »).
+- Le turquoise signature reste réservé au logo et aux boutons (la « menthe » n'en est qu'une teinte très pâle).
+
 ### Typographie
 
 - Échelle : 11 / 13 / 15 / 20 / 32 px + `clamp()` pour les rares grands titres. Texte d'interface à 13px.
