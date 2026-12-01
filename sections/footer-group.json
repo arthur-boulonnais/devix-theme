@@ -8,7 +8,7 @@
         "shop": {
           "type": "menu",
           "settings": {
-            "heading": "Shop",
+            "heading": "Boutique",
             "menu": "main-menu"
           }
         },
