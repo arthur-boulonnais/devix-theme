@@ -2,15 +2,18 @@
   "sections": {
     "main": {
       "type": "main-404",
-      "settings": {}
+      "settings": {
+        "background": "lilas"
+      }
     },
     "collection": {
       "type": "featured-collection",
       "settings": {
-        "heading": "Nouveautés",
+        "heading": "Les pièces du moment",
         "collection": "",
         "products_to_show": 4,
-        "link_label": "Tout voir"
+        "link_label": "Tout voir",
+        "background": "none"
       }
     }
   },

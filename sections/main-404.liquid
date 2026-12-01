@@ -1,6 +1,6 @@
-<div class="not-found page-margin">
-  <p class="t-11 t-muted">404</p>
-  <h1 class="t-32">{{ 'not_found.title' | t }}</h1>
+<div class="not-found page-margin{% render 'tint-class', background: section.settings.background %}">
+  <p class="tag-label">404</p>
+  <h1 class="not-found__title t-display">{{ 'not_found.title' | t }}</h1>
   <p class="t-15">{{ 'not_found.text' | t }}</p>
   <a href="{{ routes.all_products_collection_url }}" class="link link--underlined t-13">{{ 'not_found.link' | t }}</a>
 </div>
@@ -9,6 +9,22 @@
 {
   "name": "Page 404",
   "tag": "section",
-  "settings": []
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Fond",
+      "options": [
+        { "value": "none", "label": "Blanc" },
+        { "value": "rose", "label": "Rose" },
+        { "value": "citron", "label": "Citron" },
+        { "value": "lilas", "label": "Lilas" },
+        { "value": "menthe", "label": "Menthe" },
+        { "value": "sable", "label": "Sable" },
+        { "value": "ciel", "label": "Ciel" }
+      ],
+      "default": "lilas"
+    }
+  ]
 }
 {% endschema %}

@@ -1,0 +1,6 @@
+{%- doc -%}
+  Classe CSS du fond « nuancier » d'une section (réglage `background`).
+
+  @param {string} background - none | rose | citron | lilas | menthe | sable | ciel
+{%- enddoc -%}
+{%- if background != blank and background != 'none' %} tint tint--{{ background }}{% endif -%}

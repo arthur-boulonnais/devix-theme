@@ -2,7 +2,7 @@
   assign collection = section.settings.collection | default: collections.all
   assign limit = section.settings.products_to_show
 -%}
-<div class="featured-collection page-margin section" data-fade>
+<div class="featured-collection page-margin section{% render 'tint-class', background: section.settings.background %}" data-fade>
   <div class="section-head">
     {%- if section.settings.heading != blank -%}
       <h2 class="t-13">{{ section.settings.heading | escape }}</h2>
@@ -40,7 +40,22 @@
     { "type": "text", "id": "heading", "label": "Titre", "default": "Nouveautés" },
     { "type": "collection", "id": "collection", "label": "Collection", "info": "Vide : tous les produits." },
     { "type": "range", "id": "products_to_show", "label": "Nombre de produits", "min": 2, "max": 24, "step": 1, "default": 8 },
-    { "type": "text", "id": "link_label", "label": "Texte du lien", "default": "Tout voir" }
+    { "type": "text", "id": "link_label", "label": "Texte du lien", "default": "Tout voir" },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Fond",
+      "options": [
+        { "value": "none", "label": "Blanc" },
+        { "value": "rose", "label": "Rose" },
+        { "value": "citron", "label": "Citron" },
+        { "value": "lilas", "label": "Lilas" },
+        { "value": "menthe", "label": "Menthe" },
+        { "value": "sable", "label": "Sable" },
+        { "value": "ciel", "label": "Ciel" }
+      ],
+      "default": "none"
+    }
   ],
   "presets": [{ "name": "Collection" }]
 }

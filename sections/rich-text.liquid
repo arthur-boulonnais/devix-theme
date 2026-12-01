@@ -1,7 +1,7 @@
 {%- comment -%}
   Texte éditorial réutilisable : titre (taille au choix), texte, lien optionnel.
 {%- endcomment -%}
-<div class="rich-text rich-text--{{ section.settings.layout }} page-margin section" data-fade>
+<div class="rich-text rich-text--{{ section.settings.layout }} page-margin section{% render 'tint-class', background: section.settings.background %}" data-fade>
   {%- if section.settings.heading != blank -%}
     <h2 class="rich-text__heading {{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
   {%- endif -%}
@@ -47,6 +47,21 @@
         { "value": "center", "label": "Centré" }
       ],
       "default": "split"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Fond",
+      "options": [
+        { "value": "none", "label": "Blanc" },
+        { "value": "rose", "label": "Rose" },
+        { "value": "citron", "label": "Citron" },
+        { "value": "lilas", "label": "Lilas" },
+        { "value": "menthe", "label": "Menthe" },
+        { "value": "sable", "label": "Sable" },
+        { "value": "ciel", "label": "Ciel" }
+      ],
+      "default": "none"
     }
   ],
   "presets": [{ "name": "Texte" }]

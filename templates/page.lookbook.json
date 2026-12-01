@@ -1,12 +1,13 @@
 {
   "sections": {
     "intro": {
-      "type": "rich-text",
+      "type": "page-header",
       "settings": {
-        "heading": "Lookbook",
-        "heading_size": "t-13",
+        "label": "Lookbook",
+        "heading": "",
+        "heading_size": "t-display",
         "text": "",
-        "layout": "stacked"
+        "background": "lilas"
       }
     },
     "grid": {
