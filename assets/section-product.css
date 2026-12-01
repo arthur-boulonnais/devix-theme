@@ -91,6 +91,17 @@
   .gallery__counter {
     display: none;
   }
+
+  /* 2 photos par ligne (réglage « Photos sur ordinateur ») */
+  .gallery--two .gallery__list,
+  .gallery--featured .gallery__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery--featured .gallery__item:first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 /* ---------- Colonne d'infos ---------- */

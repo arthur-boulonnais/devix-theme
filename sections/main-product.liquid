@@ -36,6 +36,11 @@
   endif
 
   assign media_count = product.media.size
+  if section.settings.gallery_layout == 'one'
+    assign gallery_sizes = '(min-width: 990px) 60vw, 100vw'
+  else
+    assign gallery_sizes = '(min-width: 990px) 30vw, 100vw'
+  endif
   assign form_id = 'ProductForm-' | append: section.id
   assign size_guide_id = 'SizeGuide-' | append: section.id
 
@@ -60,7 +65,7 @@
   <div class="product__grid">
     {%- comment -%} Photos {%- endcomment -%}
     <div class="product__media">
-      <media-gallery class="gallery">
+      <media-gallery class="gallery gallery--{{ section.settings.gallery_layout }}">
         <ul class="gallery__list" role="list" aria-label="{{ 'products.gallery' | t }}" tabindex="0">
           {%- for media in product.media -%}
             {%- assign media_alt = media.alt | default: product.title | escape -%}
@@ -84,7 +89,7 @@
                   >
                     {%- render 'image',
                       image: media.preview_image,
-                      sizes: '(min-width: 990px) 60vw, 100vw',
+                      sizes: gallery_sizes,
                       alt: media_alt,
                       priority: forloop.first,
                       max_width: 2400
@@ -302,8 +307,19 @@
   "class": "section-main-product",
   "settings": [
     {
+      "type": "select",
+      "id": "gallery_layout",
+      "label": "Photos sur ordinateur",
+      "options": [
+        { "value": "two", "label": "2 par ligne" },
+        { "value": "featured", "label": "La première en grand, puis 2 par ligne" },
+        { "value": "one", "label": "1 par ligne" }
+      ],
+      "default": "two"
+    },
+    {
       "type": "paragraph",
-      "content": "Les photos viennent du produit (Produits > photos). Le format se règle dans Paramètres du thème > Photos produit."
+      "content": "Sur mobile, les photos défilent toujours en carrousel. Le format se règle dans Paramètres du thème > Photos produit."
     }
   ],
   "blocks": [

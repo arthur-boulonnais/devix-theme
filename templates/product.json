@@ -42,7 +42,9 @@
         "size",
         "shipping"
       ],
-      "settings": {}
+      "settings": {
+        "gallery_layout": "two"
+      }
     },
     "recommendations": {
       "type": "product-recommendations",
