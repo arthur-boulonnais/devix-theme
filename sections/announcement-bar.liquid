@@ -1,0 +1,44 @@
+{%- if section.settings.text != blank -%}
+  <div class="announcement announcement--{{ section.settings.style }}">
+    <p class="announcement__text page-margin">
+      {%- if section.settings.link != blank -%}
+        <a href="{{ section.settings.link }}" class="link">{{ section.settings.text | escape }}</a>
+      {%- else -%}
+        {{- section.settings.text | escape -}}
+      {%- endif -%}
+    </p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Barre d'annonce",
+  "class": "section-announcement",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Texte",
+      "info": "Court. Laisser vide ou masquer la section pour la désactiver.",
+      "default": "Livraison offerte en France et en Belgique"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Lien (optionnel)"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "accent", "label": "Fond turquoise, texte noir" },
+        { "value": "plain", "label": "Fond blanc, filet" }
+      ],
+      "default": "accent"
+    }
+  ],
+  "presets": [{ "name": "Barre d'annonce" }],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

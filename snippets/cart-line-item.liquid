@@ -1,0 +1,83 @@
+{%- doc -%}
+  Ligne de panier (tiroir et page /cart).
+  Pièce unique (stock suivi = 1) : seulement « Retirer ». Sinon : quantité − / + et « Retirer ».
+  Aucune option couleur affichée.
+
+  @param {line_item} item - La ligne
+  @param {number} index - Position (1-based) de la ligne dans le panier
+{%- enddoc -%}
+{%- liquid
+  assign is_unique = false
+  if item.variant.inventory_management == 'shopify' and item.variant.inventory_policy == 'deny' and item.variant.inventory_quantity <= 1
+    assign is_unique = true
+  endif
+  assign max_qty = ''
+  if item.variant.inventory_management == 'shopify' and item.variant.inventory_policy == 'deny'
+    assign max_qty = item.variant.inventory_quantity
+  endif
+  assign title_escaped = item.product.title | escape
+-%}
+<li class="line-item" data-line-key="{{ item.key }}" data-index="{{ index }}">
+  <a href="{{ item.url }}" class="line-item__media media media--product" tabindex="-1" aria-hidden="true">
+    {%- if item.image -%}
+      {%- render 'image', image: item.image, sizes: '120px', alt: '', max_width: 360, widths: '120, 180, 240, 360', eager: true -%}
+    {%- endif -%}
+  </a>
+
+  <div class="line-item__info">
+    <div class="line-item__row">
+      <a href="{{ item.url }}" class="link line-item__title">{{ title_escaped }}</a>
+      <span class="line-item__price price">
+        {%- if item.original_line_price > item.final_line_price -%}
+          <s class="price__compare">{{ item.original_line_price | money }}</s>
+        {%- endif -%}
+        {{- item.final_line_price | money -}}
+      </span>
+    </div>
+
+    {%- unless item.product.has_only_default_variant -%}
+      <ul role="list" class="line-item__options t-muted">
+        {%- for option in item.options_with_values -%}
+          {%- assign option_name = option.name | downcase -%}
+          {%- unless option_name contains 'couleur' or option_name contains 'color' or option_name contains 'colour' -%}
+            <li>{{ option.name | escape }} : {{ option.value | escape }}</li>
+          {%- endunless -%}
+        {%- endfor -%}
+      </ul>
+    {%- endunless -%}
+
+    {%- for discount in item.line_level_discount_allocations -%}
+      <p class="t-muted t-11">{{ discount.discount_application.title | escape }} (−{{ discount.amount | money }})</p>
+    {%- endfor -%}
+
+    <div class="line-item__actions">
+      {%- if is_unique -%}
+        <span class="t-muted">{{ 'products.unique_piece' | t }}</span>
+      {%- else -%}
+        <div class="quantity" role="group" aria-label="{{ 'cart.quantity' | t }}">
+          <button type="button" class="quantity__button" data-qty-change="-1" aria-label="{{ 'cart.decrease' | t: title: title_escaped }}">−</button>
+          <input
+            class="quantity__input"
+            type="number"
+            inputmode="numeric"
+            min="0"
+            {% if max_qty != '' %}max="{{ max_qty }}"{% endif %}
+            value="{{ item.quantity }}"
+            aria-label="{{ 'cart.quantity' | t }} — {{ title_escaped }}"
+            data-qty-input
+          >
+          <button
+            type="button"
+            class="quantity__button"
+            data-qty-change="1"
+            aria-label="{{ 'cart.increase' | t: title: title_escaped }}"
+            {% if max_qty != '' and item.quantity >= max_qty %}disabled{% endif %}
+          >+</button>
+        </div>
+      {%- endif -%}
+      <button type="button" class="button-text line-item__remove" data-remove aria-label="{{ 'cart.remove_item' | t: title: title_escaped }}">
+        {{- 'cart.remove' | t -}}
+      </button>
+    </div>
+  </div>
+</li>

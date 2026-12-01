@@ -1,6 +1,27 @@
 {
   "type": "header",
   "name": "Groupe header",
-  "sections": {},
-  "order": []
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "Livraison offerte en France et en Belgique",
+        "link": "",
+        "style": "accent"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "layout": "center",
+        "menu": "main-menu",
+        "show_search": false,
+        "show_account": false
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
 }

@@ -1,0 +1,114 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign show_account = false
+  if section.settings.show_account and shop.customer_accounts_enabled
+    assign show_account = true
+  endif
+-%}
+<header
+  class="header header--logo-{{ section.settings.layout }}"
+  data-header
+>
+  <div class="header__inner page-margin">
+    <div class="header__start">
+      <button
+        type="button"
+        class="header__menu-toggle button-text"
+        aria-haspopup="dialog"
+        aria-controls="MenuDrawer"
+        aria-expanded="false"
+        data-menu-open
+      >
+        {{- 'general.menu' | t -}}
+      </button>
+
+      {%- if menu.links.size > 0 -%}
+        <nav class="header__nav" aria-label="{{ 'general.main_navigation' | t }}">
+          <ul class="header__nav-list" role="list">
+            {%- for link in menu.links -%}
+              <li>
+                <a
+                  href="{{ link.url }}"
+                  class="link"
+                  {% if link.current or link.child_active %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  {{- link.title | escape -}}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+
+    <a href="{{ routes.root_url }}" class="header__logo" data-header-logo>
+      {%- render 'logo', id_suffix: 'header' -%}
+    </a>
+
+    <div class="header__end">
+      {%- if section.settings.show_search -%}
+        <a href="{{ routes.search_url }}" class="link header__util">{{ 'general.search' | t }}</a>
+      {%- endif -%}
+      {%- if show_account -%}
+        <a href="{{ routes.account_url }}" class="link header__util">{{ 'general.account' | t }}</a>
+      {%- endif -%}
+      <a
+        href="{{ routes.cart_url }}"
+        class="link header__cart"
+        aria-label="{{ 'cart.count_label' | t: count: cart.item_count }}"
+        data-cart-link
+      >
+        <span aria-hidden="true">{{ 'cart.link' | t }}</span>
+        <span class="count-bubble" aria-hidden="true" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>
+          {{- cart.item_count -}}
+        </span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{%- render 'menu-drawer', menu: menu, show_account: show_account -%}
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Position du logo",
+      "options": [
+        { "value": "center", "label": "Au centre" },
+        { "value": "left", "label": "À gauche" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "info": "Contenu > Menus. Exemple : Shop, Lookbook, À propos.",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Lien « Recherche »",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Lien « Compte »",
+      "default": false
+    },
+    {
+      "type": "paragraph",
+      "content": "Sur la page d'accueil, si la première section est le « Hero logo fixe », le header devient transparent et sans logo par-dessus les photos."
+    }
+  ]
+}
+{% endschema %}

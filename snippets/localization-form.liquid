@@ -1,0 +1,47 @@
+{%- doc -%}
+  Sélecteur pays / langue (Shopify Markets). N'apparaît que s'il y a plus d'un pays ou d'une langue.
+  Envoi automatique au changement (JS), bouton visible sans JavaScript.
+
+  @param {string} id_prefix - Préfixe unique pour les id des champs
+{%- enddoc -%}
+{%- liquid
+  assign show_country = false
+  assign show_language = false
+  if localization.available_countries.size > 1
+    assign show_country = true
+  endif
+  if localization.available_languages.size > 1
+    assign show_language = true
+  endif
+-%}
+{%- if show_country or show_language -%}
+  <localization-form>
+    {%- form 'localization', class: 'localization' -%}
+      {%- if show_country -%}
+        <div class="field">
+          <label class="field__label" for="{{ id_prefix }}-country">{{ 'localization.country' | t }}</label>
+          <select class="select" name="country_code" id="{{ id_prefix }}-country">
+            {%- for country in localization.available_countries -%}
+              <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
+                {{- country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- endif -%}
+      {%- if show_language -%}
+        <div class="field">
+          <label class="field__label" for="{{ id_prefix }}-language">{{ 'localization.language' | t }}</label>
+          <select class="select" name="language_code" id="{{ id_prefix }}-language">
+            {%- for language in localization.available_languages -%}
+              <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>
+                {{- language.endonym_name | capitalize -}}
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- endif -%}
+      <noscript><button type="submit" class="button button--secondary">{{ 'localization.update' | t }}</button></noscript>
+    {%- endform -%}
+  </localization-form>
+{%- endif -%}

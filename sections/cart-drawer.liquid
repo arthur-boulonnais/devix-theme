@@ -1,0 +1,33 @@
+{%- comment -%}
+  Tiroir panier. Section statique (id « cart-drawer ») rendue dans layout/theme.liquid,
+  re-rendue via la Section Rendering API après chaque ajout / modification.
+{%- endcomment -%}
+<cart-drawer>
+  <dialog id="CartDrawer" class="drawer" aria-labelledby="CartDrawerTitle" data-scroll-lock>
+    <div
+      class="drawer__inner"
+      data-cart-section="cart-drawer"
+      data-cart-count-value="{{ cart.item_count }}"
+      data-cart-count-label="{{ 'cart.count_label' | t: count: cart.item_count }}"
+    >
+      <div class="drawer__header page-margin">
+        <h2 id="CartDrawerTitle" class="t-13">
+          {{- 'cart.title' | t -}}
+          {%- if cart.item_count > 0 %} ({{ cart.item_count }}){% endif -%}
+        </h2>
+        <button type="button" class="button-text" data-drawer-close>{{ 'general.close' | t }}</button>
+      </div>
+      <div class="drawer__body page-margin">
+        {%- render 'cart-contents', context: 'drawer' -%}
+      </div>
+    </div>
+    <p class="visually-hidden" role="status" aria-live="polite" data-cart-status></p>
+  </dialog>
+</cart-drawer>
+
+{% schema %}
+{
+  "name": "Tiroir panier",
+  "settings": []
+}
+{% endschema %}

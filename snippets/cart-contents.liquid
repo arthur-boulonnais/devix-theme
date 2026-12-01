@@ -1,0 +1,46 @@
+{%- doc -%}
+  Contenu du panier (lignes + récapitulatif), partagé par le tiroir et la page /cart.
+
+  @param {string} context - 'drawer' ou 'page'
+{%- enddoc -%}
+{%- liquid
+  if settings.cart_shipping_note != blank
+    assign shipping_note = settings.cart_shipping_note | escape
+  else
+    assign shipping_note = 'cart.shipping_note' | t
+  endif
+-%}
+{%- if cart.item_count > 0 -%}
+  <cart-items class="cart__items">
+    <ul role="list" class="cart__list">
+      {%- for item in cart.items -%}
+        {%- render 'cart-line-item', item: item, index: forloop.index -%}
+      {%- endfor -%}
+    </ul>
+  </cart-items>
+
+  <div class="cart__summary">
+    {%- for discount in cart.cart_level_discount_applications -%}
+      <div class="cart__row t-muted">
+        <span>{{ 'cart.discount' | t }} — {{ discount.title | escape }}</span>
+        <span>−{{ discount.total_allocated_amount | money }}</span>
+      </div>
+    {%- endfor -%}
+    <div class="cart__row">
+      <span>{{ 'cart.subtotal' | t }}</span>
+      <span class="price">{{ cart.total_price | money_with_currency }}</span>
+    </div>
+    <p class="t-11 t-muted">{{ shipping_note }}</p>
+    <form action="{{ routes.cart_url }}" method="post" class="cart__checkout">
+      <button type="submit" name="checkout" class="button button--full">{{ 'cart.checkout' | t }}</button>
+    </form>
+    {%- if context == 'drawer' and settings.cart_type == 'drawer' -%}
+      <a href="{{ routes.cart_url }}" class="link link--underlined t-11 cart__view">{{ 'cart.view_cart' | t }}</a>
+    {%- endif -%}
+  </div>
+{%- else -%}
+  <div class="cart__empty">
+    <p>{{ 'cart.empty' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="link link--underlined">{{ 'cart.continue' | t }}</a>
+  </div>
+{%- endif -%}

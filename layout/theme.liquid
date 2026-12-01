@@ -3,12 +3,12 @@
   <head>
     {%- render 'meta-tags' -%}
 
-    {%- assign font_file = settings.font_family | default: 'inter-tight' | append: '.woff2' -%}
-    {{ font_file | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'inter-tight.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 
     {%- render 'css-variables' -%}
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'layout.css' | asset_url | stylesheet_tag }}
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 96, height: 96 }}">
@@ -19,6 +19,18 @@
 
     <script>
       document.documentElement.classList.replace('no-js', 'js');
+      window.routes = {
+        root: {{ routes.root_url | json }},
+        cart_url: {{ routes.cart_url | json }},
+        cart_add_url: {{ routes.cart_add_url | json }},
+        cart_change_url: {{ routes.cart_change_url | json }}
+      };
+      window.themeSettings = { cartType: {{ settings.cart_type | default: 'drawer' | json }} };
+      window.themeStrings = {
+        cartError: {{ 'cart.error' | t | json }},
+        cartUpdating: {{ 'cart.updating' | t | json }},
+        itemAdded: {{ 'cart.item_added' | t | json }}
+      };
     </script>
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
 
@@ -35,5 +47,9 @@
     </main>
 
     {% sections 'footer-group' %}
+
+    {%- unless template.name == 'cart' -%}
+      {% section 'cart-drawer' %}
+    {%- endunless -%}
   </body>
 </html>

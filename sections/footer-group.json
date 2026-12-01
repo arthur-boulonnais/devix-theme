@@ -1,6 +1,59 @@
 {
   "type": "footer",
   "name": "Groupe footer",
-  "sections": {},
-  "order": []
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "aide": {
+          "type": "menu",
+          "settings": {
+            "heading": "Aide",
+            "menu": "footer"
+          }
+        },
+        "legal": {
+          "type": "menu",
+          "settings": {
+            "heading": "Légal",
+            "menu": "footer"
+          }
+        },
+        "social": {
+          "type": "social",
+          "settings": {
+            "heading": "Réseaux"
+          }
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Newsletter",
+            "text": "<p>Nouvelles pièces et lookbooks, quelques fois par saison.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "aide",
+        "legal",
+        "social",
+        "newsletter"
+      ],
+      "settings": {
+        "show_localization": true,
+        "show_big_logo": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
 }

@@ -1,0 +1,42 @@
+{%- doc -%}
+  Formulaire newsletter natif Shopify (form 'customer', tag « newsletter »). Pas de pop-up.
+
+  @param {string} id_prefix - Préfixe unique (plusieurs formulaires possibles sur la page)
+  @param {string} [button_label] - Texte du bouton (défaut : « S'inscrire »)
+{%- enddoc -%}
+{%- liquid
+  assign form_id = id_prefix | append: '-newsletter'
+  assign input_id = id_prefix | append: '-email'
+  assign label = button_label | escape
+  if label == blank
+    assign label = 'newsletter.submit' | t
+  endif
+-%}
+{%- form 'customer', id: form_id, class: 'newsletter-form' -%}
+  <input type="hidden" name="contact[tags]" value="newsletter">
+  {%- if form.posted_successfully? -%}
+    <p class="form-message" role="status">{{ 'newsletter.success' | t }}</p>
+  {%- else -%}
+    <div class="inline-form">
+      <label class="visually-hidden" for="{{ input_id }}">{{ 'newsletter.label' | t }}</label>
+      <input
+        class="input"
+        type="email"
+        name="contact[email]"
+        id="{{ input_id }}"
+        placeholder="{{ 'newsletter.placeholder' | t }}"
+        autocomplete="email"
+        autocapitalize="off"
+        spellcheck="false"
+        required
+        {% if form.errors %}
+          aria-invalid="true" aria-describedby="{{ input_id }}-error"
+        {% endif %}
+      >
+      <button type="submit" class="button">{{ label }}</button>
+    </div>
+    {%- if form.errors -%}
+      <p class="form-message form-message--error" id="{{ input_id }}-error">{{ 'newsletter.error' | t }}</p>
+    {%- endif -%}
+  {%- endif -%}
+{%- endform -%}

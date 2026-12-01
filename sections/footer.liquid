@@ -1,0 +1,118 @@
+<footer class="footer" aria-label="{{ 'general.footer' | t }}">
+  <div class="footer__top page-margin">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'menu' -%}
+          <div class="footer__col footer__col--menu" {{ block.shopify_attributes }}>
+            {%- if block.settings.heading != blank -%}
+              <h2 class="footer__heading t-muted">{{ block.settings.heading | escape }}</h2>
+            {%- endif -%}
+            <ul role="list" class="footer__links">
+              {%- for link in block.settings.menu.links -%}
+                <li><a href="{{ link.url }}" class="link">{{ link.title | escape }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- when 'social' -%}
+          <div class="footer__col footer__col--menu" {{ block.shopify_attributes }}>
+            {%- if block.settings.heading != blank -%}
+              <h2 class="footer__heading t-muted">{{ block.settings.heading | escape }}</h2>
+            {%- endif -%}
+            {%- render 'social-links' -%}
+          </div>
+        {%- when 'text' -%}
+          <div class="footer__col footer__col--menu" {{ block.shopify_attributes }}>
+            {%- if block.settings.heading != blank -%}
+              <h2 class="footer__heading t-muted">{{ block.settings.heading | escape }}</h2>
+            {%- endif -%}
+            <div class="rte">{{ block.settings.text }}</div>
+          </div>
+        {%- when 'newsletter' -%}
+          <div class="footer__col footer__col--newsletter" {{ block.shopify_attributes }}>
+            {%- if block.settings.heading != blank -%}
+              <h2 class="footer__heading t-muted">{{ block.settings.heading | escape }}</h2>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <div class="rte footer__newsletter-text">{{ block.settings.text }}</div>
+            {%- endif -%}
+            {%- render 'newsletter-form', id_prefix: 'Footer' -%}
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+
+  <div class="footer__bottom page-margin">
+    {%- assign year = 'now' | date: '%Y' -%}
+    <p class="t-11">{{ 'general.copyright' | t: year: year, shop: shop.name }}</p>
+    {%- if section.settings.show_localization -%}
+      <div class="footer__localization">
+        {%- render 'localization-form', id_prefix: 'Footer' -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.show_big_logo -%}
+    <div class="footer__big-logo page-margin" aria-hidden="true">
+      {%- render 'logo', decorative: true -%}
+    </div>
+  {%- endif -%}
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_localization",
+      "label": "Sélecteur pays / langue",
+      "info": "S'affiche si plusieurs pays ou langues sont activés (Paramètres > Marchés, Langues).",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_big_logo",
+      "label": "Grand logo DEVIX tout en bas",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Colonne de liens",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Titre", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "social",
+      "name": "Réseaux sociaux",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Titre", "default": "Réseaux" },
+        { "type": "paragraph", "content": "Les liens se règlent dans Paramètres du thème > Réseaux sociaux." }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Texte",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Titre" },
+        { "type": "richtext", "id": "text", "label": "Texte" }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Titre", "default": "Newsletter" },
+        { "type": "richtext", "id": "text", "label": "Texte" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -3,9 +3,6 @@
   Sert à valider le design system. Textes volontairement en dur : outil interne, jamais visible des clients.
 {%- endcomment -%}
 {% style %}
-  @font-face { font-family: "SG Inter Tight"; src: url("{{ 'inter-tight.woff2' | asset_url }}") format("woff2"); font-weight: 400 500; font-display: swap; }
-  @font-face { font-family: "SG Geist"; src: url("{{ 'geist.woff2' | asset_url }}") format("woff2"); font-weight: 400 500; font-display: swap; }
-  @font-face { font-family: "SG Hanken Grotesk"; src: url("{{ 'hanken-grotesk.woff2' | asset_url }}") format("woff2"); font-weight: 400 500; font-display: swap; }
 
   .sg { padding-block: var(--space-7) var(--space-10); }
   .sg__block { padding-block: var(--space-8); border-top: var(--line); }
@@ -41,36 +38,12 @@
       <p class="t-13 t-muted">Page interne · Phase 1 · Design system</p>
     </div>
     <p class="t-15" style="max-width: 62ch">
-      Trois polices libres candidates, auto-hébergées dans le thème (woff2, graisses 400 et 500). Même texte, même
-      échelle (11 / 13 / 15 / 20 / 32 px + grand titre). Choisissez celle qui vous parle : on supprimera les deux autres.
+      Police : Inter Tight, auto-hébergée (woff2 variable, graisses 400 et 500). Échelle 11 / 13 / 15 / 20 / 32 px + grand titre.
     </p>
   </section>
 
   <section class="sg__block">
-    <div class="sg__head"><h2 class="t-upper">1 · Polices</h2></div>
-    <div class="sg__fonts">
-      {%- assign fonts = 'inter|Inter Tight|Neutre, serrée, très « mode ». La plus proche de l’esprit Acne.^geist|Geist|Géométrique et précise, plus technique, chiffres très nets.^hanken|Hanken Grotesk|Plus douce et chaleureuse, ouverte, très lisible en petit.' | split: '^' -%}
-      {%- for f in fonts -%}
-        {%- assign parts = f | split: '|' -%}
-        <article class="sg__font sg__font--{{ parts[0] }}">
-          <p class="t-upper">{{ forloop.index }} — {{ parts[1] }}</p>
-          <p class="t-13 t-muted">{{ parts[2] }}</p>
-          <p class="t-display">Printemps<br>Été 2027</p>
-          <p class="t-32">Set Cuir Rose</p>
-          <p class="t-20">Une maison de mode.</p>
-          <p class="t-15">Texte de lecture pour une description de produit, sur deux ou trois lignes, afin de juger le gris, l’interlignage et le rythme.</p>
-          <p class="t-13">Shop&nbsp;&nbsp; Lookbook&nbsp;&nbsp; À propos&nbsp;&nbsp;&nbsp;&nbsp; Panier (2)</p>
-          <p class="t-13">Top Cuir Wine<br>350,00 €</p>
-          <p class="t-13 t-medium">Ajouter au panier — 500</p>
-          <p class="t-11 t-upper">Pièce unique · Livraison offerte</p>
-          <p class="t-13 t-muted">0123456789 € · àâçéèêëîïôœùû ÀÉÇ « guillemets »</p>
-        </article>
-      {%- endfor -%}
-    </div>
-  </section>
-
-  <section class="sg__block">
-    <div class="sg__head"><h2 class="t-upper">2 · Logo</h2><p class="t-13 t-muted">SVG inline, couleur pilotée en CSS (currentColor)</p></div>
+    <div class="sg__head"><h2 class="t-upper">1 · Logo</h2><p class="t-13 t-muted">SVG inline, couleur pilotée en CSS (currentColor)</p></div>
     <div class="sg__logos">
       <div class="sg__logo-tile">
         {%- render 'logo', id_suffix: 'sg1' -%}
@@ -90,7 +63,7 @@
     </div>
     <p class="t-13 t-muted" style="margin-top: var(--space-3)">Turquoise (principal) · Blanc sur photo · Noir (secours)</p>
 
-    <div class="sg__head" style="margin-top: var(--space-8)"><h3 class="t-13 t-medium">Lisibilité dans le header (hauteur 64px)</h3></div>
+    <div class="sg__head" style="margin-top: var(--space-8)"><h3 class="t-13 t-medium">Logo dans le header (option B : header plus haut)</h3></div>
     <div class="sg__header-sizes">
       {%- assign widths = '140,160,200' | split: ',' -%}
       {%- for w in widths -%}
@@ -103,7 +76,7 @@
   </section>
 
   <section class="sg__block">
-    <div class="sg__head"><h2 class="t-upper">3 · Couleurs</h2></div>
+    <div class="sg__head"><h2 class="t-upper">2 · Couleurs</h2></div>
     <div class="sg__swatches">
       {%- assign swatches = 'Fond|--color-bg|#FFFFFF|Fond de page^Texte|--color-text|#111111|18,9:1 sur blanc^Gris secondaire|--color-muted|#767676|4,5:1 sur blanc (AA)^Filet|--color-line|#E5E5E5|Filets 1px uniquement^Turquoise|--color-accent|#58C8B6|Fonds de bouton, pastille, taille choisie. Texte #111 dessus : 9,3:1^Turquoise foncé|--color-accent-ink|#2B8274|Texte turquoise si indispensable : 4,6:1' | split: '^' -%}
       {%- for s in swatches -%}
@@ -119,7 +92,7 @@
   </section>
 
   <section class="sg__block">
-    <div class="sg__head"><h2 class="t-upper">4 · Échelle typographique</h2><p class="t-13 t-muted">Police active : {{ settings.font_family }}</p></div>
+    <div class="sg__head"><h2 class="t-upper">3 · Échelle typographique</h2><p class="t-13 t-muted">Inter Tight</p></div>
     <div class="stack" style="--stack-space: var(--space-5)">
       <p class="t-display">Grand titre — clamp()</p>
       <p class="t-32">32 px — Titre rare</p>
@@ -133,7 +106,7 @@
   </section>
 
   <section class="sg__block">
-    <div class="sg__head"><h2 class="t-upper">5 · Composants</h2></div>
+    <div class="sg__head"><h2 class="t-upper">4 · Composants</h2></div>
     <div class="sg__components">
       <div class="sg__narrow">
         <h3 class="t-13 t-medium">Boutons</h3>
@@ -219,27 +192,11 @@
 
   <section class="sg__block">
     <div class="sg__head">
-      <h2 class="t-upper">6 · Cartes produit</h2>
+      <h2 class="t-upper">5 · Cartes produit</h2>
       <p class="t-13 t-muted">Format {{ settings.product_image_ratio }} · {{ settings.product_image_fit }} · survol = 2e photo</p>
     </div>
     <ul class="product-grid" role="list">
       {%- for product in collections.all.products limit: 8 -%}
-        <li>{%- render 'product-card', product: product -%}</li>
-      {%- endfor -%}
-    </ul>
-    <div class="sg__head" style="margin-top: var(--space-8)">
-      <h3 class="t-13 t-medium">Option B — format 3:4 recadré (adapté à vos photos iPhone actuelles)</h3>
-    </div>
-    <ul class="product-grid" role="list" style="--product-ratio: 3 / 4; --product-fit: cover;">
-      {%- for product in collections.all.products offset: 12 limit: 4 -%}
-        <li>{%- render 'product-card', product: product -%}</li>
-      {%- endfor -%}
-    </ul>
-    <div class="sg__head" style="margin-top: var(--space-8)">
-      <h3 class="t-13 t-medium">Option A — format 4:5 contenu sur fond blanc (brief)</h3>
-    </div>
-    <ul class="product-grid" role="list">
-      {%- for product in collections.all.products offset: 12 limit: 4 -%}
         <li>{%- render 'product-card', product: product -%}</li>
       {%- endfor -%}
     </ul>

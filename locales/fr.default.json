@@ -5,7 +5,16 @@
     "close": "Fermer",
     "menu": "Menu",
     "search": "Recherche",
-    "home": "Accueil"
+    "home": "Accueil",
+    "account": "Compte",
+    "close_menu": "Fermer le menu",
+    "open_menu": "Ouvrir le menu",
+    "main_navigation": "Navigation principale",
+    "submenu": "Sous-menu {{ title }}",
+    "back": "Retour",
+    "copyright": "© {{ year }} {{ shop }}",
+    "footer": "Pied de page",
+    "social": "Réseaux sociaux"
   },
   "accessibility": {
     "skip_to_content": "Aller au contenu",
@@ -31,5 +40,42 @@
     "expires_on": "Expire le {{ expires_on }}",
     "use_at_checkout": "Utilisez ce code au moment de commander.",
     "shop_link": "Aller sur la boutique"
+  },
+  "cart": {
+    "title": "Panier",
+    "link": "Panier",
+    "count_label": {
+      "one": "Panier, {{ count }} article",
+      "other": "Panier, {{ count }} articles"
+    },
+    "empty": "Votre panier est vide.",
+    "continue": "Continuer vos achats",
+    "subtotal": "Sous-total",
+    "shipping_note": "Livraison et taxes calculées à l'étape suivante.",
+    "checkout": "Commander",
+    "remove": "Retirer",
+    "remove_item": "Retirer {{ title }}",
+    "quantity": "Quantité",
+    "decrease": "Diminuer la quantité de {{ title }}",
+    "increase": "Augmenter la quantité de {{ title }}",
+    "size": "Taille",
+    "view_cart": "Voir le panier",
+    "error": "Une erreur est survenue. Veuillez réessayer.",
+    "updating": "Mise à jour du panier…",
+    "item_added": "Article ajouté au panier.",
+    "discount": "Réduction",
+    "note": "Note de commande"
+  },
+  "newsletter": {
+    "label": "E-mail",
+    "placeholder": "Votre e-mail",
+    "submit": "S'inscrire",
+    "success": "Merci, votre inscription est confirmée.",
+    "error": "Saisissez une adresse e-mail valide."
+  },
+  "localization": {
+    "country": "Pays / région",
+    "language": "Langue",
+    "update": "Mettre à jour"
   }
 }

@@ -30,34 +30,42 @@
     ]
   },
   {
-    "name": "Typographie",
-    "settings": [
-      {
-        "type": "select",
-        "id": "font_family",
-        "label": "Police",
-        "info": "Une seule famille, graisses 400 et 500, hébergée dans le thème.",
-        "options": [
-          { "value": "inter-tight", "label": "Inter Tight" },
-          { "value": "geist", "label": "Geist" },
-          { "value": "hanken-grotesk", "label": "Hanken Grotesk" }
-        ],
-        "default": "inter-tight"
-      }
-    ]
-  },
-  {
     "name": "Couleurs",
     "settings": [
       {
         "type": "paragraph",
         "content": "Turquoise : jamais en texte sur fond blanc, jamais de texte blanc posé dessus."
       },
-      { "type": "color", "id": "color_bg", "label": "Fond", "default": "#FFFFFF" },
-      { "type": "color", "id": "color_text", "label": "Texte", "default": "#111111" },
-      { "type": "color", "id": "color_muted", "label": "Texte secondaire", "default": "#767676" },
-      { "type": "color", "id": "color_line", "label": "Filets", "default": "#E5E5E5" },
-      { "type": "color", "id": "color_accent", "label": "Couleur signature", "default": "#58C8B6" },
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Fond",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Texte",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Texte secondaire",
+        "default": "#767676"
+      },
+      {
+        "type": "color",
+        "id": "color_line",
+        "label": "Filets",
+        "default": "#E5E5E5"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Couleur signature",
+        "default": "#58C8B6"
+      },
       {
         "type": "color",
         "id": "color_accent_ink",
@@ -65,7 +73,12 @@
         "info": "Seulement si un texte turquoise est indispensable.",
         "default": "#2B8274"
       },
-      { "type": "color", "id": "color_on_accent", "label": "Texte sur la couleur signature", "default": "#111111" }
+      {
+        "type": "color",
+        "id": "color_on_accent",
+        "label": "Texte sur la couleur signature",
+        "default": "#111111"
+      }
     ]
   },
   {
@@ -76,10 +89,22 @@
         "id": "product_image_ratio",
         "label": "Format des photos produit",
         "options": [
-          { "value": "4 / 5", "label": "4:5 (portrait)" },
-          { "value": "3 / 4", "label": "3:4 (portrait, iPhone)" },
-          { "value": "2 / 3", "label": "2:3 (portrait allongé)" },
-          { "value": "1 / 1", "label": "1:1 (carré)" }
+          {
+            "value": "4 / 5",
+            "label": "4:5 (portrait)"
+          },
+          {
+            "value": "3 / 4",
+            "label": "3:4 (portrait, iPhone)"
+          },
+          {
+            "value": "2 / 3",
+            "label": "2:3 (portrait allongé)"
+          },
+          {
+            "value": "1 / 1",
+            "label": "1:1 (carré)"
+          }
         ],
         "default": "4 / 5"
       },
@@ -89,8 +114,14 @@
         "label": "Remplissage",
         "info": "« Contenir » garde la photo entière sur fond blanc. « Recadrer » remplit le cadre.",
         "options": [
-          { "value": "contain", "label": "Contenir (fond blanc)" },
-          { "value": "cover", "label": "Recadrer (plein cadre)" }
+          {
+            "value": "contain",
+            "label": "Contenir (fond blanc)"
+          },
+          {
+            "value": "cover",
+            "label": "Recadrer (plein cadre)"
+          }
         ],
         "default": "contain"
       },
@@ -110,8 +141,14 @@
         "id": "cart_type",
         "label": "Type de panier",
         "options": [
-          { "value": "drawer", "label": "Tiroir latéral" },
-          { "value": "page", "label": "Page panier" }
+          {
+            "value": "drawer",
+            "label": "Tiroir latéral"
+          },
+          {
+            "value": "page",
+            "label": "Page panier"
+          }
         ],
         "default": "drawer"
       },
@@ -126,10 +163,26 @@
   {
     "name": "Réseaux sociaux",
     "settings": [
-      { "type": "url", "id": "social_instagram", "label": "Instagram" },
-      { "type": "url", "id": "social_tiktok", "label": "TikTok" },
-      { "type": "url", "id": "social_pinterest", "label": "Pinterest" },
-      { "type": "url", "id": "social_youtube", "label": "YouTube" }
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest",
+        "label": "Pinterest"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube"
+      }
     ]
   },
   {

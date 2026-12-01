@@ -1,29 +1,17 @@
 {%- doc -%}
   Polices auto-hébergées et variables CSS du thème (tokens).
 {%- enddoc -%}
-{%- liquid
-  assign font = settings.font_family | default: 'inter-tight'
-  case font
-    when 'geist'
-      assign font_name = 'Geist'
-    when 'hanken-grotesk'
-      assign font_name = 'Hanken Grotesk'
-    else
-      assign font_name = 'Inter Tight'
-  endcase
-  assign font_file = font | append: '.woff2'
--%}
 {% style %}
   @font-face {
-    font-family: "{{ font_name }}";
-    src: url("{{ font_file | asset_url }}") format("woff2");
+    font-family: "Inter Tight";
+    src: url("{{ 'inter-tight.woff2' | asset_url }}") format("woff2");
     font-weight: 400 500;
     font-style: normal;
     font-display: swap;
   }
 
   :root {
-    --font-family: "{{ font_name }}", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --font-family: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 
     --color-bg: {{ settings.color_bg | default: '#FFFFFF' }};
     --color-text: {{ settings.color_text | default: '#111111' }};

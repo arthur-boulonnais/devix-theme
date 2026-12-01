@@ -9,6 +9,7 @@
   @param {boolean} [priority] - Image principale du haut de page
   @param {number} [max_width] - Largeur maximale générée (défaut : 3840)
   @param {string} [widths] - Liste de largeurs pour le srcset
+  @param {boolean} [eager] - Chargement immédiat sans priorité réseau (petites images de tiroir)
 
   @example
   {% render 'image', image: product.featured_media, sizes: '(min-width: 990px) 25vw, 50vw' %}
@@ -21,6 +22,9 @@
   if priority
     assign loading = 'eager'
     assign fetchpriority = 'high'
+  elsif eager
+    assign loading = 'eager'
+    assign fetchpriority = 'auto'
   else
     assign loading = 'lazy'
     assign fetchpriority = 'auto'

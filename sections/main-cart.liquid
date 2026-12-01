@@ -1,0 +1,19 @@
+<div class="cart-page page-margin section">
+  <div class="cart-page__grid" data-cart-section="{{ section.id }}">
+    <h1 class="t-13 cart-page__title">
+      {{- 'cart.title' | t -}}
+      {%- if cart.item_count > 0 %} ({{ cart.item_count }}){% endif -%}
+    </h1>
+    <div class="cart-page__body">
+      {%- render 'cart-contents', context: 'page' -%}
+    </div>
+  </div>
+  <p class="visually-hidden" role="status" aria-live="polite" data-cart-status></p>
+</div>
+
+{% schema %}
+{
+  "name": "Panier",
+  "settings": []
+}
+{% endschema %}

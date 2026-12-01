@@ -1,0 +1,25 @@
+{%- doc -%}
+  Liens texte vers les réseaux sociaux (Paramètres du thème > Réseaux sociaux). Pas d'icônes : du texte, comme le reste du site.
+{%- enddoc -%}
+{%- liquid
+  assign has_social = false
+  if settings.social_instagram != blank or settings.social_tiktok != blank or settings.social_pinterest != blank or settings.social_youtube != blank
+    assign has_social = true
+  endif
+-%}
+{%- if has_social -%}
+  <ul role="list" class="social-links" aria-label="{{ 'general.social' | t }}">
+    {%- if settings.social_instagram != blank -%}
+      <li><a href="{{ settings.social_instagram }}" class="link" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> ({{ 'accessibility.new_window' | t }})</span></a></li>
+    {%- endif -%}
+    {%- if settings.social_tiktok != blank -%}
+      <li><a href="{{ settings.social_tiktok }}" class="link" target="_blank" rel="noopener">TikTok<span class="visually-hidden"> ({{ 'accessibility.new_window' | t }})</span></a></li>
+    {%- endif -%}
+    {%- if settings.social_pinterest != blank -%}
+      <li><a href="{{ settings.social_pinterest }}" class="link" target="_blank" rel="noopener">Pinterest<span class="visually-hidden"> ({{ 'accessibility.new_window' | t }})</span></a></li>
+    {%- endif -%}
+    {%- if settings.social_youtube != blank -%}
+      <li><a href="{{ settings.social_youtube }}" class="link" target="_blank" rel="noopener">YouTube<span class="visually-hidden"> ({{ 'accessibility.new_window' | t }})</span></a></li>
+    {%- endif -%}
+  </ul>
+{%- endif -%}

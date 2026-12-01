@@ -1,0 +1,60 @@
+{%- doc -%}
+  Menu mobile plein écran (dialog natif : piège du focus, Échap, aria-modal).
+
+  @param {linklist} menu - Le menu Shopify
+  @param {boolean} [show_account] - Afficher le lien « Compte »
+{%- enddoc -%}
+<menu-drawer>
+  <dialog id="MenuDrawer" class="menu-drawer" aria-label="{{ 'general.menu' | t }}" data-scroll-lock>
+    <div class="menu-drawer__top page-margin">
+      <button type="button" class="button-text" data-menu-close>{{ 'general.close' | t }}</button>
+      <a href="{{ routes.root_url }}" class="menu-drawer__logo">
+        {%- render 'logo', id_suffix: 'menu' -%}
+      </a>
+      <a href="{{ routes.cart_url }}" class="link menu-drawer__cart" data-cart-link aria-label="{{ 'cart.count_label' | t: count: cart.item_count }}">
+        <span aria-hidden="true">{{ 'cart.link' | t }}</span>
+        <span class="count-bubble" aria-hidden="true" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>
+          {{- cart.item_count -}}
+        </span>
+      </a>
+    </div>
+
+    <nav class="menu-drawer__nav page-margin" aria-label="{{ 'general.main_navigation' | t }}">
+      <ul role="list" class="menu-drawer__list">
+        {%- for link in menu.links -%}
+          <li>
+            {%- if link.links.size > 0 -%}
+              <details class="menu-drawer__group">
+                <summary class="menu-drawer__link">{{ link.title | escape }}</summary>
+                <ul role="list" class="menu-drawer__sublist">
+                  {%- for child in link.links -%}
+                    <li>
+                      <a href="{{ child.url }}" class="link" {% if child.current %}aria-current="page"{% endif %}>
+                        {{- child.title | escape -}}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}" class="menu-drawer__link link" {% if link.current %}aria-current="page"{% endif %}>
+                {{- link.title | escape -}}
+              </a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="menu-drawer__footer page-margin">
+      <ul role="list" class="menu-drawer__utils">
+        <li><a href="{{ routes.search_url }}" class="link">{{ 'general.search' | t }}</a></li>
+        {%- if show_account -%}
+          <li><a href="{{ routes.account_url }}" class="link">{{ 'general.account' | t }}</a></li>
+        {%- endif -%}
+      </ul>
+      {%- render 'social-links' -%}
+      {%- render 'localization-form', id_prefix: 'MenuDrawer' -%}
+    </div>
+  </dialog>
+</menu-drawer>

@@ -5,7 +5,16 @@
     "close": "Close",
     "menu": "Menu",
     "search": "Search",
-    "home": "Home"
+    "home": "Home",
+    "account": "Account",
+    "close_menu": "Close menu",
+    "open_menu": "Open menu",
+    "main_navigation": "Main navigation",
+    "submenu": "{{ title }} submenu",
+    "back": "Back",
+    "copyright": "© {{ year }} {{ shop }}",
+    "footer": "Footer",
+    "social": "Social media"
   },
   "accessibility": {
     "skip_to_content": "Skip to content",
@@ -31,5 +40,42 @@
     "expires_on": "Expires on {{ expires_on }}",
     "use_at_checkout": "Use this code at checkout.",
     "shop_link": "Go to the store"
+  },
+  "cart": {
+    "title": "Bag",
+    "link": "Bag",
+    "count_label": {
+      "one": "Bag, {{ count }} item",
+      "other": "Bag, {{ count }} items"
+    },
+    "empty": "Your bag is empty.",
+    "continue": "Continue shopping",
+    "subtotal": "Subtotal",
+    "shipping_note": "Shipping and taxes calculated at checkout.",
+    "checkout": "Checkout",
+    "remove": "Remove",
+    "remove_item": "Remove {{ title }}",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity of {{ title }}",
+    "increase": "Increase quantity of {{ title }}",
+    "size": "Size",
+    "view_cart": "View bag",
+    "error": "Something went wrong. Please try again.",
+    "updating": "Updating bag…",
+    "item_added": "Item added to your bag.",
+    "discount": "Discount",
+    "note": "Order note"
+  },
+  "newsletter": {
+    "label": "Email",
+    "placeholder": "Your email",
+    "submit": "Subscribe",
+    "success": "Thank you, you're subscribed.",
+    "error": "Enter a valid email address."
+  },
+  "localization": {
+    "country": "Country / region",
+    "language": "Language",
+    "update": "Update"
   }
 }
