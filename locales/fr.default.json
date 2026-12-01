@@ -1,6 +1,5 @@
 {
   "general": {
-    "under_construction": "Page en cours de construction.",
     "page": "Page {{ page }}",
     "close": "Fermer",
     "menu": "Menu",
@@ -105,5 +104,42 @@
     "previous": "Précédent",
     "next": "Suivant",
     "page": "Page {{ current }} sur {{ total }}"
+  },
+  "not_found": {
+    "title": "Page introuvable",
+    "text": "Cette page n'existe pas ou a été déplacée.",
+    "link": "Retour à la boutique"
+  },
+  "search": {
+    "title": "Recherche",
+    "label": "Rechercher sur le site",
+    "placeholder": "Rechercher",
+    "submit": "Rechercher",
+    "results": {
+      "one": "{{ count }} résultat pour « {{ terms }} »",
+      "other": "{{ count }} résultats pour « {{ terms }} »"
+    },
+    "no_results": "Aucun résultat pour « {{ terms }} ».",
+    "products": "Produits",
+    "pages": "Pages",
+    "clear": "Effacer"
+  },
+  "contact": {
+    "name": "Nom",
+    "email": "E-mail",
+    "phone": "Téléphone (optionnel)",
+    "message": "Message",
+    "submit": "Envoyer",
+    "success": "Merci, votre message a bien été envoyé. Nous vous répondons rapidement.",
+    "error": "Vérifiez les champs signalés.",
+    "required": "Champ obligatoire"
+  },
+  "blog": {
+    "read_more": "Lire",
+    "back": "Retour au journal",
+    "published": "Publié le {{ date }}",
+    "empty": "Aucun article pour le moment.",
+    "tags": "Thèmes",
+    "all": "Tous"
   }
 }

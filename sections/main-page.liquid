@@ -1,0 +1,25 @@
+{%- comment -%}
+  Page de texte (À propos, Livraison & retours, pages légales…) : titre à gauche, texte en colonne de lecture.
+{%- endcomment -%}
+<div class="text-page page-margin section">
+  <div class="text-page__grid">
+    {%- unless section.settings.hide_title -%}
+      <h1 class="text-page__title t-13">{{ page.title | escape }}</h1>
+    {%- endunless -%}
+    {%- if page.content != blank -%}
+      <div class="text-page__body rte t-15">{{ page.content }}</div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Contenu de la page",
+  "tag": "section",
+  "class": "section-main-page",
+  "settings": [
+    { "type": "checkbox", "id": "hide_title", "label": "Masquer le titre", "default": false },
+    { "type": "paragraph", "content": "Le texte se modifie dans l'admin : Boutique en ligne > Pages." }
+  ]
+}
+{% endschema %}

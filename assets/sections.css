@@ -274,3 +274,189 @@
 .pagination > :last-child {
   justify-self: end;
 }
+
+/* ---------- Pages de texte (À propos, légal, FAQ, contact) ---------- */
+.text-page__grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 990px) {
+  .text-page__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .text-page__title {
+    grid-column: 1 / span 3;
+  }
+
+  .text-page__body {
+    grid-column: 5 / span 6;
+  }
+}
+
+.text-page__body.rte {
+  max-width: 62ch;
+}
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 560px;
+}
+
+.contact__row {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 750px) {
+  .contact__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+}
+
+/* ---------- Texte éditorial ---------- */
+.rich-text {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.rich-text__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.rich-text--center {
+  justify-items: center;
+  text-align: center;
+}
+
+.rich-text--center .rich-text__body {
+  align-items: center;
+}
+
+.rich-text--center .rte {
+  margin-inline: auto;
+}
+
+@media (min-width: 990px) {
+  .rich-text--split {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .rich-text--split .rich-text__heading {
+    grid-column: 1 / span 4;
+  }
+
+  .rich-text--split .rich-text__body {
+    grid-column: 5 / span 6;
+  }
+}
+
+/* ---------- 404 ---------- */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-block: var(--space-10);
+  min-height: 50vh;
+}
+
+/* ---------- Recherche ---------- */
+.search-page {
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.search-page__form {
+  max-width: 560px;
+  margin-bottom: var(--space-6);
+}
+
+.search-page__count {
+  margin-bottom: var(--space-5);
+}
+
+.search-page__others {
+  margin-top: var(--space-8);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.search-page__list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* ---------- Journal ---------- */
+.blog__grid {
+  display: grid;
+  gap: var(--space-7) var(--gutter);
+}
+
+@media (min-width: 750px) {
+  .blog__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.blog__media {
+  aspect-ratio: 4 / 5;
+}
+
+.blog__media img,
+.article__media img {
+  position: absolute;
+  inset: 0;
+}
+
+.article__media {
+  aspect-ratio: 16 / 9;
+  margin-bottom: var(--space-7);
+}
+
+/* ---------- Politiques Shopify (CGV, confidentialité, remboursement…) ---------- */
+.shopify-policy__container {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: var(--space-8) var(--margin) !important;
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 990px) {
+  .shopify-policy__container {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .shopify-policy__title {
+    grid-column: 1 / span 3;
+  }
+
+  .shopify-policy__body {
+    grid-column: 5 / span 6;
+  }
+}
+
+.shopify-policy__title h1 {
+  font-size: var(--text-13);
+  font-weight: var(--weight-regular);
+  text-align: left;
+}
+
+.shopify-policy__body {
+  font-size: var(--text-15);
+  max-width: 62ch;
+}
+
+.shopify-policy__body > * + * {
+  margin-top: 1em;
+}

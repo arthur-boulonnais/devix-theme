@@ -1,0 +1,84 @@
+{%- comment -%}
+  Recherche simple : champ + résultats (produits en grille, pages et articles en liste).
+{%- endcomment -%}
+{%- liquid
+  assign terms = search.terms | escape
+-%}
+<div class="search-page page-margin">
+  <h1 class="visually-hidden">{{ 'search.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search-page__form">
+    <label class="visually-hidden" for="SearchInput">{{ 'search.label' | t }}</label>
+    <div class="inline-form">
+      <input
+        class="input"
+        type="search"
+        id="SearchInput"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'search.placeholder' | t }}"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+      >
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="submit" class="button button--secondary">{{ 'search.submit' | t }}</button>
+    </div>
+  </form>
+
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      <p class="search-page__count t-13 t-muted" role="status">
+        {%- if search.results_count > 0 -%}
+          {{ 'search.results' | t: count: search.results_count, terms: terms }}
+        {%- else -%}
+          {{ 'search.no_results' | t: terms: terms }}
+        {%- endif -%}
+      </p>
+
+      {%- liquid
+        assign products_html = ''
+        assign others_html = ''
+      -%}
+      {%- capture products_html -%}
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            <li>{%- render 'product-card', product: item, heading_tag: 'h2' -%}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- capture others_html -%}
+        {%- for item in search.results -%}
+          {%- unless item.object_type == 'product' -%}
+            <li><a href="{{ item.url }}" class="link t-15">{{ item.title | escape }}</a></li>
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+
+      {%- if products_html != blank -%}
+        <ul class="product-grid" role="list">{{ products_html }}</ul>
+      {%- endif -%}
+      {%- if others_html != blank -%}
+        <div class="search-page__others">
+          <h2 class="t-13 t-muted">{{ 'search.pages' | t }}</h2>
+          <ul role="list" class="search-page__list">{{ others_html }}</ul>
+        </div>
+      {%- endif -%}
+
+      {%- if paginate.pages > 1 -%}
+        <nav class="pagination t-13" aria-label="{{ 'pagination.label' | t }}">
+          {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" class="link link--underlined" rel="prev">{{ 'pagination.previous' | t }}</a>{%- else -%}<span></span>{%- endif -%}
+          <span class="t-muted">{{ 'pagination.page' | t: current: paginate.current_page, total: paginate.pages }}</span>
+          {%- if paginate.next -%}<a href="{{ paginate.next.url }}" class="link link--underlined" rel="next">{{ 'pagination.next' | t }}</a>{%- else -%}<span></span>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Recherche",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

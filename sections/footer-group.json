@@ -16,14 +16,14 @@
           "type": "menu",
           "settings": {
             "heading": "Aide",
-            "menu": "footer"
+            "menu": "aide"
           }
         },
         "legal": {
           "type": "menu",
           "settings": {
             "heading": "Légal",
-            "menu": "footer"
+            "menu": "legal"
           }
         },
         "social": {

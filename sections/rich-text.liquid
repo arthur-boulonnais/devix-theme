@@ -1,0 +1,54 @@
+{%- comment -%}
+  Texte éditorial réutilisable : titre (taille au choix), texte, lien optionnel.
+{%- endcomment -%}
+<div class="rich-text rich-text--{{ section.settings.layout }} page-margin section" data-fade>
+  {%- if section.settings.heading != blank -%}
+    <h2 class="rich-text__heading {{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+  {%- endif -%}
+  <div class="rich-text__body">
+    {%- if section.settings.text != blank -%}
+      <div class="rte t-15">{{ section.settings.text }}</div>
+    {%- endif -%}
+    {%- if section.settings.link != blank and section.settings.link_label != blank -%}
+      <a href="{{ section.settings.link }}" class="link link--underlined t-13">{{ section.settings.link_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Texte",
+  "tag": "section",
+  "class": "section-rich-text",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre" },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Taille du titre",
+      "options": [
+        { "value": "t-13", "label": "Petit (13 px)" },
+        { "value": "t-20", "label": "Moyen (20 px)" },
+        { "value": "t-32", "label": "Grand (32 px)" },
+        { "value": "t-display", "label": "Très grand" }
+      ],
+      "default": "t-13"
+    },
+    { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>[À COMPLÉTER]</p>" },
+    { "type": "text", "id": "link_label", "label": "Texte du lien" },
+    { "type": "url", "id": "link", "label": "Lien" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Mise en page",
+      "options": [
+        { "value": "split", "label": "Titre à gauche, texte à droite" },
+        { "value": "stacked", "label": "Titre au-dessus du texte" },
+        { "value": "center", "label": "Centré" }
+      ],
+      "default": "split"
+    }
+  ],
+  "presets": [{ "name": "Texte" }]
+}
+{% endschema %}

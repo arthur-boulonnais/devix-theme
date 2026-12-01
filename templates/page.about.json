@@ -1,0 +1,69 @@
+{
+  "sections": {
+    "image": {
+      "type": "editorial-image",
+      "settings": {
+        "alt": "",
+        "height": "screen",
+        "caption": "",
+        "link_label": "",
+        "caption_position": "below",
+        "text_color": "light"
+      }
+    },
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "À propos",
+        "heading_size": "t-13",
+        "text": "<p>[À COMPLÉTER] — Histoire de la maison, sa vision, son savoir-faire.</p>",
+        "layout": "split"
+      }
+    },
+    "diptych": {
+      "type": "diptych",
+      "blocks": {
+        "d1": {
+          "type": "image",
+          "settings": {
+            "link_label": "",
+            "text_color": "dark"
+          }
+        },
+        "d2": {
+          "type": "image",
+          "settings": {
+            "link_label": "",
+            "text_color": "dark"
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2"
+      ],
+      "settings": {
+        "ratio": "4 / 5",
+        "gap": "none",
+        "full_bleed": true
+      }
+    },
+    "atelier": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "L'atelier",
+        "heading_size": "t-13",
+        "text": "<p>[À COMPLÉTER] — Fabrication, matières, engagement.</p>",
+        "link_label": "Découvrir la boutique",
+        "link": "shopify://collections/all",
+        "layout": "split"
+      }
+    }
+  },
+  "order": [
+    "image",
+    "intro",
+    "diptych",
+    "atelier"
+  ]
+}

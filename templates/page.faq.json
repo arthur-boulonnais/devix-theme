@@ -1,0 +1,56 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "hide_title": false
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "[À COMPLÉTER]",
+            "answer": "<p>[À COMPLÉTER]</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "[À COMPLÉTER]",
+            "answer": "<p>[À COMPLÉTER]</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "[À COMPLÉTER]",
+            "answer": "<p>[À COMPLÉTER]</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "[À COMPLÉTER]",
+            "answer": "<p>[À COMPLÉTER]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "heading": "Questions fréquentes"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

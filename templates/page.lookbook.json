@@ -1,0 +1,72 @@
+{
+  "sections": {
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Lookbook",
+        "heading_size": "t-13",
+        "text": "",
+        "layout": "stacked"
+      }
+    },
+    "grid": {
+      "type": "lookbook-grid",
+      "blocks": {
+        "l1": {
+          "type": "image",
+          "settings": {
+            "width": "full",
+            "ratio": "16 / 9",
+            "align": "start"
+          }
+        },
+        "l2": {
+          "type": "image",
+          "settings": {
+            "width": "third",
+            "ratio": "2 / 3",
+            "align": "start"
+          }
+        },
+        "l3": {
+          "type": "image",
+          "settings": {
+            "width": "two-thirds",
+            "ratio": "4 / 5",
+            "align": "end"
+          }
+        },
+        "l4": {
+          "type": "image",
+          "settings": {
+            "width": "half",
+            "ratio": "4 / 5",
+            "align": "start"
+          }
+        },
+        "l5": {
+          "type": "image",
+          "settings": {
+            "width": "half",
+            "ratio": "1 / 1",
+            "align": "center"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5"
+      ],
+      "settings": {
+        "heading": ""
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "grid"
+  ]
+}

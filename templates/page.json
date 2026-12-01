@@ -1,8 +1,10 @@
 {
   "sections": {
     "main": {
-      "type": "main-placeholder",
-      "settings": {}
+      "type": "main-page",
+      "settings": {
+        "hide_title": false
+      }
     }
   },
   "order": [

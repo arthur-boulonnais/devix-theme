@@ -1,0 +1,26 @@
+<article class="article page-margin section">
+  {%- if article.image -%}
+      {%- assign article_alt = article.image.alt | default: '' -%}
+    <div class="article__media media media--cover">
+      {%- render 'image', image: article.image, sizes: '100vw', alt: article_alt, priority: true -%}
+    </div>
+  {%- endif -%}
+  <div class="text-page__grid article__body">
+    <div class="text-page__title">
+      <h1 class="t-13">{{ article.title | escape }}</h1>
+      <p class="t-13 t-muted">{{ article.published_at | time_tag: format: 'date' }}</p>
+    </div>
+    <div class="text-page__body rte t-15">
+      {{ article.content }}
+      <p><a href="{{ blog.url }}" class="link link--underlined t-13">{{ 'blog.back' | t }}</a></p>
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

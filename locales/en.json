@@ -1,6 +1,5 @@
 {
   "general": {
-    "under_construction": "Page under construction.",
     "page": "Page {{ page }}",
     "close": "Close",
     "menu": "Menu",
@@ -105,5 +104,42 @@
     "previous": "Previous",
     "next": "Next",
     "page": "Page {{ current }} of {{ total }}"
+  },
+  "not_found": {
+    "title": "Page not found",
+    "text": "This page doesn't exist or has been moved.",
+    "link": "Back to the store"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search the site",
+    "placeholder": "Search",
+    "submit": "Search",
+    "results": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
+    "no_results": "No results for “{{ terms }}”.",
+    "products": "Products",
+    "pages": "Pages",
+    "clear": "Clear"
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "message": "Message",
+    "submit": "Send",
+    "success": "Thank you, your message has been sent. We'll get back to you shortly.",
+    "error": "Please check the highlighted fields.",
+    "required": "Required field"
+  },
+  "blog": {
+    "read_more": "Read",
+    "back": "Back to the journal",
+    "published": "Published on {{ date }}",
+    "empty": "No articles yet.",
+    "tags": "Topics",
+    "all": "All"
   }
 }

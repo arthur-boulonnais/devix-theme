@@ -1,0 +1,42 @@
+<div class="blog page-margin section">
+  <div class="collection__head">
+    <h1 class="t-13">{{ blog.title | escape }}</h1>
+  </div>
+  {%- paginate blog.articles by 12 -%}
+    {%- if blog.articles.size > 0 -%}
+      <ul class="blog__grid" role="list">
+        {%- for article in blog.articles -%}
+          <li class="card">
+            <div class="media media--cover blog__media">
+              {%- if article.image -%}
+                {%- assign article_alt = article.image.alt | default: '' -%}
+                {%- render 'image', image: article.image, sizes: '(min-width: 750px) 33vw, 100vw', alt: article_alt -%}
+              {%- endif -%}
+            </div>
+            <div class="card__info">
+              <h2 class="card__title t-13"><a href="{{ article.url }}" class="card__link">{{ article.title | escape }}</a></h2>
+              <p class="t-muted">{{ article.published_at | time_tag: format: 'date' }}</p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="t-13">{{ 'blog.empty' | t }}</p>
+    {%- endif -%}
+    {%- if paginate.pages > 1 -%}
+      <nav class="pagination t-13" aria-label="{{ 'pagination.label' | t }}">
+        {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" class="link link--underlined" rel="prev">{{ 'pagination.previous' | t }}</a>{%- else -%}<span></span>{%- endif -%}
+        <span class="t-muted">{{ 'pagination.page' | t: current: paginate.current_page, total: paginate.pages }}</span>
+        {%- if paginate.next -%}<a href="{{ paginate.next.url }}" class="link link--underlined" rel="next">{{ 'pagination.next' | t }}</a>{%- else -%}<span></span>{%- endif -%}
+      </nav>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Journal",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}
