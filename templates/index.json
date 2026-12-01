@@ -8,7 +8,7 @@
           "settings": {
             "image_desktop": "shopify://shop_images/devix-hero-01.jpg",
             "alt": "Mannequin en jupe asymétrique et brassière noires, gants et lunettes noirs, contre un mur blanc",
-            "position_y": 45,
+            "position_y": 35,
             "logo_color": "accent"
           }
         },
@@ -26,7 +26,7 @@
           "settings": {
             "image_desktop": "shopify://shop_images/devix-hero-02.jpg",
             "alt": "Trois mannequins en marinières bleu et blanc à col rouge",
-            "position_y": 40,
+            "position_y": 30,
             "logo_color": "black"
           }
         }

@@ -640,11 +640,14 @@ dialog::backdrop {
 }
 
 .footer__big-logo {
-  padding-bottom: var(--space-6);
+  display: flex;
+  justify-content: center;
+  padding-block: var(--space-4) var(--space-7);
 }
 
+/* Logo du bas de page : 3 cm de large, centré (demande client) */
 .footer__big-logo .logo-svg {
-  width: 100%;
+  width: 3cm;
 }
 
 /* Pas de double newsletter : si la page contient la section Newsletter, le footer masque la sienne */
