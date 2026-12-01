@@ -6,41 +6,35 @@
         "s1": {
           "type": "slide",
           "settings": {
-            "image_desktop": "shopify://shop_images/IMG_1566.jpg",
-            "alt": "Silhouette en cuir bleu électrique devant un mur blanc",
+            "image_desktop": "shopify://shop_images/devix-hero-01.jpg",
+            "alt": "Mannequin en jupe asymétrique et brassière noires, gants et lunettes noirs, contre un mur blanc",
+            "position_y": 45,
             "logo_color": "accent"
           }
         },
         "s2": {
           "type": "slide",
           "settings": {
-            "image_desktop": "shopify://shop_images/IMG_1718.heic",
-            "alt": "Détail d'un haut en cuir doré et boutons nacrés",
-            "logo_color": "white"
+            "video": "shopify://files/videos/devix-hero-video.mp4",
+            "alt": "Deux mannequins en marinières menthe et jupes noires",
+            "position_y": 50,
+            "logo_color": "black"
           }
         },
         "s3": {
           "type": "slide",
           "settings": {
-            "image_desktop": "shopify://shop_images/IMG_1663.heic",
-            "alt": "Jupe frangée en cuir rose",
-            "logo_color": "accent"
-          }
-        },
-        "s4": {
-          "type": "slide",
-          "settings": {
-            "image_desktop": "shopify://shop_images/IMG_1619.heic",
-            "alt": "Jupe portefeuille en denim noir",
-            "logo_color": "white"
+            "image_desktop": "shopify://shop_images/devix-hero-02.jpg",
+            "alt": "Trois mannequins en marinières bleu et blanc à col rouge",
+            "position_y": 40,
+            "logo_color": "black"
           }
         }
       },
       "block_order": [
         "s1",
         "s2",
-        "s3",
-        "s4"
+        "s3"
       ],
       "settings": {
         "logo_width_desktop": 42,

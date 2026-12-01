@@ -11,6 +11,8 @@
   assign logo_sizes = '(min-width: 750px) ' | append: section.settings.logo_width_desktop | append: 'vw, ' | append: section.settings.logo_width_mobile | append: 'vw'
   if first_color == 'white'
     assign first_color_value = '#FFFFFF'
+  elsif first_color == 'black'
+    assign first_color_value = 'var(--color-text)'
   else
     assign first_color_value = 'var(--color-accent)'
   endif
@@ -239,10 +241,11 @@
           "label": "Couleur du logo sur cette photo",
           "options": [
             { "value": "accent", "label": "Turquoise" },
-            { "value": "white", "label": "Blanc" }
+            { "value": "white", "label": "Blanc" },
+            { "value": "black", "label": "Noir" }
           ],
           "default": "accent",
-          "info": "Blanc si la photo est trop chargée ou si le turquoise ne ressort pas."
+          "info": "Blanc sur une photo sombre ; noir si le turquoise se fond dans la photo (rayures, couleurs proches)."
         }
       ]
     }

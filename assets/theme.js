@@ -273,8 +273,8 @@
         (entries) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
-            const white = entry.target.dataset.logoColor === 'white';
-            this.style.setProperty('--logo-color', white ? '#FFFFFF' : 'var(--color-accent)');
+            const colors = { white: '#FFFFFF', black: 'var(--color-text)', accent: 'var(--color-accent)' };
+            this.style.setProperty('--logo-color', colors[entry.target.dataset.logoColor] || colors.accent);
           });
         },
         { rootMargin: '-50% 0px -50% 0px', threshold: 0 }
