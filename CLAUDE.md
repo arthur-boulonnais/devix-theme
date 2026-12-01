@@ -15,7 +15,9 @@ Travail par phases avec des ✋ CHECKPOINTS (lien de preview + captures desktop/
 - Thème de développement : « DEVIX — refonte (en cours) », ID **205424099663**, non publié.
   Preview : https://giquav-0f.myshopify.com?preview_theme_id=205424099663
 - Styleguide caché : `/collections/all?view=styleguide`
-- Menu principal (décision client) : **Boutique** (→ collection Tous les produits) · **À propos** (page). Pas de Lookbook dans le menu pour l'instant.
+- Menu principal (décision client) : **Boutique** (→ collection Tous les produits) · **Contact** (page). Pas de Lookbook ni d'À propos dans le menu pour l'instant.
+- Hero accueil (décision client) : photo 1 · vidéo en boucle · photo 2 (fichiers `devix-hero-01.jpg`, `devix-hero-video.mp4`, `devix-hero-02.jpg` dans Contenu > Fichiers).
+- ⚠️ Si le client modifie le thème de dev dans l'éditeur, faire `shopify theme pull --theme 205424099663 --only templates/*.json --only config/settings_data.json --only sections/*.json` AVANT tout push, sinon ses changements sont écrasés.
 - Catalogue : ~40 pièces, majoritairement **pièces uniques** (stock 1, sans variante) + 3 t-shirts avec tailles et stock.
 - Attention : le format de prix de la boutique est actuellement `€{{amount_with_comma_separator}}€` (double €) → à corriger dans l'admin (Paramètres > Général > Devise de la boutique > Format).
 

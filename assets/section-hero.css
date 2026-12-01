@@ -34,6 +34,13 @@
   object-position: center;
 }
 
+@media (min-width: 750px) {
+  .hero__slide img,
+  .hero__slide video {
+    object-position: var(--pos-desktop, 50% 50%);
+  }
+}
+
 .hero__slide--placeholder-0 {
   background: #1f1f1f;
 }

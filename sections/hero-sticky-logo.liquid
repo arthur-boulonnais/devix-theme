@@ -44,6 +44,7 @@
       <div
         class="hero__slide{% if desktop_image == blank and block.settings.video == blank %} hero__slide--placeholder hero__slide--placeholder-{{ forloop.index | modulo: 2 }}{% endif %}"
         data-logo-color="{{ block.settings.logo_color }}"
+        style="--pos-desktop: 50% {{ block.settings.position_y | default: 50 }}%;"
         {{ block.shopify_attributes }}
       >
         {%- if block.settings.video != blank -%}
@@ -220,6 +221,17 @@
           "id": "video",
           "label": "Vidéo (optionnelle)",
           "info": "Remplace l'image. Lecture automatique, sans son, en boucle."
+        },
+        {
+          "type": "range",
+          "id": "position_y",
+          "label": "Cadrage vertical sur ordinateur",
+          "info": "Pour une photo en portrait sur un écran en paysage : 0 % montre le haut de la photo, 100 % le bas.",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 50
         },
         {
           "type": "select",
