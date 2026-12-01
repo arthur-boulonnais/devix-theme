@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Hero logo fixe
+   Le logo est dans un calque absolu (toute la hauteur du hero) qui contient
+   une boîte sticky de la hauteur de l'écran : il reste centré pendant que les
+   photos défilent, puis repart avec la dernière.
+   ========================================================================== */
+.hero {
+  position: relative;
+  display: block;
+}
+
+.hero__slide {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #ececec;
+}
+
+.hero__slide picture,
+.hero__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__slide img,
+.hero__slide video,
+.hero__media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__slide--placeholder-0 {
+  background: #1f1f1f;
+}
+
+.hero__slide--placeholder-0 .hero__placeholder {
+  fill: #2e2e2e;
+}
+
+.hero__slide--placeholder-1 .hero__placeholder {
+  fill: #dcdcdc;
+}
+
+.hero__link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero__link:focus-visible {
+  outline-offset: -8px;
+  box-shadow: inset 0 0 0 10px transparent;
+}
+
+.hero__logo-track {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero__logo-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+}
+
+.hero__logo {
+  /* Jamais plus haut que l'écran moins le header (haut et bas) */
+  width: min(var(--hero-logo-w-mobile), calc((100svh - 2 * var(--header-height)) * 1570 / 876));
+  line-height: 0;
+}
+
+@media (min-width: 750px) {
+  .hero__logo {
+    width: min(var(--hero-logo-w-desktop), calc((100svh - 2 * var(--header-height)) * 1570 / 876));
+  }
+}
+
+.hero__logo .logo-svg,
+.hero__logo-image {
+  width: 100%;
+  height: auto;
+}

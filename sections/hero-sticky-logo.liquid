@@ -1,0 +1,249 @@
+{%- comment -%}
+  Hero logo fixe : une pile de photos plein écran (100svh), le logo DEVIX centré reste
+  fixe pendant que les photos défilent dessous, puis repart avec la dernière.
+  CSS pur (position: sticky) ; le JS ne sert qu'au fondu de couleur du logo entre slides.
+{%- endcomment -%}
+{{ 'section-hero.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign first_block = section.blocks.first
+  assign first_color = first_block.settings.logo_color | default: 'accent'
+  assign logo_sizes = '(min-width: 750px) ' | append: section.settings.logo_width_desktop | append: 'vw, ' | append: section.settings.logo_width_mobile | append: 'vw'
+  if first_color == 'white'
+    assign first_color_value = '#FFFFFF'
+  else
+    assign first_color_value = 'var(--color-accent)'
+  endif
+-%}
+
+<hero-sticky-logo
+  class="hero"
+  data-header-overlay
+  data-header-tone="{% if first_color == 'white' %}light{% else %}{{ section.settings.header_tone }}{% endif %}"
+  data-header-tone-default="{{ section.settings.header_tone }}"
+  style="--hero-logo-w-desktop: {{ section.settings.logo_width_desktop }}vw; --hero-logo-w-mobile: {{ section.settings.logo_width_mobile }}vw; --logo-color: {{ first_color_value }};"
+>
+  <div class="hero__slides">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign desktop_image = block.settings.image_desktop | default: block.settings.image_mobile
+        assign mobile_image = block.settings.image_mobile
+        assign alt_text = block.settings.alt | default: desktop_image.alt | escape
+        assign is_first = false
+        if forloop.first
+          assign is_first = true
+        endif
+        if is_first
+          assign loading = 'eager'
+          assign fetchpriority = 'high'
+        else
+          assign loading = 'lazy'
+          assign fetchpriority = 'auto'
+        endif
+      -%}
+      <div
+        class="hero__slide{% if desktop_image == blank and block.settings.video == blank %} hero__slide--placeholder hero__slide--placeholder-{{ forloop.index | modulo: 2 }}{% endif %}"
+        data-logo-color="{{ block.settings.logo_color }}"
+        {{ block.shopify_attributes }}
+      >
+        {%- if block.settings.video != blank -%}
+          {{
+            block.settings.video
+            | video_tag:
+              autoplay: true,
+              loop: true,
+              muted: true,
+              playsinline: true,
+              controls: false,
+              preload: 'metadata',
+              class: 'hero__media',
+              image_size: '1920x'
+          }}
+        {%- elsif desktop_image != blank -%}
+          <picture>
+            {%- if mobile_image != blank -%}
+              <source
+                media="(max-width: 749px)"
+                srcset="
+                  {%- for w in (1..4) -%}
+                    {%- assign width = w | times: 375 -%}
+                    {%- if mobile_image.width >= width -%}{{ mobile_image | image_url: width: width }} {{ width }}w{% unless forloop.last %},{% endunless %}{%- endif -%}
+                  {%- endfor -%}
+                "
+                sizes="100vw"
+                width="{{ mobile_image.width }}"
+                height="{{ mobile_image.height }}"
+              >
+            {%- endif -%}
+            {{
+              desktop_image
+              | image_url: width: 3840
+              | image_tag:
+                widths: '750, 1100, 1500, 1920, 2400, 3000, 3840',
+                sizes: '100vw',
+                alt: alt_text,
+                loading: loading,
+                fetchpriority: fetchpriority,
+                class: 'hero__media'
+            }}
+          </picture>
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'hero__media hero__placeholder' }}
+        {%- endif -%}
+
+        {%- if block.settings.link != blank -%}
+          <a
+            href="{{ block.settings.link }}"
+            class="hero__link"
+            {% if alt_text != blank %}
+              aria-label="{{ alt_text }}"
+            {% endif %}
+          ></a>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <div class="hero__slide hero__slide--placeholder hero__slide--placeholder-1">
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'hero__media hero__placeholder' }}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <div class="hero__logo-track">
+    <div class="hero__logo-sticky">
+      <h1 class="hero__logo">
+        {%- if section.settings.logo != blank -%}
+          {{
+            section.settings.logo
+            | image_url: width: 2400
+            | image_tag:
+              widths: '600, 900, 1200, 1800, 2400',
+              sizes: logo_sizes,
+              alt: shop.name,
+              loading: 'eager',
+              class: 'hero__logo-image'
+          }}
+        {%- else -%}
+          {%- render 'logo', id_suffix: 'hero' -%}
+        {%- endif -%}
+      </h1>
+    </div>
+  </div>
+</hero-sticky-logo>
+
+{% schema %}
+{
+  "name": "Hero logo fixe",
+  "tag": "section",
+  "class": "section-hero",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Remplacer le logo (optionnel)",
+      "info": "Par défaut : le logo SVG du thème, dont la couleur change selon la photo. Une image importée ne change pas de couleur."
+    },
+    {
+      "type": "range",
+      "id": "logo_width_desktop",
+      "label": "Largeur du logo sur ordinateur",
+      "min": 40,
+      "max": 90,
+      "step": 1,
+      "unit": "%",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "logo_width_mobile",
+      "label": "Largeur du logo sur mobile",
+      "min": 60,
+      "max": 95,
+      "step": 1,
+      "unit": "%",
+      "default": 88
+    },
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "select",
+      "id": "header_tone",
+      "label": "Couleur des liens du header sur cette section",
+      "info": "Sur une photo où le logo est blanc, les liens passent automatiquement en blanc.",
+      "options": [
+        { "value": "dark", "label": "Sombre (photos claires)" },
+        { "value": "light", "label": "Clair (photos sombres)" }
+      ],
+      "default": "dark"
+    },
+    {
+      "type": "paragraph",
+      "content": "Conseil photo : gardez une zone calme au centre de l'image (mur, ciel, tissu uni), là où le logo se pose. 3 à 6 photos."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Image ordinateur (paysage)",
+          "info": "2880 × 1800 px minimum."
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Image mobile (portrait)",
+          "info": "1500 × 2668 px minimum. Si vide, l'image ordinateur est recadrée."
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Texte alternatif",
+          "info": "Décrit la photo pour les lecteurs d'écran et le référencement."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Lien (optionnel)"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Vidéo (optionnelle)",
+          "info": "Remplace l'image. Lecture automatique, sans son, en boucle."
+        },
+        {
+          "type": "select",
+          "id": "logo_color",
+          "label": "Couleur du logo sur cette photo",
+          "options": [
+            { "value": "accent", "label": "Turquoise" },
+            { "value": "white", "label": "Blanc" }
+          ],
+          "default": "accent",
+          "info": "Blanc si la photo est trop chargée ou si le turquoise ne ressort pas."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero logo fixe",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide", "settings": { "logo_color": "white" } },
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

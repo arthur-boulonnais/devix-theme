@@ -777,10 +777,12 @@ hr {
   font-size: var(--text-13);
 }
 
-.card:hover .card__title {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-  text-decoration-thickness: 1px;
+@media (hover: hover) {
+  .card:hover .card__title {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+  }
 }
 
 /* ---------- Pastille panier (chiffre #111 sur turquoise) ---------- */
@@ -838,4 +840,13 @@ hr {
 .card__placeholder {
   position: absolute;
   inset: 0;
+}
+
+/* ---------- En-tête de section (titre + lien) ---------- */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
 }

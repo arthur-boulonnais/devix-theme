@@ -257,6 +257,57 @@
   customElements.define('cart-drawer', CartDrawer);
 
   /* ------------------------------------------------------------------
+     Hero logo fixe : fondu de couleur du logo selon la photo au centre de l'écran
+     ------------------------------------------------------------------ */
+  class HeroStickyLogo extends HTMLElement {
+    connectedCallback() {
+      const slides = [...this.querySelectorAll('[data-logo-color]')];
+      if (reduceMotion.matches) {
+        this.querySelectorAll('video[autoplay]').forEach((video) => {
+          video.removeAttribute('autoplay');
+          video.pause();
+        });
+      }
+      if (!slides.length || !('IntersectionObserver' in window)) return;
+      this.observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const white = entry.target.dataset.logoColor === 'white';
+            this.style.setProperty('--logo-color', white ? '#FFFFFF' : 'var(--color-accent)');
+          });
+        },
+        { rootMargin: '-50% 0px -50% 0px', threshold: 0 }
+      );
+      slides.forEach((slide) => this.observer.observe(slide));
+
+      // Les liens du header suivent la photo qui se trouve juste sous le header
+      this.onScroll = () => {
+        if (this.ticking) return;
+        this.ticking = true;
+        requestAnimationFrame(() => {
+          this.ticking = false;
+          const header = document.querySelector('[data-header]');
+          const line = header ? header.getBoundingClientRect().bottom / 2 : 0;
+          const current = slides.find((slide) => {
+            const r = slide.getBoundingClientRect();
+            return r.top <= line && r.bottom > line;
+          });
+          const white = current && current.dataset.logoColor === 'white';
+          this.dataset.headerTone = white ? 'light' : this.dataset.headerToneDefault || 'dark';
+        });
+      };
+      window.addEventListener('scroll', this.onScroll, { passive: true });
+      this.onScroll();
+    }
+    disconnectedCallback() {
+      if (this.observer) this.observer.disconnect();
+      window.removeEventListener('scroll', this.onScroll);
+    }
+  }
+  customElements.define('hero-sticky-logo', HeroStickyLogo);
+
+  /* ------------------------------------------------------------------
      Sélecteur pays / langue : envoi automatique
      ------------------------------------------------------------------ */
   class LocalizationForm extends HTMLElement {
