@@ -10,7 +10,12 @@ Travail par phases avec des ✋ CHECKPOINTS (lien de preview + captures desktop/
 
 - Domaine public : `devix.studio`
 - Admin : `giquav-0f.myshopify.com` (boutique protégée par mot de passe avant lancement)
-- Devise EUR, livraison FR + BE
+- Devise EUR, livraison FR + BE. Site bilingue FR (défaut) + EN.
+- Thème en ligne actuel : « Horizon » (ID 190358651215), sauvegardé dans `../devix-backup-theme`. **Ne jamais y toucher.**
+- Thème de développement : « DEVIX — refonte (en cours) », ID **205424099663**, non publié.
+  Preview : https://giquav-0f.myshopify.com?preview_theme_id=205424099663
+- Styleguide caché : `/collections/all?view=styleguide`
+- Catalogue : ~40 pièces, majoritairement **pièces uniques** (stock 1, sans variante) + 3 t-shirts avec tailles et stock.
 - Attention : le format de prix de la boutique est actuellement `€{{amount_with_comma_separator}}€` (double €) → à corriger dans l'admin (Paramètres > Général > Devise de la boutique > Format).
 
 ## Règles de marque
@@ -95,7 +100,7 @@ shopify theme list --store giquav-0f.myshopify.com
 shopify theme pull --live --path ../devix-backup-theme --store giquav-0f.myshopify.com
 shopify theme dev --store giquav-0f.myshopify.com
 shopify theme check
-shopify theme push --unpublished --store giquav-0f.myshopify.com
+shopify theme push --theme 205424099663 --store giquav-0f.myshopify.com
 ```
 
 `shopify theme check` doit sortir **0 erreur** à la fin de chaque phase. Un commit Git clair à chaque étape.

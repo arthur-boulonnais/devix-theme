@@ -227,6 +227,22 @@
         <li>{%- render 'product-card', product: product -%}</li>
       {%- endfor -%}
     </ul>
+    <div class="sg__head" style="margin-top: var(--space-8)">
+      <h3 class="t-13 t-medium">Option B — format 3:4 recadré (adapté à vos photos iPhone actuelles)</h3>
+    </div>
+    <ul class="product-grid" role="list" style="--product-ratio: 3 / 4; --product-fit: cover;">
+      {%- for product in collections.all.products offset: 12 limit: 4 -%}
+        <li>{%- render 'product-card', product: product -%}</li>
+      {%- endfor -%}
+    </ul>
+    <div class="sg__head" style="margin-top: var(--space-8)">
+      <h3 class="t-13 t-medium">Option A — format 4:5 contenu sur fond blanc (brief)</h3>
+    </div>
+    <ul class="product-grid" role="list">
+      {%- for product in collections.all.products offset: 12 limit: 4 -%}
+        <li>{%- render 'product-card', product: product -%}</li>
+      {%- endfor -%}
+    </ul>
   </section>
 </div>
 
