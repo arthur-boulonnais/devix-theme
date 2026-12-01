@@ -1,0 +1,106 @@
+# DEVIX — thème Shopify (refonte complète)
+
+Thème neuf, basé sur le Skeleton theme officiel de Shopify. On ne refait **que le thème** : produits, commandes, clients, domaine et paiements restent en place.
+Objectif : un site de mode minimal et premium, porté par la photo. On reprend la *logique* d'Acne Studios, sans rien copier (ni police, ni textes, ni images, ni mise en page au pixel).
+
+Le client n'est pas développeur : toute action dans l'admin ou en ligne de commande s'explique en français simple, étape par étape.
+Travail par phases avec des ✋ CHECKPOINTS (lien de preview + captures desktop/mobile + décisions prises seul).
+
+## Boutique
+
+- Domaine public : `devix.studio`
+- Admin : `giquav-0f.myshopify.com` (boutique protégée par mot de passe avant lancement)
+- Devise EUR, livraison FR + BE
+- Attention : le format de prix de la boutique est actuellement `€{{amount_with_comma_separator}}€` (double €) → à corriger dans l'admin (Paramètres > Général > Devise de la boutique > Format).
+
+## Règles de marque
+
+- Un produit = **un seul coloris**. Jamais de sélecteur, de pastille ou de variante de couleur.
+- Couleur signature : Pantone 14-5420 TCX « Cockatoo » = `#58C8B6`, utilisée avec parcimonie.
+- Une seule famille sans-serif grotesk, graisses 400 et 500 uniquement.
+- Pas d'ombres, pas d'arrondis (`border-radius: 0`), pas de dégradés. Filets de 1px.
+- Pas de pop-up, de compte à rebours, de badge promo criard ni de bandeau qui clignote.
+
+### Couleurs (variables CSS)
+
+```css
+--color-bg: #FFFFFF;
+--color-text: #111111;
+--color-muted: #767676;       /* gris secondaire, AA sur blanc */
+--color-line: #E5E5E5;        /* filets 1px */
+--color-accent: #58C8B6;      /* Cockatoo */
+--color-accent-ink: #2B8274;  /* seulement si un texte turquoise est indispensable (4.6:1 sur blanc) */
+--color-on-accent: #111111;   /* texte posé sur le turquoise */
+```
+
+Turquoise **autorisé** : logo, fond des boutons principaux (texte #111), pastille du compteur panier (chiffre #111), taille sélectionnée (fond turquoise, texte #111), barre d'annonce éventuelle (texte #111).
+Turquoise **interdit** : texte turquoise sur blanc, texte blanc sur turquoise, grands aplats de section, seul indicateur de focus.
+Focus clavier : `outline: 2px solid #111; outline-offset: 2px` (un anneau turquoise peut s'ajouter, jamais remplacer).
+Survol des liens : soulignement, jamais de passage au turquoise.
+
+### Typographie
+
+- Échelle : 11 / 13 / 15 / 20 / 32 px + `clamp()` pour les rares grands titres. Texte d'interface à 13px.
+- Casse normale (phrase). Majuscules seulement pour des micro-étiquettes.
+- Police auto-hébergée en woff2 dans `assets/`, `font-display: swap`.
+
+### Mise en page
+
+- Bord à bord, pas de conteneur étroit centré. Marges latérales 20px (mobile) / 32px (desktop).
+- Grille 12 colonnes, gouttières 8px (mobile) → 16px (desktop).
+- Animations : fondus 200–400ms ease-out, `prefers-reduced-motion` respecté.
+
+### Photos
+
+- Produit : fond blanc pur, ratio 4:5 par défaut (réglage du thème), conteneur `#FFF` + `object-fit: contain`.
+- Campagne : `object-fit: cover`, une image desktop (paysage) + une image mobile (portrait) par bloc.
+- Guide photographe : `docs/guide-photos.md`.
+
+### Logo
+
+- Calligraphie avec déliés fins et grand paraphe. viewBox 1570 × 876 (~1,8:1).
+- Fichiers : `assets/devix-logo-{turquoise,blanc,noir}.svg` ; PNG 2400px dans `references/logo/` pour checkout et e-mails.
+- Rendu en SVG inline, `fill: currentColor` piloté par une variable CSS, avec `aria-label="DEVIX"` et `<title>`.
+- Hero : 70 % de la largeur (desktop) / 88 % (mobile) par défaut. Header : jamais moins de 140px de large.
+- Jamais déformé, étiré, recadré, ni recréé en police. Pas d'ombre ni de halo.
+- Favicon : provisoire et neutre en attendant un monogramme.
+
+## Conventions de code
+
+- Online Store 2.0 : templates JSON, sections + blocs avec schémas complets. Tout (photos, textes, liens, ordre des sections) est modifiable dans l'éditeur de thème.
+- Liquid + CSS natif (variables) + JavaScript vanilla (custom elements). Pas de jQuery, de framework, de librairie de slider ni d'app tierce sans accord.
+- Images : `image_url` + `image_tag` avec `srcset`/`sizes` ; `loading="lazy"` partout sauf l'image principale du haut de page (`loading="eager"` + `fetchpriority="high"`).
+- Aucun texte en dur : réglages de section ou `locales/fr.default.json` (+ `en.json` si bilingue).
+- Liens de navigation : menus Shopify (Contenu > Menus), jamais codés en dur.
+- Panier : tiroir + API Cart AJAX (`/cart/add.js`, `/cart/change.js`) + Section Rendering API ; page `/cart` de secours.
+- Contenu juridique, prix, composition, origine : jamais inventés → `[À COMPLÉTER]`.
+- Si un choix n'est pas couvert : option la plus sobre, la plus « maison de mode », et on la note.
+
+## Sécurité (interdits)
+
+- Ne jamais publier ni supprimer un thème. Ne jamais toucher au thème en ligne.
+- Ne jamais supprimer produit, page ou collection. Ne jamais modifier produits, prix ou stocks sans accord.
+- Développement : `shopify theme dev`, puis `shopify theme push --unpublished`. **Le client publie lui-même.**
+
+## Commandes utiles
+
+Dans cet environnement cloud, la CLI Shopify a besoin du proxy :
+
+```bash
+export SHOPIFY_HTTPS_PROXY=http://127.0.0.1:43581 NODE_USE_ENV_PROXY=1 SHOPIFY_CLI_NO_ANALYTICS=1
+```
+
+```bash
+shopify theme list --store giquav-0f.myshopify.com
+shopify theme pull --live --path ../devix-backup-theme --store giquav-0f.myshopify.com
+shopify theme dev --store giquav-0f.myshopify.com
+shopify theme check
+shopify theme push --unpublished --store giquav-0f.myshopify.com
+```
+
+`shopify theme check` doit sortir **0 erreur** à la fin de chaque phase. Un commit Git clair à chaque étape.
+
+## Qualité visée
+
+Lighthouse mobile (accueil, shop, fiche produit) : Perf ≥ 90, A11y ≥ 95, Bonnes pratiques ≥ 95, SEO ≥ 95.
+WCAG 2.1 AA, responsive testé en 375 / 414 / 768 / 1024 / 1440 / 1920, aucun scroll horizontal, CLS nul, console propre.
