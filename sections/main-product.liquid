@@ -66,7 +66,7 @@
     {%- comment -%} Photos {%- endcomment -%}
     <div class="product__media">
       <media-gallery class="gallery gallery--{{ section.settings.gallery_layout }}">
-        <ul class="gallery__list" role="list" aria-label="{{ 'products.gallery' | t }}" tabindex="0">
+        <ul class="gallery__list" role="list" aria-label="{{ 'products.gallery' | t }}">
           {%- for media in product.media -%}
             {%- assign media_alt = media.alt | default: product.title | escape -%}
             <li class="gallery__item" data-index="{{ forloop.index }}">

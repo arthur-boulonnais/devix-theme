@@ -17,7 +17,8 @@
   },
   "accessibility": {
     "skip_to_content": "Aller au contenu",
-    "new_window": "S'ouvre dans une nouvelle fenêtre"
+    "new_window": "S'ouvre dans une nouvelle fenêtre",
+    "open_link": "Ouvrir le lien"
   },
   "products": {
     "sold_out": "Épuisé",

@@ -16,11 +16,12 @@
     assign max_qty = item.variant.inventory_quantity
   endif
   assign title_escaped = item.product.title | escape
+  assign title_raw = item.product.title
 -%}
 <li class="line-item" data-line-key="{{ item.key }}" data-index="{{ index }}">
   <a href="{{ item.url }}" class="line-item__media media media--product" tabindex="-1" aria-hidden="true">
     {%- if item.image -%}
-      {%- render 'image', image: item.image, sizes: '120px', alt: '', max_width: 360, widths: '120, 180, 240, 360', eager: true -%}
+      {%- render 'image', image: item.image, sizes: '120px', alt: '', max_width: 360, widths: '120, 180, 240, 360' -%}
     {%- endif -%}
   </a>
 
@@ -55,7 +56,7 @@
         <span class="t-muted">{{ 'products.unique_piece' | t }}</span>
       {%- else -%}
         <div class="quantity" role="group" aria-label="{{ 'cart.quantity' | t }}">
-          <button type="button" class="quantity__button" data-qty-change="-1" aria-label="{{ 'cart.decrease' | t: title: title_escaped }}">−</button>
+          <button type="button" class="quantity__button" data-qty-change="-1" aria-label="{{ 'cart.decrease' | t: title: title_raw }}">−</button>
           <input
             class="quantity__input"
             type="number"
@@ -70,12 +71,12 @@
             type="button"
             class="quantity__button"
             data-qty-change="1"
-            aria-label="{{ 'cart.increase' | t: title: title_escaped }}"
+            aria-label="{{ 'cart.increase' | t: title: title_raw }}"
             {% if max_qty != '' and item.quantity >= max_qty %}disabled{% endif %}
           >+</button>
         </div>
       {%- endif -%}
-      <button type="button" class="button-text line-item__remove" data-remove aria-label="{{ 'cart.remove_item' | t: title: title_escaped }}">
+      <button type="button" class="button-text line-item__remove" data-remove aria-label="{{ 'cart.remove_item' | t: title: title_raw }}">
         {{- 'cart.remove' | t -}}
       </button>
     </div>

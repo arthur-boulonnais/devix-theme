@@ -2,7 +2,7 @@
   Recherche simple : champ + résultats (produits en grille, pages et articles en liste).
 {%- endcomment -%}
 {%- liquid
-  assign terms = search.terms | escape
+  assign terms = search.terms
 -%}
 <div class="search-page page-margin">
   <h1 class="visually-hidden">{{ 'search.title' | t }}</h1>

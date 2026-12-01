@@ -95,13 +95,14 @@
         {%- endif -%}
 
         {%- if block.settings.link != blank -%}
-          <a
-            href="{{ block.settings.link }}"
-            class="hero__link"
-            {% if alt_text != blank %}
-              aria-label="{{ alt_text }}"
-            {% endif %}
-          ></a>
+          {%- liquid
+            if alt_text != blank
+              assign link_label = alt_text
+            else
+              assign link_label = 'accessibility.open_link' | t
+            endif
+          -%}
+          <a href="{{ block.settings.link }}" class="hero__link" aria-label="{{ link_label }}"></a>
         {%- endif -%}
       </div>
     {%- else -%}
@@ -113,7 +114,8 @@
 
   <div class="hero__logo-track">
     <div class="hero__logo-sticky">
-      <h1 class="hero__logo">
+      {%- if template.name == 'index' -%}{%- assign logo_tag = 'h1' -%}{%- else -%}{%- assign logo_tag = 'div' -%}{%- endif -%}
+      <{{ logo_tag }} class="hero__logo">
         {%- if section.settings.logo != blank -%}
           {{
             section.settings.logo
@@ -128,7 +130,7 @@
         {%- else -%}
           {%- render 'logo', id_suffix: 'hero' -%}
         {%- endif -%}
-      </h1>
+      </{{ logo_tag }}>
     </div>
   </div>
 </hero-sticky-logo>

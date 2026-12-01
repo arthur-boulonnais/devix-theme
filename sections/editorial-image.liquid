@@ -29,7 +29,7 @@
       <a
         href="{{ section.settings.link }}"
         class="editorial__cover-link"
-        aria-label="{{ section.settings.link_label | default: alt_text | escape }}"
+        aria-label="{% if section.settings.link_label != blank %}{{ section.settings.link_label | escape }}{% elsif alt_text != blank %}{{ alt_text }}{% else %}{{ 'accessibility.open_link' | t }}{% endif %}"
         tabindex="-1"
       ></a>
     {%- endif -%}

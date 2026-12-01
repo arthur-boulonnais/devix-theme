@@ -14,7 +14,7 @@ Travail par phases avec des ✋ CHECKPOINTS (lien de preview + captures desktop/
 - Thème en ligne actuel : « Horizon » (ID 190358651215), sauvegardé dans `../devix-backup-theme`. **Ne jamais y toucher.**
 - Thème de développement : « DEVIX — refonte (en cours) », ID **205424099663**, non publié.
   Preview : https://giquav-0f.myshopify.com?preview_theme_id=205424099663
-- Styleguide caché : `/collections/all?view=styleguide`
+- Styleguide caché : `/collections/all?view=styleguide` (outil interne : seule exception à la règle « aucun texte en dur »)
 - Menu principal (décision client) : **Boutique** (→ collection Tous les produits) · **Contact** (page). Pas de Lookbook ni d'À propos dans le menu pour l'instant.
 - Hero accueil (décision client) : photo 1 · vidéo en boucle · photo 2 (fichiers `devix-hero-01.jpg`, `devix-hero-video.mp4`, `devix-hero-02.jpg` dans Contenu > Fichiers).
 - ⚠️ Si le client modifie le thème de dev dans l'éditeur, faire `shopify theme pull --theme 205424099663 --only templates/*.json --only config/settings_data.json --only sections/*.json` AVANT tout push, sinon ses changements sont écrasés.
