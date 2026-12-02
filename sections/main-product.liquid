@@ -31,7 +31,7 @@
   assign is_unique = false
   if product.metafields.custom.piece_unique.value == true
     assign is_unique = true
-  elsif product.has_only_default_variant and current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity <= 1
+  elsif product.has_only_default_variant and current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity == 1
     assign is_unique = true
   endif
 

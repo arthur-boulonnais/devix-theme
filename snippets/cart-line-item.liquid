@@ -1,6 +1,6 @@
 {%- doc -%}
   Ligne de panier (tiroir et page /cart).
-  Pièce unique (stock suivi = 1) : seulement « Retirer ». Sinon : quantité − / + et « Retirer ».
+  Pièce unique (exactement 1 en stock) : seulement « Retirer ». Sinon : quantité − / + et « Retirer ».
   Aucune option couleur affichée.
 
   @param {line_item} item - La ligne
@@ -8,7 +8,7 @@
 {%- enddoc -%}
 {%- liquid
   assign is_unique = false
-  if item.variant.inventory_management == 'shopify' and item.variant.inventory_policy == 'deny' and item.variant.inventory_quantity <= 1
+  if item.variant.inventory_management == 'shopify' and item.variant.inventory_policy == 'deny' and item.variant.inventory_quantity == 1
     assign is_unique = true
   endif
   assign max_qty = ''
