@@ -114,7 +114,7 @@
           "type": "question",
           "settings": {
             "question": "Quels sont les délais et les frais de livraison ?",
-            "answer": "<p>La livraison est offerte pour toute commande de 350 € ou plus, donc dès qu'un ensemble est dans votre panier. Pour les autres commandes : 4,90 € en France, 15 € en Belgique. Délais : [À COMPLÉTER].</p>"
+            "answer": "<p>Votre commande est livrée en 4 à 6 jours. La livraison est offerte pour toute commande contenant un ensemble ; pour les autres commandes (t-shirts…), elle est de 4,90 €, en France comme en Belgique.</p>"
           }
         },
         "q3": {

@@ -21,7 +21,7 @@ Travail par phases avec des ✋ CHECKPOINTS (lien de preview + captures desktop/
 - Admin (fait via `shopify store execute` le 2 déc. 2026) : menus `main-menu` (Boutique, Contact), `aide`, `legal` ; pages `faq` (modèle faq), `livraison-retours`, `politique-de-cookies` ; métachamps custom.composition/entretien/fabrication/guide_tailles/piece_unique ; langue EN ajoutée non publiée.
 - Offre (2 déc. 2026) : réduction automatique « T-shirt offert pour un ensemble acheté » (Achetez X obtenez Y : 1 produit de la collection auto `ensembles` [titre commence par « Set »] → 1 produit de `t-shirts` [titre commence par « T-shirt »] à 100 %, sans limite par commande). Thème : bloc « Offre cadeau » sur la fiche produit + rappel panier (Paramètres du thème > Offre cadeau).
 - Catalogue (2 déc. 2026) : 17 pièces du nouveau shooting (photos 2:3 sur fond clair → format produit réglé en 2:3), majoritairement **pièces uniques** + 3 t-shirts en XS–XL (stock à **Bièvres**, seul entrepôt expédié ; Paris = stock pop-up sans tarif d'expédition). Packshots t-shirts : métachamp custom.photo_offre.
-- Livraison (profil général, Bièvres) : FR 4,90 € si < 350 €, BE 15 € si < 350 €, « Livraison offerte » dès 350 € (= tout panier avec un ensemble). Retours : 1 mois.
+- Livraison (profil général, Bièvres) : FR et BE 4,90 € si < 350 €, « Livraison offerte » dès 350 € (= tout panier avec un ensemble), délai 4 à 6 jours. Retours : 1 mois.
 - Accueil : diptyque, image éditoriale et lookbook utilisent provisoirement des photos du nouveau shooting, en attendant les photos dédiées du client.
 - Attention : le format de prix de la boutique est actuellement `€{{amount_with_comma_separator}}€` (double €) → à corriger dans l'admin (Paramètres > Général > Devise de la boutique > Format).
 
