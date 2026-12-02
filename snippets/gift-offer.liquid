@@ -1,5 +1,6 @@
 {%- doc -%}
   Encart « cadeau » : liste les produits offerts (ex. les t-shirts) avec un lien vers chacun.
+  Photo : métachamp produit custom.photo_offre (packshot) si rempli, sinon la photo principale.
 
   @param {collection} gift_collection - Collection des produits offerts
   @param {string} heading - Titre de l'encart
@@ -17,8 +18,14 @@
       <li class="gift-offer__item">
         <a href="{{ gift.url }}" class="gift-offer__link">
           <span class="media media--product gift-offer__media">
-            {%- if gift.featured_media -%}
-              {%- render 'image', image: gift.featured_media.preview_image, sizes: '120px', alt: '', max_width: 360, widths: '120, 180, 240, 360' -%}
+            {%- liquid
+              assign gift_image = gift.metafields.custom.photo_offre.value
+              if gift_image == blank
+                assign gift_image = gift.featured_media.preview_image
+              endif
+            -%}
+            {%- if gift_image -%}
+              {%- render 'image', image: gift_image, sizes: '160px', alt: '', max_width: 480, widths: '160, 240, 320, 480' -%}
             {%- endif -%}
           </span>
           <span class="gift-offer__title t-11">{{ gift.title | escape }}</span>
