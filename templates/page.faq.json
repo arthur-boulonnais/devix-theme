@@ -88,7 +88,7 @@
           "type": "question",
           "settings": {
             "question": "Puis-je modifier ou annuler ma commande ?",
-            "answer": "<p>Contactez-nous au plus vite depuis la page <a href=\"/pages/contact\">Contact</a> en indiquant votre numéro de commande. [À COMPLÉTER : conditions de modification et d'annulation]</p>"
+            "answer": "<p>Oui, tant que votre commande n'a pas été expédiée. Écrivez-nous au plus vite depuis la page <a href=\"/pages/contact\">Contact</a> en indiquant votre numéro de commande. Une fois le colis parti, vous pouvez toujours nous le retourner sous un mois après réception.</p>"
           }
         }
       },

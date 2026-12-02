@@ -7,6 +7,7 @@
     "social_extra_url": "https://www.instagram.com/alix_dvl/",
     "gift_enabled": true,
     "gift_eligible_collection": "ensembles",
-    "gift_collection": "t-shirts"
+    "gift_collection": "t-shirts",
+    "favicon": "shopify://shop_images/devix-favicon.png"
   }
 }
