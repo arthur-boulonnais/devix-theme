@@ -5,7 +5,7 @@
     "announcement": {
       "type": "announcement-bar",
       "settings": {
-        "text": "Livraison en France et en Belgique",
+        "text": "Un t-shirt et la livraison offerts avec chaque ensemble",
         "link": "",
         "style": "accent"
       }

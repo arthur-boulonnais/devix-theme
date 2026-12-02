@@ -29,12 +29,20 @@
             "question": "Les couleurs des photos sont-elles fidèles ?",
             "answer": "<p>Nous faisons tout pour que les photos restent au plus près de la couleur réelle de chaque pièce. Selon les réglages de votre écran, une légère différence reste possible.</p>"
           }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Le t-shirt offert, comment ça marche ?",
+            "answer": "<p>Pour chaque ensemble acheté, un t-shirt au choix parmi nos trois modèles vous est offert : ajoutez-le simplement à votre panier dans la taille de votre choix, la réduction s'applique automatiquement. La livraison est également offerte.</p>"
+          }
         }
       },
       "block_order": [
         "q1",
         "q2",
-        "q3"
+        "q3",
+        "q4"
       ],
       "settings": {
         "heading": "Les pièces"
@@ -106,7 +114,7 @@
           "type": "question",
           "settings": {
             "question": "Quels sont les délais et les frais de livraison ?",
-            "answer": "<p>[À COMPLÉTER : délai de préparation, délai de livraison et tarifs]. Le montant exact s'affiche avant le paiement.</p>"
+            "answer": "<p>La livraison est offerte pour toute commande de 350 € ou plus, donc dès qu'un ensemble est dans votre panier. Pour les autres commandes : 4,90 € en France, 15 € en Belgique. Délais : [À COMPLÉTER].</p>"
           }
         },
         "q3": {
@@ -133,7 +141,7 @@
           "type": "question",
           "settings": {
             "question": "Puis-je retourner une pièce ?",
-            "answer": "<p>[À COMPLÉTER : délai et conditions de retour]. Tous les détails figurent dans notre <a href=\"/policies/refund-policy\">politique de remboursement</a>.</p>"
+            "answer": "<p>Oui : vous disposez d'un mois à compter de la réception de votre commande pour nous retourner une pièce. Conditions de retour : [À COMPLÉTER]. Tous les détails figurent sur la page <a href=\"/pages/livraison-retours\">Livraison &amp; retours</a>.</p>"
           }
         },
         "q2": {

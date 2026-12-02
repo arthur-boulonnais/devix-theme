@@ -48,6 +48,7 @@
     {%- endunless -%}
 
     {%- for discount in item.line_level_discount_allocations -%}
+      {%- if discount.amount == 0 -%}{%- continue -%}{%- endif -%}
       <p class="t-muted t-11">{{ discount.discount_application.title | escape }} (−{{ discount.amount | money }})</p>
     {%- endfor -%}
 
