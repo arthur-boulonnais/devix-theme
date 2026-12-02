@@ -46,7 +46,7 @@
       "type": "featured-collection",
       "settings": {
         "heading": "Nouveautés",
-        "collection": "set",
+        "collection": "",
         "products_to_show": 8,
         "link_label": "Tout voir"
       }
@@ -57,20 +57,20 @@
         "d1": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/IMG_1578.jpg",
-            "alt": "Set en cuir rose frangé, porté",
+            "image": "shopify://shop_images/IMG_56442.jpg",
+            "alt": "Set en cuir bleu à broderies, porté",
             "link_label": "Découvrir",
-            "link": "shopify://collections/set",
+            "link": "shopify://products/set-en-cuir-bleu-a-broderies",
             "text_color": "dark"
           }
         },
         "d2": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/IMG_1586.jpg",
-            "alt": "Set en denim bleu, porté",
+            "image": "shopify://shop_images/542.jpg",
+            "alt": "Set jaune brodé, porté",
             "link_label": "Découvrir",
-            "link": "shopify://collections/all",
+            "link": "shopify://products/set-jaune",
             "text_color": "dark"
           }
         }
@@ -88,14 +88,15 @@
     "editorial": {
       "type": "editorial-image",
       "settings": {
-        "image_desktop": "shopify://shop_images/IMG_1598.jpg",
-        "alt": "Set à pois noir et blanc, porté",
+        "image_desktop": "shopify://shop_images/198.jpg",
+        "alt": "Trois mannequins en t-shirts blancs « It's time to slay »",
         "height": "screen",
-        "caption": "Collection actuelle",
-        "link_label": "Voir la collection",
+        "caption": "T-shirts DEVIX",
+        "link_label": "Voir la boutique",
         "link": "shopify://collections/all",
         "caption_position": "below",
-        "text_color": "light"
+        "text_color": "light",
+        "position_y": 25
       }
     },
     "lookbook": {
@@ -104,8 +105,8 @@
         "l1": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/IMG_1571.jpg",
-            "alt": "Top en cuir bordeaux, porté",
+            "image": "shopify://shop_images/9.jpg",
+            "alt": "Set violet irisé à franges, porté",
             "width": "two-thirds",
             "ratio": "4 / 5",
             "align": "start"
@@ -114,8 +115,8 @@
         "l2": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/IMG_1574.jpg",
-            "alt": "Set en cuir violet, porté",
+            "image": "shopify://shop_images/622.jpg",
+            "alt": "Détail des broderies du set jaune",
             "width": "third",
             "ratio": "2 / 3",
             "align": "end"
@@ -124,8 +125,8 @@
         "l3": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/IMG_1561.heic",
-            "alt": "Set en cuir jaune citron, porté",
+            "image": "shopify://shop_images/109.jpg",
+            "alt": "Set bimatière argenté, porté",
             "width": "half",
             "ratio": "4 / 5",
             "align": "start"
@@ -134,10 +135,10 @@
         "l4": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/IMG_1595.jpg",
-            "alt": "Veste en cuir turquoise, portée",
+            "image": "shopify://shop_images/5.jpg",
+            "alt": "Set bimatière noir, porté",
             "width": "half",
-            "ratio": "1 / 1",
+            "ratio": "4 / 5",
             "align": "center"
           }
         }

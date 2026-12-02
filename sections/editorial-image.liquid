@@ -7,7 +7,7 @@
   assign alt_text = section.settings.alt | default: desktop_image.alt | escape
 -%}
 <div class="editorial editorial--{{ section.settings.height }} editorial--caption-{{ section.settings.caption_position }} section" data-fade>
-  <div class="editorial__media media media--cover">
+  <div class="editorial__media media media--cover" style="--pos: 50% {{ section.settings.position_y | default: 50 }}%;">
     {%- if desktop_image != blank -%}
       <picture>
         {%- if mobile_image != blank -%}
@@ -57,6 +57,17 @@
     { "type": "image_picker", "id": "image_desktop", "label": "Image ordinateur (paysage)", "info": "2880 × 1800 px minimum." },
     { "type": "image_picker", "id": "image_mobile", "label": "Image mobile (portrait)", "info": "1500 × 2668 px minimum." },
     { "type": "text", "id": "alt", "label": "Texte alternatif" },
+    {
+      "type": "range",
+      "id": "position_y",
+      "label": "Cadrage vertical",
+      "info": "0 % montre le haut de la photo, 100 % le bas.",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
     {
       "type": "select",
       "id": "height",
