@@ -862,3 +862,68 @@ hr {
   gap: var(--space-4);
   margin-bottom: var(--space-5);
 }
+
+/* ---------- Grilles produits : 3 colonnes / défilement horizontal ---------- */
+.section-head__actions {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-5);
+}
+
+@media (min-width: 1200px) {
+  .product-grid--cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.product-grid.product-grid--carousel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-auto-columns: 72%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margin);
+  scrollbar-width: none;
+  margin-inline: calc(var(--margin) * -1);
+  padding-inline: var(--margin);
+}
+
+.product-grid--carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.product-grid--carousel > li {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 750px) {
+  .product-grid.product-grid--carousel {
+    grid-auto-columns: calc((100% - 2 * var(--gutter)) / 2.6);
+  }
+}
+
+@media (min-width: 1200px) {
+  .product-grid.product-grid--carousel {
+    grid-auto-columns: calc((100% - 3 * var(--gutter)) / 4.3);
+  }
+}
+
+.carousel-nav {
+  display: none;
+  min-height: 32px;
+}
+
+.carousel-nav:disabled {
+  color: var(--color-muted);
+  cursor: default;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (min-width: 750px) {
+  .carousel-nav {
+    display: inline-flex;
+    align-items: center;
+  }
+}

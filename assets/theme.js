@@ -308,6 +308,38 @@
   customElements.define('hero-sticky-logo', HeroStickyLogo);
 
   /* ------------------------------------------------------------------
+     Défilement horizontal des grilles produits (boutons Précédent / Suivant)
+     ------------------------------------------------------------------ */
+  const updateCarouselNav = (list) => {
+    const section = list.closest('.featured-collection');
+    if (!section) return;
+    const prev = section.querySelector('[data-carousel-prev]');
+    const next = section.querySelector('[data-carousel-next]');
+    if (prev) prev.disabled = list.scrollLeft <= 2;
+    if (next) next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
+  };
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-carousel-prev], [data-carousel-next]');
+    if (!button) return;
+    const list = document.getElementById(button.getAttribute('aria-controls'));
+    if (!list) return;
+    const direction = button.hasAttribute('data-carousel-next') ? 1 : -1;
+    list.scrollBy({ left: direction * list.clientWidth * 0.8, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  });
+  const initCarousels = () => {
+    document.querySelectorAll('.product-grid--carousel').forEach((list) => {
+      if (!list._navBound) {
+        list.addEventListener('scroll', () => updateCarouselNav(list), { passive: true });
+        list._navBound = true;
+      }
+      updateCarouselNav(list);
+    });
+  };
+  document.addEventListener('DOMContentLoaded', initCarousels);
+  document.addEventListener('shopify:section:load', initCarousels);
+  window.addEventListener('resize', initCarousels, { passive: true });
+
+  /* ------------------------------------------------------------------
      Sélecteur pays / langue : envoi automatique
      ------------------------------------------------------------------ */
   class LocalizationForm extends HTMLElement {

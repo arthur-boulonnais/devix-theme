@@ -45,10 +45,12 @@
     "collection": {
       "type": "featured-collection",
       "settings": {
-        "heading": "Nouveautés",
-        "collection": "",
-        "products_to_show": 8,
-        "link_label": "Tout voir"
+        "heading": "Les ensembles",
+        "collection": "ensembles",
+        "products_to_show": 12,
+        "link_label": "Tout voir",
+        "layout": "carousel",
+        "columns": "4"
       }
     },
     "diptych": {
@@ -106,6 +108,17 @@
         "text": "<p>Nouvelles pièces et lookbooks.</p>",
         "button_label": "S'inscrire"
       }
+    },
+    "tshirts": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Les t-shirts",
+        "collection": "t-shirts",
+        "products_to_show": 3,
+        "link_label": "",
+        "layout": "grid",
+        "columns": "3"
+      }
     }
   },
   "order": [
@@ -113,6 +126,7 @@
     "diptych",
     "collection",
     "editorial",
+    "tshirts",
     "newsletter"
   ]
 }

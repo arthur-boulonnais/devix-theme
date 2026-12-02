@@ -13,7 +13,9 @@
     "back": "Retour",
     "copyright": "© {{ year }} {{ shop }}",
     "footer": "Pied de page",
-    "social": "Réseaux sociaux"
+    "social": "Réseaux sociaux",
+    "previous": "Précédent",
+    "next": "Suivant"
   },
   "accessibility": {
     "skip_to_content": "Aller au contenu",
