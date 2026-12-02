@@ -53,40 +53,6 @@
         "columns": "4"
       }
     },
-    "diptych": {
-      "type": "diptych",
-      "blocks": {
-        "d1": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/IMG_56442.jpg",
-            "alt": "Set en cuir bleu à broderies, porté",
-            "link_label": "Découvrir",
-            "link": "shopify://products/set-en-cuir-bleu-a-broderies",
-            "text_color": "dark"
-          }
-        },
-        "d2": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/542.jpg",
-            "alt": "Set jaune brodé, porté",
-            "link_label": "Découvrir",
-            "link": "shopify://products/set-jaune",
-            "text_color": "dark"
-          }
-        }
-      },
-      "block_order": [
-        "d1",
-        "d2"
-      ],
-      "settings": {
-        "ratio": "4 / 5",
-        "gap": "none",
-        "full_bleed": true
-      }
-    },
     "editorial": {
       "type": "editorial-image",
       "settings": {
@@ -123,7 +89,6 @@
   },
   "order": [
     "hero",
-    "diptych",
     "collection",
     "editorial",
     "tshirts",
