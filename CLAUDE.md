@@ -12,7 +12,7 @@ Travail par phases avec des ✋ CHECKPOINTS (lien de preview + captures desktop/
 - Admin : `giquav-0f.myshopify.com` (boutique protégée par mot de passe avant lancement)
 - Devise EUR, livraison FR + BE. Site bilingue FR (défaut) + EN.
 - Thème en ligne actuel : « Horizon » (ID 190358651215), sauvegardé dans `../devix-backup-theme`. **Ne jamais y toucher.**
-- Thème de développement : « DEVIX — refonte (en cours) », ID **205424099663**, non publié.
+- Thème DEVIX : « DEVIX — refonte (en cours) », ID **205424099663**, **publié par le client le 2 déc. 2026 (thème en ligne)**. Tout push dessus modifie le site public : demander l'accord du client avant chaque push (ou travailler sur une copie non publiée). Horizon (190358651215) est désormais non publié.
   Preview : https://giquav-0f.myshopify.com?preview_theme_id=205424099663
 - Styleguide caché : `/collections/all?view=styleguide` (outil interne : seule exception à la règle « aucun texte en dur »)
 - Menu principal (décision client) : **Boutique** (→ collection Tous les produits) · **Contact** (page). Pas de Lookbook ni d'À propos dans le menu pour l'instant.
@@ -26,6 +26,7 @@ Travail par phases avec des ✋ CHECKPOINTS (lien de preview + captures desktop/
 - Retours : frais à la charge du client, mentionné uniquement sur la page Livraison & retours (pas sur les fiches produits, dont l'onglet a son propre texte).
 - Format de prix du site corrigé (`{{amount_with_comma_separator}} €`) ; format des e-mails encore à corriger par le client.
 - Légal (2 déc. 2026) : éditeur Alix Devanlay, EI (micro-entreprise), nom commercial DEVIX, SIRET 993 568 872 00010, TVA FR30993568872, adresse 4 Route de Gisy, Apt 17, 91570 Bièvres (décision client, aussi dans Coordonnées). Politiques rédigées via `shopPolicyUpdate` : LEGAL_NOTICE, REFUND_POLICY (1 mois, frais de retour client, remboursement 14 j), SHIPPING_POLICY ; CGV : liens [LIEN] remplacés, droit français, note marchand retirée. Confidentialité = gérée automatiquement par Shopify (ne pas réécrire). Pas de téléphone ni de médiateur de la consommation dans les mentions légales (décision client du 2 déc. 2026).
+- Image de partage (aperçu du lien dans Messages/WhatsApp) : `references/devix-partage.jpg` (1200 × 630, photo | logo turquoise | photo), envoyée dans Contenu > Fichiers (`devix-partage.jpg`). Réglage thème `share_image` (Paramètres du thème > Référencement) utilisé hors fiches produit/article/collection ; à défaut, image de Boutique en ligne > Préférences.
 - Cookies : bannière Shopify active (consentement FR + BE). Lien `#preferences-cookies` (page ou menu) → `window.privacyBanner.showPreferences()` (assets/theme.js).
 - Anglais publié le 2 déc. 2026 (`/en`, toutes les présences web). Contenus traduits via `translationsRegister` (produits, options, métachamps, collections, pages, menus, livraison, politiques, contenu des templates/groupes du thème 205424099663). Les traductions du thème sont liées au contenu : si un texte FR d'un template change, retraduire la clé (sinon elle devient « obsolète » et le FR s'affiche). Dans les textes EN, liens internes en `/en/...`.
 

@@ -8,6 +8,7 @@
     "gift_enabled": true,
     "gift_eligible_collection": "ensembles",
     "gift_collection": "t-shirts",
-    "favicon": "shopify://shop_images/devix-favicon.png"
+    "favicon": "shopify://shop_images/devix-favicon.png",
+    "share_image": "shopify://shop_images/devix-partage.jpg"
   }
 }

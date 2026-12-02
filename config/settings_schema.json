@@ -37,6 +37,12 @@
         "id": "seo_description",
         "label": "Description par défaut pour Google",
         "info": "Utilisée sur les pages qui n'ont pas leur propre description (150 caractères environ). L'accueil se règle aussi dans Boutique en ligne > Préférences."
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Image de partage",
+        "info": "Affichée quand on envoie le lien du site (Messages, WhatsApp, Instagram…). Format 1200 × 630 px. Les fiches produits utilisent leur propre photo."
       }
     ]
   },
