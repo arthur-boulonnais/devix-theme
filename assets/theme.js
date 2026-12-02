@@ -411,6 +411,15 @@
     initFade();
   };
 
+  /* Lien « Modifier mes préférences cookies » (#preferences-cookies, dans une page ou un menu) :
+     rouvre le panneau du bandeau cookies de Shopify. */
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href$="#preferences-cookies"]');
+    if (!link || !window.privacyBanner || typeof window.privacyBanner.showPreferences !== 'function') return;
+    event.preventDefault();
+    window.privacyBanner.showPreferences();
+  });
+
   document.addEventListener('DOMContentLoaded', init);
   document.addEventListener('shopify:section:load', init);
   document.addEventListener('shopify:section:unload', () => setTimeout(initHeader));

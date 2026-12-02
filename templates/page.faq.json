@@ -148,7 +148,7 @@
           "type": "question",
           "settings": {
             "question": "Quand serai-je remboursé·e ?",
-            "answer": "<p>Le remboursement est effectué sur votre moyen de paiement d'origine, dans un délai de 14 jours à compter de la réception et de la vérification de la pièce retournée.</p>"
+            "answer": "<p>Le remboursement est effectué sur votre moyen de paiement d'origine, dans un délai de 14 jours à compter de la réception de la pièce retournée. Si vous retournez toute votre commande, les frais de livraison initiaux vous sont aussi remboursés.</p>"
           }
         }
       },

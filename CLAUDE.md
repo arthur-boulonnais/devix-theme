@@ -24,7 +24,10 @@ Travail par phases avec des ✋ CHECKPOINTS (lien de preview + captures desktop/
 - Livraison (profil général, Bièvres) : FR et BE 4,90 € si < 350 €, « Livraison offerte » dès 350 € (= tout panier avec un ensemble), délai 4 à 6 jours. Retours : 1 mois.
 - Accueil (ordre) : hero (logo turquoise sur les 3 slides) · « Les ensembles » (collection ensembles, défilement horizontal) · image éditoriale t-shirts · « Les t-shirts » (grille 3 colonnes) · newsletter. Grille lookbook et diptyque retirés à la demande du client. Image éditoriale : photo du nouveau shooting.
 - Retours : frais à la charge du client, mentionné uniquement sur la page Livraison & retours (pas sur les fiches produits, dont l'onglet a son propre texte).
-- Attention : le format de prix de la boutique est actuellement `€{{amount_with_comma_separator}}€` (double €) → à corriger dans l'admin (Paramètres > Général > Devise de la boutique > Format).
+- Format de prix du site corrigé (`{{amount_with_comma_separator}} €`) ; format des e-mails encore à corriger par le client.
+- Légal (2 déc. 2026) : éditeur Alix Devanlay, EI (micro-entreprise), nom commercial DEVIX, SIRET 993 568 872 00010, TVA FR30993568872, adresse « Coordonnées » 3 Villa George Sand 75016 Paris (adresse de facturation à Bièvres : écart signalé au client). Politiques rédigées via `shopPolicyUpdate` : LEGAL_NOTICE, REFUND_POLICY (1 mois, frais de retour client, remboursement 14 j), SHIPPING_POLICY ; CGV : liens [LIEN] remplacés, droit français, note marchand retirée. Confidentialité = gérée automatiquement par Shopify (ne pas réécrire). Restent `[À COMPLÉTER]` : téléphone et médiateur de la consommation.
+- Cookies : bannière Shopify active (consentement FR + BE). Lien `#preferences-cookies` (page ou menu) → `window.privacyBanner.showPreferences()` (assets/theme.js).
+- Anglais publié le 2 déc. 2026 (`/en`, toutes les présences web). Contenus traduits via `translationsRegister` (produits, options, métachamps, collections, pages, menus, livraison, politiques, contenu des templates/groupes du thème 205424099663). Les traductions du thème sont liées au contenu : si un texte FR d'un template change, retraduire la clé (sinon elle devient « obsolète » et le FR s'affiche). Dans les textes EN, liens internes en `/en/...`.
 
 ## Règles de marque
 
