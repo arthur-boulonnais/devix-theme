@@ -3,7 +3,7 @@
 {%- enddoc -%}
 {%- liquid
   assign has_social = false
-  if settings.social_instagram != blank or settings.social_tiktok != blank or settings.social_pinterest != blank or settings.social_youtube != blank
+  if settings.social_instagram != blank or settings.social_extra_url != blank or settings.social_tiktok != blank or settings.social_pinterest != blank or settings.social_youtube != blank
     assign has_social = true
   endif
 -%}
@@ -11,6 +11,9 @@
   <ul role="list" class="social-links" aria-label="{{ 'general.social' | t }}">
     {%- if settings.social_instagram != blank -%}
       <li><a href="{{ settings.social_instagram }}" class="link" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> ({{ 'accessibility.new_window' | t }})</span></a></li>
+    {%- endif -%}
+    {%- if settings.social_extra_url != blank and settings.social_extra_label != blank -%}
+      <li><a href="{{ settings.social_extra_url }}" class="link" target="_blank" rel="noopener">{{ settings.social_extra_label | escape }}<span class="visually-hidden"> ({{ 'accessibility.new_window' | t }})</span></a></li>
     {%- endif -%}
     {%- if settings.social_tiktok != blank -%}
       <li><a href="{{ settings.social_tiktok }}" class="link" target="_blank" rel="noopener">TikTok<span class="visually-hidden"> ({{ 'accessibility.new_window' | t }})</span></a></li>

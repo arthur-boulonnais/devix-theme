@@ -1,6 +1,9 @@
 {
   "current": {
     "product_image_ratio": "4 / 5",
-    "product_image_fit": "contain"
+    "product_image_fit": "contain",
+    "social_instagram": "https://www.instagram.com/devix.studio/",
+    "social_extra_label": "@alix_dvl",
+    "social_extra_url": "https://www.instagram.com/alix_dvl/"
   }
 }

@@ -193,6 +193,21 @@
         "type": "url",
         "id": "social_youtube",
         "label": "YouTube"
+      },
+      {
+        "type": "header",
+        "content": "Lien supplémentaire"
+      },
+      {
+        "type": "text",
+        "id": "social_extra_label",
+        "label": "Texte du lien",
+        "info": "Par exemple « @alix_dvl »."
+      },
+      {
+        "type": "url",
+        "id": "social_extra_url",
+        "label": "Adresse du lien"
       }
     ]
   },
