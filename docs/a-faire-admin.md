@@ -5,12 +5,12 @@
 ## Avant la publication
 
 - [ ] **Format des prix** (sinon « €690,00€ ») : Paramètres > Général > Devise de la boutique > Modifier le format. Mettre `{{amount_with_comma_separator}} €` dans les deux premiers champs.
-- [ ] **Menu principal** : Contenu > Menus > Menu principal. Garder « Boutique » (→ Collections > Tous les produits) et « Contact » (→ Pages > Contact). Supprimer « Accueil ».
-- [ ] **Menu « Aide »** (colonne du footer) : Contenu > Menus > Créer un menu, titre `Aide`. Liens : Contact, FAQ, Livraison & retours.
-- [ ] **Menu « Légal »** : titre `Légal`. Liens : Mentions légales, CGV, Politique de confidentialité, Politique de cookies.
-- [ ] **Pages à créer** (Boutique en ligne > Pages) : `FAQ`, `Livraison & retours`, `Politique de cookies`. Les textes se trouvent dans `docs/gabarits-legaux.md`.
+- [x] **Menu principal** *(fait par Claude le 2 déc. : Boutique · Contact)* : Contenu > Menus > Menu principal. Garder « Boutique » (→ Collections > Tous les produits) et « Contact » (→ Pages > Contact). Supprimer « Accueil ».
+- [x] **Menu « Aide »** *(fait : Contact, FAQ, Livraison & retours)* (colonne du footer) : Contenu > Menus > Créer un menu, titre `Aide`. Liens : Contact, FAQ, Livraison & retours.
+- [x] **Menu « Légal »** *(fait : Mentions légales, CGV, Confidentialité, Cookies)* : titre `Légal`. Liens : Mentions légales, CGV, Politique de confidentialité, Politique de cookies.
+- [x] **Pages créées** *(FAQ avec le modèle faq, Livraison & retours, Politique de cookies : textes `[À COMPLÉTER]` à remplir)* (Boutique en ligne > Pages) : `FAQ`, `Livraison & retours`, `Politique de cookies`. Les textes se trouvent dans `docs/gabarits-legaux.md`.
 - [ ] **Politiques** (Paramètres > Politiques) : Mentions légales, CGV, Confidentialité, Remboursement, Expédition. Remplir chaque `[À COMPLÉTER]` ; une relecture par un professionnel est conseillée.
-- [ ] **Métachamps produit** : Paramètres > Métachamps et métaobjets > Produits. Liste et marche à suivre dans `docs/metachamps.md`.
+- [x] **Métachamps produit** *(les 5 définitions sont créées et épinglées : à remplir sur chaque produit)* : Paramètres > Métachamps et métaobjets > Produits. Liste et marche à suivre dans `docs/metachamps.md`.
 - [ ] **Produits** :
   - mettre en ligne le nouveau catalogue avec des photos conformes à `docs/guide-photos.md` ;
   - vérifier que les t-shirts sont disponibles sur le canal « Boutique en ligne » ;
@@ -31,14 +31,14 @@
 
 ## Langues
 
-- [ ] **Anglais** : Paramètres > Langues > Ajouter une langue > Anglais, puis **Publier**. Les textes du thème sont déjà traduits.
+- [ ] **Anglais** : *ajouté mais pas encore publié*. Paramètres > Langues > Anglais > **Publier** quand vos contenus seront traduits. Les textes du thème sont déjà traduits.
 - [ ] **Traduire vos contenus** (produits, pages, textes des sections) : avec l'application gratuite de Shopify « Translate & Adapt ». Elle est proposée dans Paramètres > Langues.
 
 ## Publication (c'est vous qui publiez)
 
 - [ ] Boutique en ligne > Thèmes > « DEVIX — refonte (en cours) » > **Publier**. L'ancien thème « Horizon » reste disponible dans la bibliothèque.
 - [ ] **Juste après la publication** :
-  - Pages > FAQ > Modèle de thème : choisir **faq** ;
+  - la page FAQ a déjà le modèle **faq** ;
   - si vous utilisez une page À propos, lui associer le modèle **about** ;
   - Contact utilise déjà le modèle **contact**.
 - [ ] **Application « Variants on Collection »** : vérifier qu'elle n'ajoute pas de sélecteur de variantes dans la grille de la boutique. Une pièce = un seul coloris. Si c'est le cas : Personnaliser > Intégrations d'applications, puis la désactiver.
