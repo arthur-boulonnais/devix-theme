@@ -3,6 +3,15 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "gift": {
+          "type": "gift_offer",
+          "settings": {
+            "eligible_collection": "ensembles",
+            "gift_collection": "t-shirts",
+            "heading": "Un t-shirt offert au choix",
+            "text": "<p>Pour chaque ensemble acheté, ajoutez le t-shirt de votre choix à votre panier : il vous est offert.</p>"
+          }
+        },
         "description": {
           "type": "description",
           "settings": {
@@ -37,6 +46,7 @@
         }
       },
       "block_order": [
+        "gift",
         "description",
         "composition",
         "size",
