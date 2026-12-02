@@ -172,6 +172,31 @@
     ]
   },
   {
+    "name": "Offre cadeau",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Affiche un rappel dans le panier quand un client a droit à un produit offert. La réduction elle-même se crée dans Réductions (type « Achetez X, obtenez Y »)."
+      },
+      {
+        "type": "checkbox",
+        "id": "gift_enabled",
+        "label": "Activer le rappel dans le panier",
+        "default": false
+      },
+      {
+        "type": "collection",
+        "id": "gift_eligible_collection",
+        "label": "Produits qui donnent droit au cadeau"
+      },
+      {
+        "type": "collection",
+        "id": "gift_collection",
+        "label": "Produits offerts"
+      }
+    ]
+  },
+  {
     "name": "Réseaux sociaux",
     "settings": [
       {

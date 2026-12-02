@@ -78,7 +78,11 @@
     "updating": "Updating bag…",
     "item_added": "Item added to your bag.",
     "discount": "Discount",
-    "note": "Order note"
+    "note": "Order note",
+    "gift_due": {
+      "one": "Your free t-shirt is waiting: pick it below.",
+      "other": "Your {{ count }} free t-shirts are waiting: pick them below."
+    }
   },
   "newsletter": {
     "label": "Email",

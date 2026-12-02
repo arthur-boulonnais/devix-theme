@@ -654,3 +654,41 @@ dialog::backdrop {
 body:has(.section-newsletter) .footer__col--newsletter {
   display: none;
 }
+
+/* ---------- Offre cadeau (fiche produit + panier) ---------- */
+.gift-offer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--line);
+}
+
+.gift-offer__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+}
+
+.gift-offer__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.gift-offer__media img {
+  position: absolute;
+  inset: 0;
+  object-fit: var(--product-fit);
+}
+
+.gift-offer__link:hover .gift-offer__title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cart__gift {
+  padding-block: var(--space-4) 0;
+}

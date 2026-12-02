@@ -205,6 +205,24 @@
         <div class="product__accordions">
           {%- for block in section.blocks -%}
             {%- case block.type -%}
+              {%- when 'gift_offer' -%}
+                {%- liquid
+                  assign eligible = false
+                  if block.settings.eligible_collection != blank and block.settings.gift_collection != blank
+                    assign eligible_handle = block.settings.eligible_collection.handle
+                    for c in product.collections
+                      if c.handle == eligible_handle
+                        assign eligible = true
+                        break
+                      endif
+                    endfor
+                  endif
+                -%}
+                {%- if eligible -%}
+                  <div class="product__gift" {{ block.shopify_attributes }}>
+                    {%- render 'gift-offer', gift_collection: block.settings.gift_collection, heading: block.settings.heading, text: block.settings.text -%}
+                  </div>
+                {%- endif -%}
               {%- when 'description' -%}
                 {%- if product.description != blank -%}
                   <details class="accordion" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
@@ -323,6 +341,17 @@
     }
   ],
   "blocks": [
+    {
+      "type": "gift_offer",
+      "name": "Offre cadeau",
+      "limit": 1,
+      "settings": [
+        { "type": "collection", "id": "eligible_collection", "label": "Produits concernés", "info": "L'encart s'affiche sur les produits de cette collection (ex. Ensembles)." },
+        { "type": "collection", "id": "gift_collection", "label": "Produits offerts", "info": "Ex. T-shirts. La réduction elle-même se règle dans Réductions." },
+        { "type": "text", "id": "heading", "label": "Titre", "default": "Un t-shirt offert au choix" },
+        { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Pour chaque ensemble acheté, ajoutez le t-shirt de votre choix à votre panier : il vous est offert.</p>" }
+      ]
+    },
     {
       "type": "description",
       "name": "Description",

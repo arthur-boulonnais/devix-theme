@@ -78,7 +78,11 @@
     "updating": "Mise à jour du panier…",
     "item_added": "Article ajouté au panier.",
     "discount": "Réduction",
-    "note": "Note de commande"
+    "note": "Note de commande",
+    "gift_due": {
+      "one": "Votre t-shirt offert vous attend : choisissez-le ci-dessous.",
+      "other": "Vos {{ count }} t-shirts offerts vous attendent : choisissez-les ci-dessous."
+    }
   },
   "newsletter": {
     "label": "E-mail",

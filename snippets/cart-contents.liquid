@@ -11,6 +11,31 @@
   endif
 -%}
 {%- if cart.item_count > 0 -%}
+  {%- liquid
+    assign gift_due = 0
+    if settings.gift_enabled and settings.gift_eligible_collection != blank and settings.gift_collection != blank
+      assign eligible_handle = settings.gift_eligible_collection.handle
+      assign gift_handle = settings.gift_collection.handle
+      assign eligible_qty = 0
+      assign gift_qty = 0
+      for item in cart.items
+        assign item_handles = item.product.collections | map: 'handle'
+        if item_handles contains eligible_handle
+          assign eligible_qty = eligible_qty | plus: item.quantity
+        endif
+        if item_handles contains gift_handle
+          assign gift_qty = gift_qty | plus: item.quantity
+        endif
+      endfor
+      assign gift_due = eligible_qty | minus: gift_qty
+    endif
+  -%}
+  {%- if gift_due > 0 -%}
+    <div class="cart__gift">
+      {%- capture gift_heading -%}{{ 'cart.gift_due' | t: count: gift_due }}{%- endcapture -%}
+      {%- render 'gift-offer', gift_collection: settings.gift_collection, heading: gift_heading -%}
+    </div>
+  {%- endif -%}
   <cart-items class="cart__items">
     <ul role="list" class="cart__list">
       {%- for item in cart.items -%}

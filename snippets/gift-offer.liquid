@@ -1,0 +1,32 @@
+{%- doc -%}
+  Encart « cadeau » : liste les produits offerts (ex. les t-shirts) avec un lien vers chacun.
+
+  @param {collection} gift_collection - Collection des produits offerts
+  @param {string} heading - Titre de l'encart
+  @param {string} [text] - Texte explicatif (HTML riche)
+  @param {number} [limit] - Nombre maximum de produits (défaut : 3)
+{%- enddoc -%}
+{%- assign limit = limit | default: 3 -%}
+<div class="gift-offer">
+  <p class="gift-offer__heading t-13 t-medium">{{ heading | escape }}</p>
+  {%- if text != blank -%}
+    <div class="gift-offer__text rte t-13 t-muted">{{ text }}</div>
+  {%- endif -%}
+  <ul class="gift-offer__list" role="list">
+    {%- for gift in gift_collection.products limit: limit -%}
+      <li class="gift-offer__item">
+        <a href="{{ gift.url }}" class="gift-offer__link">
+          <span class="media media--product gift-offer__media">
+            {%- if gift.featured_media -%}
+              {%- render 'image', image: gift.featured_media.preview_image, sizes: '120px', alt: '', max_width: 360, widths: '120, 180, 240, 360' -%}
+            {%- endif -%}
+          </span>
+          <span class="gift-offer__title t-11">{{ gift.title | escape }}</span>
+          {%- unless gift.available -%}
+            <span class="t-11 t-muted">{{ 'products.sold_out' | t }}</span>
+          {%- endunless -%}
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
