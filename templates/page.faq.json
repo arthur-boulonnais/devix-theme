@@ -141,14 +141,14 @@
           "type": "question",
           "settings": {
             "question": "Puis-je retourner une pièce ?",
-            "answer": "<p>Oui : vous disposez d'un mois à compter de la réception de votre commande pour nous retourner une pièce. Conditions de retour : [À COMPLÉTER]. Tous les détails figurent sur la page <a href=\"/pages/livraison-retours\">Livraison &amp; retours</a>.</p>"
+            "answer": "<p>Oui : vous disposez d'un mois à compter de la réception de votre commande. Les pièces doivent être non portées, non lavées et en parfait état, avec leurs étiquettes et dans leur emballage d'origine. Un ensemble se retourne complet, avec ses accessoires et le t-shirt offert. Écrivez-nous depuis la page <a href=\"/pages/contact\">Contact</a> avec votre numéro de commande : nous vous envoyons les instructions de retour.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "Quand serai-je remboursé·e ?",
-            "answer": "<p>[À COMPLÉTER : délai de remboursement après réception du retour].</p>"
+            "answer": "<p>Le remboursement est effectué sur votre moyen de paiement d'origine, dans un délai de 14 jours à compter de la réception et de la vérification de la pièce retournée.</p>"
           }
         }
       },
@@ -166,8 +166,8 @@
         "q1": {
           "type": "question",
           "settings": {
-            "question": "Comment entretenir une pièce en cuir ?",
-            "answer": "<p>La composition et l'entretien de chaque pièce sont précisés sur sa fiche produit. En règle générale, le cuir se confie à un professionnel pour le nettoyage et se range à l'abri de la lumière et de l'humidité.</p>"
+            "question": "Comment entretenir mes pièces ?",
+            "answer": "<p>Nos ensembles se lavent à la main ; nos t-shirts en machine à 30 °C. La composition et les conseils d'entretien de chaque pièce sont précisés sur sa fiche produit, dans l'onglet « Composition &amp; entretien ».</p>"
           }
         }
       },

@@ -23,7 +23,7 @@
           "type": "composition",
           "settings": {
             "title": "Composition & entretien",
-            "content": "<p>[À COMPLÉTER]</p>"
+            "content": ""
           }
         },
         "size": {
@@ -40,8 +40,9 @@
           "settings": {
             "title": "Livraison & retours",
             "metafield_key": "",
-            "content": "<p>[À COMPLÉTER]</p>",
-            "is_size_guide": false
+            "content": "",
+            "is_size_guide": false,
+            "page": "livraison-retours"
           }
         }
       },
