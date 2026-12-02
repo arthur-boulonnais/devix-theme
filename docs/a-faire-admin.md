@@ -11,8 +11,7 @@
 - [x] **Menu « Légal »** *(fait : Mentions légales, CGV, Confidentialité, Cookies)* : titre `Légal`. Liens : Mentions légales, CGV, Politique de confidentialité, Politique de cookies.
 - [x] **Pages créées** *(FAQ avec le modèle faq, Livraison & retours, Politique de cookies : textes rédigés le 2 déc.)* (Boutique en ligne > Pages) : `FAQ`, `Livraison & retours`, `Politique de cookies`. Les textes se trouvent dans `docs/gabarits-legaux.md`.
 - [x] **Politiques** *(rédigées le 2 déc. : Mentions légales, Remboursement, Expédition ; CGV adaptées au droit français ; Confidentialité gérée automatiquement par Shopify)*. Une relecture par un professionnel reste conseillée.
-- [ ] **Mentions légales : 2 trous à combler** (Paramètres > Politiques > Mentions légales) : le **numéro de téléphone** (obligatoire) et le **médiateur de la consommation** (obligatoire pour vendre à des particuliers ; adhésion à un médiateur agréé, environ 50 à 100 € par an). Penser à faire de même dans la version anglaise (Paramètres > Langues > Anglais > Traduire).
-- [ ] **Adresse** : les mentions légales reprennent l'adresse de « Coordonnées » (3 Villa George Sand, Paris 16e). L'adresse de facturation de la boutique est à Bièvres. Garder celle qui correspond au SIRET.
+- [x] **Mentions légales** *(adresse de Bièvres ; sans téléphone ni médiateur, à la demande du client)*.
 - [x] **Métachamps produit** *(les 5 définitions sont créées et épinglées : à remplir sur chaque produit)* : Paramètres > Métachamps et métaobjets > Produits. Liste et marche à suivre dans `docs/metachamps.md`.
 - [ ] **Produits** :
   - mettre en ligne le nouveau catalogue avec des photos conformes à `docs/guide-photos.md` ;
