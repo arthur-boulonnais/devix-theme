@@ -18,7 +18,7 @@
             "video": "shopify://files/videos/devix-hero-video.mp4",
             "alt": "Deux mannequins en marinières menthe et jupes noires",
             "position_y": 50,
-            "logo_color": "black"
+            "logo_color": "accent"
           }
         },
         "s3": {
@@ -27,7 +27,7 @@
             "image_desktop": "shopify://shop_images/devix-hero-02.jpg",
             "alt": "Trois mannequins en marinières bleu et blanc à col rouge",
             "position_y": 30,
-            "logo_color": "black"
+            "logo_color": "accent"
           }
         }
       },
@@ -99,60 +99,6 @@
         "position_y": 25
       }
     },
-    "lookbook": {
-      "type": "lookbook-grid",
-      "blocks": {
-        "l1": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/9.jpg",
-            "alt": "Set violet irisé à franges, porté",
-            "width": "two-thirds",
-            "ratio": "4 / 5",
-            "align": "start"
-          }
-        },
-        "l2": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/622.jpg",
-            "alt": "Détail des broderies du set jaune",
-            "width": "third",
-            "ratio": "2 / 3",
-            "align": "end"
-          }
-        },
-        "l3": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/109.jpg",
-            "alt": "Set bimatière argenté, porté",
-            "width": "half",
-            "ratio": "4 / 5",
-            "align": "start"
-          }
-        },
-        "l4": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/5.jpg",
-            "alt": "Set bimatière noir, porté",
-            "width": "half",
-            "ratio": "4 / 5",
-            "align": "center"
-          }
-        }
-      },
-      "block_order": [
-        "l1",
-        "l2",
-        "l3",
-        "l4"
-      ],
-      "settings": {
-        "heading": ""
-      }
-    },
     "newsletter": {
       "type": "newsletter",
       "settings": {
@@ -167,7 +113,6 @@
     "diptych",
     "collection",
     "editorial",
-    "lookbook",
     "newsletter"
   ]
 }

@@ -40,9 +40,9 @@
           "settings": {
             "title": "Livraison & retours",
             "metafield_key": "",
-            "content": "",
+            "content": "<p>Livraison offerte pour toute commande contenant un ensemble ; 4,90 € pour les autres commandes, en France comme en Belgique. Livraison en 4 à 6 jours.</p><p>Retours acceptés sous un mois à compter de la réception, pour toute pièce non portée, non lavée et en parfait état, avec ses étiquettes. <a href=\"/pages/livraison-retours\">Voir les conditions complètes</a></p>",
             "is_size_guide": false,
-            "page": "livraison-retours"
+            "page": ""
           }
         }
       },
