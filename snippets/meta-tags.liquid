@@ -21,11 +21,12 @@
   endif
 -%}
 
+{%- assign title_base = page_title | default: shop.name -%}
 <title>
-  {{- page_title -}}
+  {{- title_base -}}
   {%- if current_tags %} – {{ current_tags | join: ', ' }}{% endif -%}
   {%- if current_page != 1 %} – {{ 'general.page' | t: page: current_page }}{% endif -%}
-  {%- unless page_title contains shop.name %} – {{ shop.name }}{% endunless -%}
+  {%- unless title_base contains shop.name %} – {{ shop.name }}{% endunless -%}
 </title>
 
 {%- liquid
